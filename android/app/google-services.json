@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "289332783466",
+    "project_id": "sistemabpm-4ef4e",
+    "storage_bucket": "sistemabpm-4ef4e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:289332783466:android:09e04a7c75b367ab191d13",
+        "android_client_info": {
+          "package_name": "com.pandelsur.bpm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB0coU8IJ073ppOP_3yRavuicJKEvEftl8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

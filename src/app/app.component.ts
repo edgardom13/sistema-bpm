@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { MenuController } from '@ionic/angular';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
@@ -32,7 +32,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private alertsSubscription?: Subscription;
   private realtimeChannel: any = null;
 
-  constructor(
+    constructor(
     private menuCtrl: MenuController,
     private router: Router,
     private authService: AuthService,
@@ -40,7 +40,7 @@ export class AppComponent implements OnInit, OnDestroy {
     public notificationService: NotificationService,
     public configService: ConfigService
   ) {
-    this.setupMenuAutoClose();
+    // ✅ Ya no llamamos a setupMenuAutoClose() aquí
     this.actualizarFecha();
 
     this.configService.config$.subscribe((config) => {
@@ -55,14 +55,31 @@ export class AppComponent implements OnInit, OnDestroy {
       });
   }
 
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event) {
+    const target = event.target as HTMLElement;
+
+    // 1. Cerrar menú lateral si se hace clic en un enlace (reemplaza a setupMenuAutoClose)
+    if (target.closest('ion-menu nav a') || target.closest('ion-menu .px-2 a')) {
+      this.menuCtrl.close();
+    }
+
+    // 2. Cerrar dropdown de alertas si se hace clic FUERA de su contenedor
+    const alertsContainer = document.getElementById('alerts-container');
+    if (this.showAlerts && alertsContainer && !alertsContainer.contains(target)) {
+      this.showAlerts = false;
+    }
+  }
+
   async ngOnInit() {
     this.verificarAutenticacion();
     await this.cargarInfoUsuario();
+    
     // ✅ Iniciar polling SIEMPRE (funciona en Vercel)
-  this.notificationService.startPolling();
-  
-  // ✅ Y también suscribirse a realtime (funciona en localhost)
-  this.suscribirseAlertasTiempoReal();
+    this.notificationService.startPolling();
+    
+    // ✅ Y también suscribirse a realtime (funciona en localhost)
+    this.suscribirseAlertasTiempoReal();
   }
 
   toggleFormatosControl() {
@@ -86,69 +103,86 @@ export class AppComponent implements OnInit, OnDestroy {
     this.notificationService.unsubscribeFromAlerts();
   }
 
-  async cargarInfoUsuario() {
-  try {
-    const user = await this.supabaseService.getCurrentUser();
-    if (user) {
-      this.currentUser = user;
-      this.userName = user.user_metadata?.['name'] || user.email?.split('@')[0] || 'Usuario';
-      this.userEmail = user.email || '';
-      this.userRole = user.user_metadata?.['role'] || 'Supervisor CC';
-      this.userAvatarUrl = user.user_metadata?.['avatar_url'] || '';
-      
-      const nameParts = this.userName.split(' ');
-      if (nameParts.length >= 2) {
-        this.userInitials = (nameParts[0][0] + nameParts[1][0]).toUpperCase();
-      } else {
-        this.userInitials = this.userName.substring(0, 2).toUpperCase();
-      }
-
-      const config = this.configService.getConfig();
-      this.brandLogo = config.brandLogo || '';
-
-      await this.cargarAlertas();
-      this.suscribirseAlertasTiempoReal();
-
-      // ✅ VERIFICAR FORMULARIOS FALTANTES DEL DÍA
-      const hoy = new Date().toISOString().split('T')[0];
-      const plantId = '00000000-0000-0000-0000-000000000001';
-      
-      console.log('🔍 Verificando formularios faltantes para:', hoy);
-      await this.notificationService.checkMissingDailyForms(plantId, hoy);
-      
-      // Recargar alertas después de verificar faltantes
-      console.log('🔄 Recargando alertas...');
-      await this.cargarAlertas();
-    }
-  } catch (error) {
-    console.error('Error cargando info usuario:', error);
+  // ✅ NUEVO: Obtiene la fecha exacta de Colombia (UTC-5) para evitar problemas de cambio de día en servidores UTC
+  private obtenerFechaColombia(): string {
+    const formatter = new Intl.DateTimeFormat('es-CO', {
+      timeZone: 'America/Bogota',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
+    const parts = formatter.formatToParts(new Date());
+    const year = parts.find(p => p.type === 'year')?.value || '';
+    const month = parts.find(p => p.type === 'month')?.value || '';
+    const day = parts.find(p => p.type === 'day')?.value || '';
+    return `${year}-${month}-${day}`;
   }
-}
+
+  async cargarInfoUsuario() {
+    try {
+      const user = await this.supabaseService.getCurrentUser();
+      if (user) {
+        this.currentUser = user;
+        this.userName = user.user_metadata?.['name'] || user.email?.split('@')[0] || 'Usuario';
+        this.userEmail = user.email || '';
+        this.userRole = user.user_metadata?.['role'] || 'Supervisor CC';
+        this.userAvatarUrl = user.user_metadata?.['avatar_url'] || '';
+        
+        const nameParts = this.userName.split(' ');
+        if (nameParts.length >= 2) {
+          this.userInitials = (nameParts[0][0] + nameParts[1][0]).toUpperCase();
+        } else {
+          this.userInitials = this.userName.substring(0, 2).toUpperCase();
+        }
+
+        const config = this.configService.getConfig();
+        this.brandLogo = config.brandLogo || '';
+
+        await this.cargarAlertas();
+        this.suscribirseAlertasTiempoReal();
+
+        // ✅ VERIFICAR FORMULARIOS FALTANTES DEL DÍA (Usando hora de Colombia)
+        const hoy = this.obtenerFechaColombia();
+        const plantId = '00000000-0000-0000-0000-000000000001';
+        
+        console.log('🔍 Verificando formularios faltantes para (Colombia):', hoy);
+        await this.notificationService.checkMissingDailyForms(plantId, hoy);
+        
+        // Recargar alertas después de verificar faltantes
+        console.log('🔄 Recargando alertas...');
+        await this.cargarAlertas();
+      }
+    } catch (error) {
+      console.error('Error cargando info usuario:', error);
+    }
+  }
 
   async cargarAlertas() {
-    try {
-      this.alerts = await this.notificationService.getAlerts(15);
-      this.unreadCount = this.alerts.filter(a => !a.acknowledged).length;
-    } catch (error) {
-      console.error('Error cargando alertas:', error);
-      this.alerts = [];
-      this.unreadCount = 0;
-    }
+  try {
+    console.log(' Cargando alertas...');
+    this.alerts = await this.notificationService.getAlerts(50);  // ✅ 50 en lugar de 15
+    this.unreadCount = this.alerts.filter(a => !a.acknowledged).length;
+    console.log(`✅ Total alertas cargadas: ${this.alerts.length}, No leídas: ${this.unreadCount}`);
+  } catch (error) {
+    console.error('❌ Error cargando alertas:', error);
+    this.alerts = [];
+    this.unreadCount = 0;
   }
+}
 
   private suscribirseAlertasTiempoReal() {
-  console.log('🔔 Suscribiéndose a alertas en tiempo real...');
-  
-  this.alertsSubscription = this.notificationService.alerts$.subscribe(alerts => {
-    console.log('📩 Nuevas alertas recibidas:', alerts.length);
-    this.alerts = alerts;
-    this.unreadCount = alerts.filter(a => !a.acknowledged).length;
-    console.log('🔴 Alertas no leídas:', this.unreadCount);
-  });
-  
-  this.realtimeChannel = this.notificationService.subscribeToAlerts();
-  console.log('✅ Canal de realtime creado');
-}
+    console.log('🔔 Suscribiéndose a alertas en tiempo real...');
+    
+    this.alertsSubscription = this.notificationService.alerts$.subscribe(alerts => {
+      console.log('📩 Nuevas alertas recibidas:', alerts.length);
+      this.alerts = alerts;
+      this.unreadCount = alerts.filter(a => !a.acknowledged).length;
+      console.log('🔴 Alertas no leídas:', this.unreadCount);
+    });
+    
+    this.realtimeChannel = this.notificationService.subscribeToAlerts();
+    console.log('✅ Canal de realtime creado');
+  }
 
   // ✅ Al hacer clic en el cuerpo de la alerta: Reconoce y Redirige
   async alertaClic(alert: Alert) {
@@ -168,11 +202,8 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   getCurrentDateForUrl(): string {
-    const hoy = new Date();
-    const year = hoy.getFullYear();
-    const month = String(hoy.getMonth() + 1).padStart(2, '0');
-    const day = String(hoy.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
+    // ✅ Usar fecha de Colombia para las URLs también, manteniendo la consistencia
+    return this.obtenerFechaColombia();
   }
 
   private redirigirSegunFormato(alert: Alert) {
@@ -246,13 +277,6 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
-  setupMenuAutoClose() {
-    document.addEventListener('click', (event: any) => {
-      if (event.target.closest('ion-menu nav a') || event.target.closest('ion-menu .px-2 a')) {
-        this.menuCtrl.close();
-      }
-    });
-  }
 
   getTimeAgo(dateString: string): string {
     const date = new Date(dateString);

@@ -1,5 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { SupabaseService } from '../../services/supabase.service';
+import { NotificationService } from '../../services/notification.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-home',
@@ -7,7 +9,7 @@ import { SupabaseService } from '../../services/supabase.service';
   styleUrls: ['./home.page.scss'],
   standalone: false
 })
-export class HomePage implements OnInit {
+export class HomePage implements OnInit, OnDestroy {
   currentDate: string = '';
   today: string = '';
   loading = true;
@@ -19,8 +21,14 @@ export class HomePage implements OnInit {
   };
   
   ultimosRegistros: any[] = [];
+  
+  // ✅ Suscripción para actualizar el contador de alertas en tiempo real
+  private alertSubscription?: Subscription;
 
-  constructor(private supabaseService: SupabaseService) {}
+  constructor(
+    private supabaseService: SupabaseService,
+    private notificationService: NotificationService // ✅ Inyectamos el servicio
+  ) {}
 
   async ngOnInit() {
     this.today = new Date().toISOString().split('T')[0];
@@ -33,12 +41,32 @@ export class HomePage implements OnInit {
     });
     
     await this.cargarDatosHome();
+    
+    // ✅ Suscribirse a los cambios de alertas en tiempo real
+    this.subscribeToAlerts();
+  }
+
+  ngOnDestroy() {
+    // ✅ Limpiar la suscripción para evitar fugas de memoria
+    if (this.alertSubscription) {
+      this.alertSubscription.unsubscribe();
+    }
+  }
+
+  formatAlertDate(dateString: string): string {
+    return this.notificationService.formatAlertDate(dateString);
+  }
+
+  // ✅ Método para escuchar cambios en tiempo real desde el NotificationService
+  private subscribeToAlerts() {
+    this.alertSubscription = this.notificationService.unreadCount$.subscribe(count => {
+      this.stats.alertas = count;
+    });
   }
 
   async cargarDatosHome() {
     this.loading = true;
     try {
-      // Cargamos todo en paralelo para mayor velocidad
       await Promise.all([
         this.cargarStats(),
         this.cargarUltimosRegistros()
@@ -54,7 +82,7 @@ export class HomePage implements OnInit {
     try {
       const plantId = '00000000-0000-0000-0000-000000000001';
 
-      // ✅ CORRECCIÓN: Usamos 'data->>dia' que es como se guarda realmente en la BD
+      // 1. Registros de HOY
       const { count: registrosCount } = await this.supabaseService
         .from('checklists')
         .select('*', { count: 'exact', head: true })
@@ -63,16 +91,17 @@ export class HomePage implements OnInit {
 
       this.stats.registrosHoy = registrosCount || 0;
 
-      // Alertas activas no reconocidas
+      // ✅ 2. CORRECCIÓN CLAVE: Alertas activas SOLO DE HOY
       const { count: alertasCount } = await this.supabaseService
         .from('alerts')
         .select('*', { count: 'exact', head: true })
         .eq('plant_id', plantId)
+        .eq('dia', this.today) // <-- Esto evita que cuente las alertas de ayer
         .eq('acknowledged', false);
 
       this.stats.alertas = alertasCount || 0;
 
-      // Total de empleados registrados
+      // 3. Total de empleados registrados
       const { count: empleadosCount } = await this.supabaseService
         .from('empleados')
         .select('*', { count: 'exact', head: true });
@@ -101,14 +130,13 @@ export class HomePage implements OnInit {
         const dataReg = reg.data || {};
         const formato = this.getFormatoName(reg.format_type);
         
-        // Generar un resumen breve y útil según el tipo de formulario
         let resumen = 'Registro guardado';
         if (reg.format_type === 'SGI-FPH-03') {
           resumen = dataReg.nombre_evaluado || 'Evaluación de personal';
         } else if (reg.format_type === 'SGI-FT-01') {
-          resumen = `H1: ${dataReg.horno_1 || '-'}°C | H2: ${dataReg.horno_2 || '-'}°C`;
+          resumen = `H1: ${dataReg.horno_1 ?? '-'}°C | H2: ${dataReg.horno_2 ?? '-'}°C`;
         } else if (reg.format_type === 'SGI-FCFA-07') {
-          resumen = `pH: ${dataReg.ph || '-'} | Cloro: ${dataReg.cloro || '-'}`;
+          resumen = `pH: ${dataReg.ph ?? '-'} | Cloro: ${dataReg.cloro ?? '-'}`;
         } else if (dataReg.area_inspeccionada) {
           resumen = `Área: ${dataReg.area_inspeccionada}`;
         } else if (dataReg.nombre_producto) {
@@ -120,13 +148,21 @@ export class HomePage implements OnInit {
         return {
           formato: formato,
           resumen: resumen,
-          fecha: reg.created_at,
+          fecha: this.formatDate(reg.created_at),
           estado: reg.status === 'pending' ? 'Pendiente' : (reg.status === 'approved' ? 'Aprobado' : 'Completado')
         };
       });
     } catch (error) {
       console.error('Error cargando últimos registros:', error);
     }
+  }
+
+  // ✅ Helper para formatear la fecha de forma legible
+  private formatDate(dateString: string): string {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return date.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) + ' - ' + 
+           date.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
   }
 
   getFormatoName(formatType: string): string {

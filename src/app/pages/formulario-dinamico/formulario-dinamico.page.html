@@ -91,7 +91,7 @@
                 <div>
                   <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">3.</span> Responsable del Checkeo</label>
                   <select [(ngModel)]="formData['responsable_checkeo']" name="responsable_checkeo" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
-                    <option value="" disabled>Seleccione el Jefe de Calidad...</option>
+                    <option value="" disabled>Seleccione el responsable...</option>
                     <option *ngFor="let jefe of listaJefesCalidad" [value]="jefe">{{ jefe }}</option>
                   </select>
                 </div>
@@ -107,6 +107,14 @@
                   <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">6.</span> Recomendaciones</label>
                   <textarea [(ngModel)]="formData['recomendaciones']" name="recomendaciones" rows="3" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all resize-none" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ingrese recomendaciones"></textarea>
                 </div>
+                <!-- ✅ CAMBIO: Agregado Jefe de Calidad -->
+                <div class="sm:col-span-2 lg:col-span-3">
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">7.</span> Jefe de Calidad</label>
+                  <select [(ngModel)]="formData['jefe_calidad']" name="jefe_calidad" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
+                    <option value="" disabled>Seleccione el Jefe de Calidad...</option>
+                    <option *ngFor="let jefe of listaJefesCalidad" [value]="jefe">{{ jefe }}</option>
+                  </select>
+                </div>
               </div>
             </div>
 
@@ -120,7 +128,7 @@
                 <div>
                   <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">2.</span> Responsable</label>
                   <select [(ngModel)]="formData['responsable']" name="responsable" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
-                    <option value="" disabled>Seleccione el Jefe de Calidad...</option>
+                    <option value="" disabled>Seleccione el responsable...</option>
                     <option *ngFor="let jefe of listaJefesCalidad" [value]="jefe">{{ jefe }}</option>
                   </select>
                 </div>
@@ -139,7 +147,8 @@
                         <tr>
                           <th class="px-3 py-3 text-left text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-12">N°</th>
                           <th class="px-3 py-3 text-left text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actividades a Verificar</th>
-                          <th class="px-3 py-3 text-center text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-32">Verificación</th>
+                          <!-- ✅ CAMBIO: Verificación cambiado a Cumple -->
+                          <th class="px-3 py-3 text-center text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-48">Cumple</th>
                           <th class="px-3 py-3 text-left text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-48">Observaciones</th>
                         </tr>
                       </thead>
@@ -148,9 +157,11 @@
                           <td class="px-3 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 text-center">{{ i + 1 }}</td>
                           <td class="px-3 py-3 text-xs text-gray-700 dark:text-gray-300">{{ item }}</td>
                           <td class="px-3 py-3">
-                            <div class="flex items-center justify-center gap-2">
-                              <button type="button" (click)="setResiduoValue(i, 'Si')" class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all border-2" [class.bg-green-500]="getResiduoValue(i) === 'Si'" [class.text-white]="getResiduoValue(i) === 'Si'" [class.border-green-500]="getResiduoValue(i) === 'Si'" [class.bg-white]="getResiduoValue(i) !== 'Si'" [class.text-gray-400]="getResiduoValue(i) !== 'Si'" [class.border-gray-200]="getResiduoValue(i) !== 'Si'" [class.hover\:bg-green-50]="getResiduoValue(i) !== 'Si'"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Sí</button>
-                              <button type="button" (click)="setResiduoValue(i, 'No')" class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all border-2" [class.bg-rose-500]="getResiduoValue(i) === 'No'" [class.text-white]="getResiduoValue(i) === 'No'" [class.border-rose-500]="getResiduoValue(i) === 'No'" [class.bg-white]="getResiduoValue(i) !== 'No'" [class.text-gray-400]="getResiduoValue(i) !== 'No'" [class.border-gray-200]="getResiduoValue(i) !== 'No'" [class.hover\:bg-rose-50]="getResiduoValue(i) !== 'No'"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg> No</button>
+                            <!-- ✅ CAMBIO: Agregada opción No Aplica -->
+                            <div class="flex items-center justify-center gap-1">
+                              <button type="button" (click)="setResiduoValue(i, 'Si')" class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all border-2" [class.bg-green-500]="getResiduoValue(i) === 'Si'" [class.text-white]="getResiduoValue(i) === 'Si'" [class.border-green-500]="getResiduoValue(i) === 'Si'" [class.bg-white]="getResiduoValue(i) !== 'Si'" [class.text-gray-400]="getResiduoValue(i) !== 'Si'" [class.border-gray-200]="getResiduoValue(i) !== 'Si'">Sí</button>
+                              <button type="button" (click)="setResiduoValue(i, 'No')" class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all border-2" [class.bg-rose-500]="getResiduoValue(i) === 'No'" [class.text-white]="getResiduoValue(i) === 'No'" [class.border-rose-500]="getResiduoValue(i) === 'No'" [class.bg-white]="getResiduoValue(i) !== 'No'" [class.text-gray-400]="getResiduoValue(i) !== 'No'" [class.border-gray-200]="getResiduoValue(i) !== 'No'">No</button>
+                              <button type="button" (click)="setResiduoValue(i, 'No Aplica')" class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all border-2" [class.bg-gray-500]="getResiduoValue(i) === 'No Aplica'" [class.text-white]="getResiduoValue(i) === 'No Aplica'" [class.border-gray-500]="getResiduoValue(i) === 'No Aplica'" [class.bg-white]="getResiduoValue(i) !== 'No Aplica'" [class.text-gray-400]="getResiduoValue(i) !== 'No Aplica'" [class.border-gray-200]="getResiduoValue(i) !== 'No Aplica'">N/A</button>
                             </div>
                           </td>
                           <td class="px-3 py-3"><input type="text" [(ngModel)]="formData['items_solidos'][i]['observaciones']" [name]="'residuo_solido_' + i + '_obs'" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-2 py-1.5 text-xs font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Observaciones..."></td>
@@ -170,7 +181,8 @@
                         <tr>
                           <th class="px-3 py-3 text-left text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-12">N°</th>
                           <th class="px-3 py-3 text-left text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actividades a Verificar</th>
-                          <th class="px-3 py-3 text-center text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-32">Verificación</th>
+                          <!-- ✅ CAMBIO: Verificación cambiado a Cumple -->
+                          <th class="px-3 py-3 text-center text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-48">Cumple</th>
                           <th class="px-3 py-3 text-left text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-48">Observaciones</th>
                         </tr>
                       </thead>
@@ -179,9 +191,11 @@
                           <td class="px-3 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 text-center">{{ i + 1 }}</td>
                           <td class="px-3 py-3 text-xs text-gray-700 dark:text-gray-300">{{ item }}</td>
                           <td class="px-3 py-3">
-                            <div class="flex items-center justify-center gap-2">
-                              <button type="button" (click)="setResiduoLiquidoValue(i, 'Si')" class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all border-2" [class.bg-green-500]="getResiduoLiquidoValue(i) === 'Si'" [class.text-white]="getResiduoLiquidoValue(i) === 'Si'" [class.border-green-500]="getResiduoLiquidoValue(i) === 'Si'" [class.bg-white]="getResiduoLiquidoValue(i) !== 'Si'" [class.text-gray-400]="getResiduoLiquidoValue(i) !== 'Si'" [class.border-gray-200]="getResiduoLiquidoValue(i) !== 'Si'" [class.hover\:bg-green-50]="getResiduoLiquidoValue(i) !== 'Si'"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Sí</button>
-                              <button type="button" (click)="setResiduoLiquidoValue(i, 'No')" class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all border-2" [class.bg-rose-500]="getResiduoLiquidoValue(i) === 'No'" [class.text-white]="getResiduoLiquidoValue(i) === 'No'" [class.border-rose-500]="getResiduoLiquidoValue(i) === 'No'" [class.bg-white]="getResiduoLiquidoValue(i) !== 'No'" [class.text-gray-400]="getResiduoLiquidoValue(i) !== 'No'" [class.border-gray-200]="getResiduoLiquidoValue(i) !== 'No'" [class.hover\:bg-rose-50]="getResiduoLiquidoValue(i) !== 'No'"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg> No</button>
+                            <!-- ✅ CAMBIO: Agregada opción No Aplica -->
+                            <div class="flex items-center justify-center gap-1">
+                              <button type="button" (click)="setResiduoLiquidoValue(i, 'Si')" class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all border-2" [class.bg-green-500]="getResiduoLiquidoValue(i) === 'Si'" [class.text-white]="getResiduoLiquidoValue(i) === 'Si'" [class.border-green-500]="getResiduoLiquidoValue(i) === 'Si'" [class.bg-white]="getResiduoLiquidoValue(i) !== 'Si'" [class.text-gray-400]="getResiduoLiquidoValue(i) !== 'Si'" [class.border-gray-200]="getResiduoLiquidoValue(i) !== 'Si'">Sí</button>
+                              <button type="button" (click)="setResiduoLiquidoValue(i, 'No')" class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all border-2" [class.bg-rose-500]="getResiduoLiquidoValue(i) === 'No'" [class.text-white]="getResiduoLiquidoValue(i) === 'No'" [class.border-rose-500]="getResiduoLiquidoValue(i) === 'No'" [class.bg-white]="getResiduoLiquidoValue(i) !== 'No'" [class.text-gray-400]="getResiduoLiquidoValue(i) !== 'No'" [class.border-gray-200]="getResiduoLiquidoValue(i) !== 'No'">No</button>
+                              <button type="button" (click)="setResiduoLiquidoValue(i, 'No Aplica')" class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all border-2" [class.bg-gray-500]="getResiduoLiquidoValue(i) === 'No Aplica'" [class.text-white]="getResiduoLiquidoValue(i) === 'No Aplica'" [class.border-gray-500]="getResiduoLiquidoValue(i) === 'No Aplica'" [class.bg-white]="getResiduoLiquidoValue(i) !== 'No Aplica'" [class.text-gray-400]="getResiduoLiquidoValue(i) !== 'No Aplica'" [class.border-gray-200]="getResiduoLiquidoValue(i) !== 'No Aplica'">N/A</button>
                             </div>
                           </td>
                           <td class="px-3 py-3"><input type="text" [(ngModel)]="formData['items_liquidos'][i]['observaciones']" [name]="'residuo_liquido_' + i + '_obs'" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-2 py-1.5 text-xs font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Observaciones..."></td>
@@ -192,9 +206,19 @@
                 </div>
               </div>
 
-              <div>
-                <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">4.</span> Observaciones Generales</label>
-                <textarea [(ngModel)]="formData['observaciones_generales']" name="observaciones_generales" rows="3" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all resize-none" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ingrese observaciones generales..."></textarea>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">4.</span> Observaciones Generales</label>
+                  <textarea [(ngModel)]="formData['observaciones_generales']" name="observaciones_generales" rows="3" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all resize-none" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ingrese observaciones generales..."></textarea>
+                </div>
+                <!-- ✅ CAMBIO: Agregado Jefe de Calidad -->
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">5.</span> Jefe de Calidad</label>
+                  <select [(ngModel)]="formData['jefe_calidad']" name="jefe_calidad" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
+                    <option value="" disabled>Seleccione el Jefe de Calidad...</option>
+                    <option *ngFor="let jefe of listaJefesCalidad" [value]="jefe">{{ jefe }}</option>
+                  </select>
+                </div>
               </div>
             </div>
 
@@ -208,7 +232,7 @@
                 <div>
                   <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">2.</span> Responsable</label>
                   <select [(ngModel)]="formData['responsable']" name="responsable" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
-                    <option value="" disabled>Seleccione el Jefe de Calidad...</option>
+                    <option value="" disabled>Seleccione el responsable...</option>
                     <option *ngFor="let jefe of listaJefesCalidad" [value]="jefe">{{ jefe }}</option>
                   </select>
                 </div>
@@ -227,7 +251,8 @@
                         <tr>
                           <th class="px-3 py-3 text-left text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-12">N°</th>
                           <th class="px-3 py-3 text-left text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Aspecto a Verificar</th>
-                          <th class="px-3 py-3 text-center text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-32">Verificación</th>
+                          <!-- ✅ CAMBIO: Verificación cambiado a Cumple y convertido a lista desplegable -->
+                          <th class="px-3 py-3 text-center text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-48">Cumple</th>
                           <th class="px-3 py-3 text-left text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-48">Observaciones</th>
                         </tr>
                       </thead>
@@ -236,10 +261,13 @@
                           <td class="px-3 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 text-center">{{ i + 1 }}</td>
                           <td class="px-3 py-3 text-xs text-gray-700 dark:text-gray-300">{{ item }}</td>
                           <td class="px-3 py-3">
-                            <div class="flex items-center justify-center gap-2">
-                              <button type="button" (click)="setPlagasValue(i, 'Si')" class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all border-2" [class.bg-green-500]="getPlagasValue(i) === 'Si'" [class.text-white]="getPlagasValue(i) === 'Si'" [class.border-green-500]="getPlagasValue(i) === 'Si'" [class.bg-white]="getPlagasValue(i) !== 'Si'" [class.text-gray-400]="getPlagasValue(i) !== 'Si'" [class.border-gray-200]="getPlagasValue(i) !== 'Si'" [class.hover\:bg-green-50]="getPlagasValue(i) !== 'Si'"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Sí</button>
-                              <button type="button" (click)="setPlagasValue(i, 'No')" class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all border-2" [class.bg-rose-500]="getPlagasValue(i) === 'No'" [class.text-white]="getPlagasValue(i) === 'No'" [class.border-rose-500]="getPlagasValue(i) === 'No'" [class.bg-white]="getPlagasValue(i) !== 'No'" [class.text-gray-400]="getPlagasValue(i) !== 'No'" [class.border-gray-200]="getPlagasValue(i) !== 'No'" [class.hover\:bg-rose-50]="getPlagasValue(i) !== 'No'"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg> No</button>
-                            </div>
+                            <!-- ✅ CAMBIO: Lista desplegable con Si, No, No Aplica -->
+                            <select [(ngModel)]="formData['items_plagas'][i]['cumple']" [name]="'plagas_' + i + '_cumple'" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-2 py-1.5 text-xs font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
+                              <option value="" disabled>Seleccione...</option>
+                              <option value="Si">✅ Sí</option>
+                              <option value="No">❌ No</option>
+                              <option value="No Aplica">⚪ No Aplica</option>
+                            </select>
                           </td>
                           <td class="px-3 py-3"><input type="text" [(ngModel)]="formData['items_plagas'][i]['observaciones']" [name]="'plagas_' + i + '_obs'" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-2 py-1.5 text-xs font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Observaciones..."></td>
                         </tr>
@@ -249,20 +277,27 @@
                 </div>
               </div>
 
-              <div>
-                <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">4.</span> Medidas Preventivas</label>
-                <textarea [(ngModel)]="formData['medidas_preventivas']" name="medidas_preventivas" rows="3" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all resize-none" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ingrese medidas preventivas..."></textarea>
-              </div>
-              <div>
-                <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">5.</span> Medidas Correctivas</label>
-                <textarea [(ngModel)]="formData['medidas_correctivas']" name="medidas_correctivas" rows="3" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all resize-none" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ingrese medidas correctivas..."></textarea>
-              </div>
-              <div>
-                <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">6.</span> Jefe de Control de Calidad</label>
-                <select [(ngModel)]="formData['jefe_calidad']" name="jefe_calidad" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
-                  <option value="" disabled>Seleccione el Jefe de Calidad...</option>
-                  <option *ngFor="let jefe of listaJefesCalidad" [value]="jefe">{{ jefe }}</option>
-                </select>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">4.</span> Medidas Preventivas</label>
+                  <textarea [(ngModel)]="formData['medidas_preventivas']" name="medidas_preventivas" rows="3" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all resize-none" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ingrese medidas preventivas..."></textarea>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">5.</span> Medidas Correctivas</label>
+                  <textarea [(ngModel)]="formData['medidas_correctivas']" name="medidas_correctivas" rows="3" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all resize-none" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ingrese medidas correctivas..."></textarea>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">6.</span> Observaciones</label>
+                  <textarea [(ngModel)]="formData['observaciones']" name="observaciones" rows="3" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all resize-none" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ingrese observaciones..."></textarea>
+                </div>
+                <!-- ✅ CAMBIO: Agregado Jefe de Calidad -->
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">7.</span> Jefe de Calidad</label>
+                  <select [(ngModel)]="formData['jefe_calidad']" name="jefe_calidad" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
+                    <option value="" disabled>Seleccione el Jefe de Calidad...</option>
+                    <option *ngFor="let jefe of listaJefesCalidad" [value]="jefe">{{ jefe }}</option>
+                  </select>
+                </div>
               </div>
             </div>
 
@@ -275,11 +310,12 @@
                 </div>
                 <div>
                   <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">2.</span> Punto de Toma</label>
+                  <!-- ✅ CAMBIO: Quitada línea de envasado, agregado grifo de agua potable -->
                   <select [(ngModel)]="formData['punto_toma_de']" name="punto_toma_de" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
                     <option value="" disabled>Seleccione...</option>
                     <option value="Grifo de produccion">Grifo de producción</option>
                     <option value="Tanque almacenamiento">Tanque almacenamiento</option>
-                    <option value="Linea envasado">Línea envasado</option>
+                    <option value="Grifo de agua potable">Grifo de agua potable</option>
                   </select>
                 </div>
                 <div>
@@ -287,12 +323,20 @@
                   <input type="number" step="0.1" [(ngModel)]="formData['ph']" name="ph" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ej: 7.2">
                 </div>
                 <div>
-                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">4.</span> Cloro (ppm)</label>
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">4.</span> Cloro (mg/L)</label>
                   <input type="number" step="0.1" [(ngModel)]="formData['cloro']" name="cloro" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ej: 1.5">
                 </div>
                 <div class="sm:col-span-2 lg:col-span-3">
                   <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">5.</span> Observaciones</label>
                   <textarea [(ngModel)]="formData['observaciones']" name="observaciones" rows="3" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all resize-none" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ingrese observaciones..."></textarea>
+                </div>
+                <!-- ✅ CAMBIO: Agregado Jefe de Calidad -->
+                <div class="sm:col-span-2 lg:col-span-3">
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">6.</span> Jefe de Calidad</label>
+                  <select [(ngModel)]="formData['jefe_calidad']" name="jefe_calidad" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
+                    <option value="" disabled>Seleccione el Jefe de Calidad...</option>
+                    <option *ngFor="let jefe of listaJefesCalidad" [value]="jefe">{{ jefe }}</option>
+                  </select>
                 </div>
               </div>
             </div>
@@ -306,7 +350,14 @@
                 </div>
                 <div>
                   <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">2.</span> Nombre del Producto</label>
-                  <input type="text" [(ngModel)]="formData['nombre_producto']" name="nombre_producto" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ingrese nombre del producto">
+                  <!-- ✅ CAMBIO: Ahora es lista desplegable -->
+                  <select [(ngModel)]="formData['nombre_producto']" name="nombre_producto" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
+                    <option value="" disabled>Seleccione el producto...</option>
+                    <option value="Pan liso de 1000">Pan liso de 1000</option>
+                    <option value="Pan liso">Pan liso</option>
+                    <option value="Mogolla">Mogolla</option>
+                    <option value="Pan de queso">Pan de queso</option>
+                  </select>
                 </div>
                 <div>
                   <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">3.</span> Cantidad</label>
@@ -334,6 +385,14 @@
                 <div class="sm:col-span-2 lg:col-span-3">
                   <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">7.</span> Observaciones</label>
                   <textarea [(ngModel)]="formData['observaciones']" name="observaciones" rows="3" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all resize-none" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ingrese observaciones..."></textarea>
+                </div>
+                <!-- ✅ CAMBIO: Agregado Jefe de Calidad -->
+                <div class="sm:col-span-2 lg:col-span-3">
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">8.</span> Jefe de Calidad</label>
+                  <select [(ngModel)]="formData['jefe_calidad']" name="jefe_calidad" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
+                    <option value="" disabled>Seleccione el Jefe de Calidad...</option>
+                    <option *ngFor="let jefe of listaJefesCalidad" [value]="jefe">{{ jefe }}</option>
+                  </select>
                 </div>
               </div>
             </div>
@@ -377,23 +436,25 @@
                 </div>
               </div>
               <button type="button" (click)="agregarItemMP()" class="w-full flex items-center justify-center gap-2 py-2 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-xs font-semibold text-gray-500 dark:text-gray-400 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-all"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Agregar</button>
-              <div>
-                <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">Observaciones Generales</span></label>
-                <textarea [(ngModel)]="formData['observaciones_generales']" name="observaciones_generales" rows="2" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all resize-none" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ingrese observaciones generales..."></textarea>
-              </div>
-              <div>
-                <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">Operario Responsable</span></label>
-                <select [(ngModel)]="formData['operario_responsable']" name="operario_responsable" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
-                  <option value="" disabled>Seleccione el empleado...</option>
-                  <option *ngFor="let emp of listaEmpleadosOperativos" [value]="emp">{{ emp }}</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">Jefe de Calidad</span></label>
-                <select [(ngModel)]="formData['jefe_calidad']" name="jefe_calidad" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
-                  <option value="" disabled>Seleccione el Jefe de Calidad...</option>
-                  <option *ngFor="let jefe of listaJefesCalidad" [value]="jefe">{{ jefe }}</option>
-                </select>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">Observaciones Generales</span></label>
+                  <textarea [(ngModel)]="formData['observaciones_generales']" name="observaciones_generales" rows="2" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all resize-none" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" placeholder="Ingrese observaciones generales..."></textarea>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">Operario Responsable</span></label>
+                  <select [(ngModel)]="formData['operario_responsable']" name="operario_responsable" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
+                    <option value="" disabled>Seleccione el empleado...</option>
+                    <option *ngFor="let emp of listaEmpleadosOperativos" [value]="emp">{{ emp }}</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5"><span class="mr-1" [style.color]="'var(--color-primary)'">Jefe de Calidad</span></label>
+                  <select [(ngModel)]="formData['jefe_calidad']" name="jefe_calidad" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
+                    <option value="" disabled>Seleccione el Jefe de Calidad...</option>
+                    <option *ngFor="let jefe of listaJefesCalidad" [value]="jefe">{{ jefe }}</option>
+                  </select>
+                </div>
               </div>
             </div>
 
@@ -435,7 +496,7 @@
               </div>
             </div>
 
-            <!-- ✅ FORMULARIO GENÉRICO para todos los demás -->
+            <!-- ✅ FORMULARIO GENÉRICO para todos los demás (Limpieza, Verificación, Hornos, etc.) -->
             <div *ngIf="formatType !== 'higienicas' && formatType !== 'residuos' && formatType !== 'plagas' && formatType !== 'ph-cloro' && formatType !== 'devolucion' && formatType !== 'materia-prima' && formatType !== 'temp-hr'" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <ng-container *ngFor="let field of currentConfig?.fields; let i = index">
                 <div [class.sm:col-span-2]="field.type === 'textarea' || (field.type === 'text' && field.key === 'observaciones')" [class.lg:col-span-3]="field.type === 'textarea' || (field.type === 'text' && field.key === 'observaciones')">
@@ -459,10 +520,10 @@
 
                   <textarea *ngIf="field.type === 'textarea'" [(ngModel)]="formData[field.key]" [name]="field.key" rows="3" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none transition-all resize-none" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'" [placeholder]="'Ingrese ' + field.label"></textarea>
 
-                  <!-- Select Responsable (Jefe de Calidad) -->
+                  <!-- Select Responsable (Jefe de Calidad / Supervisor) -->
                   <div *ngIf="field.type === 'select-responsable'" class="relative">
                     <select [(ngModel)]="formData[field.key]" [name]="field.key" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-medium text-gray-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer pr-8" [style.--tw-ring-color]="'var(--color-primary)'" [style.--tw-border-color]="'var(--color-primary)'">
-                      <option value="" disabled>Seleccione el Jefe de Calidad...</option>
+                      <option value="" disabled>Seleccione el responsable...</option>
                       <option *ngFor="let jefe of listaJefesCalidad" [value]="jefe">{{ jefe }}</option>
                     </select>
                     <svg class="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>

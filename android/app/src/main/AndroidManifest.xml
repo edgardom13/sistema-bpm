@@ -35,7 +35,20 @@
         </provider>
     </application>
 
-    <!-- Permissions -->
-
+    <!-- ================= PERMISOS ================= -->
+    
+    <!-- Permiso básico de internet (ya lo tenías) -->
     <uses-permission android:name="android.permission.INTERNET" />
+    
+    <!-- ✅ PERMISOS AGREGADOS PARA NOTIFICACIONES PUSH -->
+    
+    <!-- 1. OBLIGATORIO para Android 13 (API 33) o superior para mostrar notificaciones -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    
+    <!-- 2. RECOMENDADO: Permite que el celular vibre cuando llega una alerta -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    
+    <!-- 3. OPCIONAL PERO ÚTIL: Permite que el sistema reinicie los servicios de notificación si el celular se apaga y prende -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
 </manifest>

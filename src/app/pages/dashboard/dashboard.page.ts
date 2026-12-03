@@ -1,7 +1,9 @@
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { SupabaseService } from '../../services/supabase.service';
+import { NotificationService } from '../../services/notification.service'; // ✅ AÑADIDO
 import { Chart, registerables } from 'chart.js';
+import { Subscription } from 'rxjs'; // ✅ AÑADIDO
 
 Chart.register(...registerables);
 
@@ -42,21 +44,45 @@ export class DashboardPage implements OnInit, OnDestroy {
   causasDevolucion: { causa: string; cantidad: number }[] = [];
   charts: Chart[] = [];
 
+  // ✅ AÑADIDO: Suscripción para escuchar cambios en tiempo real
+  private alertSubscription?: Subscription;
+
   private formatToRoute: { [key: string]: string } = {
     'SGI-FLD-02': 'limpiezaydesinfeccion', 'SGI-FVL-06': 'verificacion', 'SGI-FT-01': 'hornos',
     'SGI-FPH-03': 'higienicas', 'SGI-FIR-04': 'residuos', 'SGI-FPC-05': 'plagas',
     'SGI-FCFA-07': 'ph-cloro', 'SGI-TZP-08': 'devolucion', 'SGI-FMP-09': 'materia-prima', 'SGI-FTHR-11': 'temp-hr'
   };
 
-  constructor(private supabaseService: SupabaseService, private router: Router) {}
+  constructor(
+    private supabaseService: SupabaseService, 
+    private router: Router,
+    private notificationService: NotificationService // ✅ AÑADIDO
+  ) {}
 
   async ngOnInit() {
     this.fechaHoy = this.formatDate(new Date());
     await this.cargarDashboard();
+    
+    // ✅ AÑADIDO: Suscribirse a cambios en tiempo real
+    this.subscribeToAlerts();
   }
 
   ngOnDestroy() {
     this.charts.forEach(chart => chart.destroy());
+    
+    // ✅ AÑADIDO: Limpiar suscripción para evitar fugas de memoria
+    if (this.alertSubscription) {
+      this.alertSubscription.unsubscribe();
+    }
+  }
+
+  // ✅ AÑADIDO: Método para escuchar cambios en tiempo real desde el NotificationService
+  private subscribeToAlerts() {
+    this.alertSubscription = this.notificationService.alerts$.subscribe(() => {
+      // Cuando cambian las alertas en el servicio (nueva o reconocida), 
+      // recargamos la lista de alertas del dashboard para mantener la UI sincronizada.
+      this.cargarAlertas();
+    });
   }
 
   async cargarDashboard() {

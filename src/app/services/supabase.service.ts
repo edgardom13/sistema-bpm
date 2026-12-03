@@ -6,16 +6,24 @@ import { environment } from '../../environments/environment';
   providedIn: 'root'
 })
 export class SupabaseService {
-  private supabase: SupabaseClient; // ✅ Solo UNA vez
+  private supabase: SupabaseClient;
 
   constructor() {
     this.supabase = createClient(
       environment.supabase.url,
-      environment.supabase.key
+      environment.supabase.key,
+      {
+        auth: {
+          // ✅ CAMBIO CLAVE: Usar sessionStorage para aislar las pestañas
+          storage: typeof window !== 'undefined' ? window.sessionStorage : undefined,
+          autoRefreshToken: true,
+          persistSession: true,
+          detectSessionInUrl: true
+        }
+      }
     );
   }
 
-  // Getter para exponer el Storage
   get storage() {
     return this.supabase.storage;
   }
@@ -24,27 +32,22 @@ export class SupabaseService {
     return this.supabase;
   }
 
-  async signIn(email: string, password: string) {
-    return await this.supabase.auth.signInWithPassword({
-      email,
-      password
-    });
+  // ✅ AGREGADO DE VUELTA: Para que tu código actual compile sin errores
+  async getCurrentUser() {
+    const { data: { user } } = await this.supabase.auth.getUser();
+    return user;
   }
 
-  async signUp(email: string, password: string) {
-    return await this.supabase.auth.signUp({
-      email,
-      password
-    });
+  async signIn(email: string, password: string) {
+    return await this.supabase.auth.signInWithPassword({ email, password });
+  }
+
+  async signUp(email: string, password: string, options?: any) {
+    return await this.supabase.auth.signUp({ email, password, options });
   }
 
   async signOut() {
     return await this.supabase.auth.signOut();
-  }
-
-  async getCurrentUser() {
-    const { data: { user } } = await this.supabase.auth.getUser();
-    return user;
   }
 
   from(table: string) {

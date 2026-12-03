@@ -231,10 +231,9 @@ export class ProfilePage implements OnInit {
     await confirm.present();
   }
 
-  async guardarPerfil(silent = false) {
+    async guardarPerfil(silent = false) {
     try {
       this.saving = true;
-      console.log(' Guardando perfil...', this.profileData);
       
       const { error } = await this.supabaseService.getSupabase().auth.updateUser({
         data: {
@@ -242,26 +241,22 @@ export class ProfilePage implements OnInit {
           phone: this.profileData.phone,
           role: this.profileData.role,
           company: this.profileData.company,
-          avatar_url: this.profileData.avatar_url.split('?')[0] // Remover cache buster
+          avatar_url: this.profileData.avatar_url.split('?')[0]
         }
       });
 
-      if (error) {
-        console.error(' Error guardando:', error);
-        throw error;
-      }
+      if (error) throw error;
 
-      // Actualizar localStorage
-      const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
-      Object.assign(storedUser, this.profileData);
-      localStorage.setItem('user', JSON.stringify(storedUser));
+      // ❌ ELIMINA ESTAS 3 LÍNEAS:
+      // const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+      // Object.assign(storedUser, this.profileData);
+      // localStorage.setItem('user', JSON.stringify(storedUser));
 
       if (!silent) {
         await this.showToast('Perfil actualizado correctamente', 'success');
       }
       
-      // Recargar para asegurar que todo esté sincronizado
-      await this.cargarPerfil();
+      await this.cargarPerfil(); // Esto ya refresca los datos correctamente desde Supabase
       
     } catch (error: any) {
       console.error('Error guardando perfil:', error);

@@ -18,6 +18,11 @@ const config: CapacitorConfig = {
       spinnerColor: '#FFFFFF',
       spinnerStyle: 'small'
     },
+    LocalNotifications: {
+      smallIcon: 'ic_stat_icon_config_sample',
+      iconColor: '#FF8000',
+      sound: 'beep.wav' // Opcional: sonido personalizado
+    }
   }
 };
 

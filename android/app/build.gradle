@@ -1,17 +1,20 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "com.pandelsur.bpm"
-    compileSdk = rootProject.ext.compileSdkVersion
-        defaultConfig {
-    applicationId "com.tuapp.bpm"  // o el ID que tengas
-    minSdkVersion 24
-    targetSdkVersion 34
-    versionCode 2
-    versionName "1.0.1"
-    
-    testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-}
+    namespace "com.pandelsur.bpm"
+    compileSdk rootProject.ext.compileSdkVersion
+
+    defaultConfig {
+        // ✅ CORREGIDO: Debe coincidir con el namespace y con tu capacitor.config.ts
+        applicationId "com.pandelsur.bpm"
+        minSdkVersion 24
+        targetSdkVersion 34
+        versionCode 2
+        versionName "1.0.1"
+        
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
     buildTypes {
         release {
             minifyEnabled false
@@ -21,7 +24,7 @@ android {
 }
 
 repositories {
-    flatDir{
+    flatDir {
         dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
     }
 }
@@ -32,6 +35,12 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
+    
+    // ✅ AGREGADO: Dependencias de Firebase (OBLIGATORIO para Push Notifications)
+    implementation platform('com.google.firebase:firebase-bom:32.8.0')
+    implementation 'com.google.firebase:firebase-messaging'
+    implementation 'com.google.firebase:firebase-analytics'
+
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
@@ -40,6 +49,7 @@ dependencies {
 
 apply from: 'capacitor.build.gradle'
 
+// ✅ Este bloque es excelente: aplica el plugin de Google SOLO si el archivo existe
 try {
     def servicesJSON = file('google-services.json')
     if (servicesJSON.text) {

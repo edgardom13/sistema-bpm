@@ -20,7 +20,7 @@ export class ExportarPage implements OnInit {
     { value: 'SGI-FLD-02', label: 'Limpieza y Desinfección', icon: '🧹' },
     { value: 'SGI-FVL-06', label: 'Verificación de Limpieza', icon: '🔍' },
     { value: 'SGI-FPH-03', label: 'Prácticas Higiénicas', icon: '✨' },
-    { value: 'SGI-FIR-04', label: 'Inspección de Residuos', icon: '️' },
+    { value: 'SGI-FIR-04', label: 'Inspección de Residuos', icon: '🗑️' },
     { value: 'SGI-FPC-05', label: 'Control de Plagas', icon: '🪲' },
     { value: 'SGI-FCFA-07', label: 'Seguimiento pH y Cloro', icon: '💧' },
     { value: 'SGI-TZP-08', label: 'Devolución de Producto', icon: '🔄' },
@@ -53,15 +53,8 @@ export class ExportarPage implements OnInit {
   async cargarEstadisticas() {
     try {
       const supabase = this.exportService.getSupabase();
-      const { count } = await supabase
-        .from('checklists')
-        .select('*', { count: 'exact', head: true });
-
-      const { data } = await supabase
-        .from('checklists')
-        .select('created_at')
-        .order('created_at', { ascending: false })
-        .limit(1);
+      const { count } = await supabase.from('checklists').select('*', { count: 'exact', head: true });
+      const { data } = await supabase.from('checklists').select('created_at').order('created_at', { ascending: false }).limit(1);
 
       this.stats.totalRegistros = count || 0;
       if (data && data.length > 0) {
@@ -74,15 +67,11 @@ export class ExportarPage implements OnInit {
 
   async previewData() {
     this.loadingPreview = true;
-    
     try {
       const data = await this.exportService.getFilteredData(this.filters);
-      
       this.previewCount = data.length;
       this.previewDataList = data.slice(0, 10).map(reg => this.mapRegistro(reg));
-      
       this.updateActiveFilters();
-
     } catch (error) {
       console.error('Error en vista previa:', error);
       this.previewDataList = [];
@@ -104,9 +93,8 @@ export class ExportarPage implements OnInit {
         resumen = data.aspecto_evaluar || '-';
         detalles = [
           { label: 'Responsable', value: data.responsable || '-' },
-          { label: 'Actividad', value: data.actividad || '-' },
-          { label: 'Concentración', value: data.concentracion ? `${data.concentracion}%` : '-' },
-          { label: 'Frecuencia', value: data.frecuencia || '-' }
+          { label: 'Agente', value: data.agente || '-' },
+          { label: 'Concentración', value: data.concentracion ? `${data.concentracion}%` : '-' }
         ];
         break;
       case 'SGI-FVL-06':
@@ -114,7 +102,6 @@ export class ExportarPage implements OnInit {
         detalles = [
           { label: 'Responsable', value: data.responsable || '-' },
           { label: 'Cumple', value: data.cumple || '-' },
-          { label: 'Procedimiento', value: data.procedimiento || '-' },
           { label: 'Verificado', value: data.verificado || '-' }
         ];
         break;
@@ -131,14 +118,49 @@ export class ExportarPage implements OnInit {
         const totalItems = data.items?.length || 0;
         detalles = [
           { label: 'Cargo', value: data.cargo || '-' },
-          { label: 'Cumplimiento', value: `${cumpleCount}/${totalItems} ítems` },
-          { label: 'Responsable', value: data.responsable_checkeo || '-' }
+          { label: 'Cumplimiento', value: `${cumpleCount}/${totalItems} ítems` }
         ];
         break;
       case 'SGI-FIR-04':
         resumen = data.area_inspeccionada || '-';
         detalles = [
-          { label: 'Responsable', value: data.responsable || '-' }
+          { label: 'Responsable', value: data.responsable || '-' },
+          { label: 'Jefe Calidad', value: data.jefe_calidad || '-' }
+        ];
+        break;
+      case 'SGI-FPC-05':
+        resumen = data.area_inspeccionada || '-';
+        detalles = [
+          { label: 'Responsable', value: data.responsable || '-' },
+          { label: 'Jefe Calidad', value: data.jefe_calidad || '-' }
+        ];
+        break;
+      case 'SGI-FCFA-07':
+        resumen = `pH: ${data.ph || '-'} | Cloro: ${data.cloro || '-'}`;
+        detalles = [
+          { label: 'Punto', value: data.punto_toma_de || '-' },
+          { label: 'Jefe Calidad', value: data.jefe_calidad || '-' }
+        ];
+        break;
+      case 'SGI-TZP-08':
+        resumen = data.nombre_producto || '-';
+        detalles = [
+          { label: 'Cantidad', value: data.cantidad || '-' },
+          { label: 'Cliente', value: data.cliente || '-' },
+          { label: 'Jefe Calidad', value: data.jefe_calidad || '-' }
+        ];
+        break;
+      case 'SGI-FMP-09':
+        resumen = data.operario_responsable || '-';
+        detalles = [
+          { label: 'Jefe Calidad', value: data.jefe_calidad || '-' },
+          { label: 'Items', value: `${data.items_mp?.length || 0} registrados` }
+        ];
+        break;
+      case 'SGI-FTHR-11':
+        resumen = `Registros: ${data.items_temp_hr?.length || 0}`;
+        detalles = [
+          { label: 'Jefe Calidad', value: data.jefe_calidad || '-' }
         ];
         break;
       default:
@@ -150,7 +172,7 @@ export class ExportarPage implements OnInit {
       formato: this.getFormatName(formatType),
       formatoIcon: this.getFormatIcon(formatType),
       formatoColor: this.getFormatColor(formatType),
-      dia: data.dia || '-',
+      dia: data.dia || data.fecha || '-',
       resumen,
       detalles,
       fechaRegistro: new Date(reg.created_at).toLocaleString('es-ES')
@@ -159,66 +181,42 @@ export class ExportarPage implements OnInit {
 
   private getFormatName(formatType: string): string {
     const map: { [key: string]: string } = {
-      'SGI-FT-01': 'Hornos',
-      'SGI-FLD-02': 'Limpieza',
-      'SGI-FVL-06': 'Verificación',
-      'SGI-FPH-03': 'Higiénicas',
-      'SGI-FIR-04': 'Residuos',
-      'SGI-FPC-05': 'Plagas',
-      'SGI-FCFA-07': 'pH/Cloro',
-      'SGI-TZP-08': 'Devolución',
-      'SGI-FMP-09': 'Materia Prima',
-      'SGI-FTHR-11': 'Temp/HR'
+      'SGI-FT-01': 'Hornos', 'SGI-FLD-02': 'Limpieza', 'SGI-FVL-06': 'Verificación',
+      'SGI-FPH-03': 'Higiénicas', 'SGI-FIR-04': 'Residuos', 'SGI-FPC-05': 'Plagas',
+      'SGI-FCFA-07': 'pH/Cloro', 'SGI-TZP-08': 'Devolución', 'SGI-FMP-09': 'Materia Prima', 'SGI-FTHR-11': 'Temp/HR'
     };
     return map[formatType] || formatType;
   }
 
   private getFormatIcon(formatType: string): string {
     const map: { [key: string]: string } = {
-      'SGI-FT-01': '🔥',
-      'SGI-FLD-02': '🧹',
-      'SGI-FVL-06': '🔍',
-      'SGI-FPH-03': '✨',
-      'SGI-FIR-04': '🗑️',
-      'SGI-FPC-05': '',
-      'SGI-FCFA-07': '💧',
-      'SGI-TZP-08': '🔄',
-      'SGI-FMP-09': '📦',
-      'SGI-FTHR-11': '🌡️'
+      'SGI-FT-01': '🔥', 'SGI-FLD-02': '🧹', 'SGI-FVL-06': '🔍', 'SGI-FPH-03': '✨',
+      'SGI-FIR-04': '🗑️', 'SGI-FPC-05': '🪲', 'SGI-FCFA-07': '💧', 'SGI-TZP-08': '🔄',
+      'SGI-FMP-09': '📦', 'SGI-FTHR-11': '🌡️'
     };
     return map[formatType] || '📋';
   }
 
   private getFormatColor(formatType: string): string {
     const map: { [key: string]: string } = {
-      'SGI-FT-01': 'orange',
-      'SGI-FLD-02': 'blue',
-      'SGI-FVL-06': 'emerald',
-      'SGI-FPH-03': 'purple',
-      'SGI-FIR-04': 'amber',
-      'SGI-FPC-05': 'rose',
-      'SGI-FCFA-07': 'cyan',
-      'SGI-TZP-08': 'violet',
-      'SGI-FMP-09': 'fuchsia',
-      'SGI-FTHR-11': 'teal'
+      'SGI-FT-01': 'orange', 'SGI-FLD-02': 'blue', 'SGI-FVL-06': 'emerald', 'SGI-FPH-03': 'purple',
+      'SGI-FIR-04': 'amber', 'SGI-FPC-05': 'rose', 'SGI-FCFA-07': 'cyan', 'SGI-TZP-08': 'violet',
+      'SGI-FMP-09': 'fuchsia', 'SGI-FTHR-11': 'teal'
     };
     return map[formatType] || 'gray';
   }
 
   updateActiveFilters() {
     this.activeFilters = [];
-    
     if (this.filters.startDate) {
       const label = this.filters.endDate && this.filters.startDate === this.filters.endDate
         ? `📅 Fecha: ${this.formatDate(this.filters.startDate)}`
         : ` Desde: ${this.formatDate(this.filters.startDate)}`;
       this.activeFilters.push({ key: 'startDate', label });
     }
-    
     if (this.filters.endDate && this.filters.endDate !== this.filters.startDate) {
       this.activeFilters.push({ key: 'endDate', label: `📅 Hasta: ${this.formatDate(this.filters.endDate)}` });
     }
-    
     if (this.filters.formatType) {
       const format = this.formatOptions.find(f => f.value === this.filters.formatType);
       this.activeFilters.push({ key: 'formatType', label: `${format?.icon || '📋'} ${format?.label || this.filters.formatType}` });
@@ -240,26 +238,17 @@ export class ExportarPage implements OnInit {
       await this.showToast('No hay registros que coincidan con los filtros', 'error');
       return;
     }
-
-    const loading = await this.loadingCtrl.create({
-      message: ` Exportando ${this.previewCount} registros a Excel...`,
-      duration: 0
-    });
+    const loading = await this.loadingCtrl.create({ message: `Exportando ${this.previewCount} registros a Excel...`, duration: 0 });
     await loading.present();
-
     try {
       this.exporting = true;
       const result = await this.exportService.exportToExcel(this.filters);
       await loading.dismiss();
-      
-      if (result.success) {
-        await this.showToast(`✅ Exportados ${result.count} registros a Excel`, 'success');
-      } else {
-        await this.showToast('❌ Error al exportar: ' + (result.error as any).message, 'error');
-      }
-    } catch (error) {
+      if (result.success) await this.showToast(`✅ Exportados ${result.count} registros a Excel`, 'success');
+      else await this.showToast('❌ Error al exportar: ' + (result.error as any), 'error');
+    } catch (error: any) {
       await loading.dismiss();
-      await this.showToast('❌ Error: ' + (error as any).message, 'error');
+      await this.showToast('❌ Error: ' + error.message, 'error');
     } finally {
       this.exporting = false;
     }
@@ -270,47 +259,29 @@ export class ExportarPage implements OnInit {
       await this.showToast('No hay registros que coincidan con los filtros', 'error');
       return;
     }
-
-    const loading = await this.loadingCtrl.create({
-      message: `📄 Generando PDF con ${this.previewCount} registros...`,
-      duration: 0
-    });
+    const loading = await this.loadingCtrl.create({ message: `Generando PDF con ${this.previewCount} registros...`, duration: 0 });
     await loading.present();
-
     try {
       this.exporting = true;
       const result = await this.exportService.exportToPDF(this.filters);
       await loading.dismiss();
-      
-      if (result.success) {
-        await this.showToast(`✅ PDF generado con ${result.count} registros`, 'success');
-      } else {
-        await this.showToast('❌ Error al generar PDF: ' + (result.error as any).message, 'error');
-      }
-    } catch (error) {
+      if (result.success) await this.showToast(`✅ PDF generado con ${result.count} registros`, 'success');
+      else await this.showToast('❌ Error al generar PDF: ' + (result.error as any), 'error');
+    } catch (error: any) {
       await loading.dismiss();
-      await this.showToast('❌ Error: ' + (error as any).message, 'error');
+      await this.showToast('❌ Error: ' + error.message, 'error');
     } finally {
       this.exporting = false;
     }
   }
 
   async showToast(message: string, color: 'success' | 'error') {
-    const toast = await this.toastCtrl.create({
-      message,
-      duration: 3000,
-      position: 'top',
-      color
-    });
+    const toast = await this.toastCtrl.create({ message, duration: 3000, position: 'top', color });
     await toast.present();
   }
 
   clearFilters() {
-    this.filters = {
-      startDate: '',
-      endDate: '',
-      formatType: ''
-    };
+    this.filters = { startDate: '', endDate: '', formatType: '' };
     this.previewData();
   }
 }

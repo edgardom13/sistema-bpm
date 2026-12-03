@@ -31,7 +31,8 @@ export class NotificationService implements OnDestroy {
   
   private realtimeChannel?: RealtimeChannel;
   private pollingInterval?: any;
-  private POLLING_TIME = 10000; // Consultar cada 10 segundos
+  private POLLING_TIME = 10000;
+  private currentToday = '';
 
   private formatToRoute: { [key: string]: string } = {
     'SGI-FLD-02': 'limpiezaydesinfeccion',
@@ -46,34 +47,92 @@ export class NotificationService implements OnDestroy {
     'SGI-FTHR-11': 'temp-hr'
   };
 
-  constructor(private supabaseService: SupabaseService) {}
+  private persistentFormats = ['SGI-FT-01'];
+
+  constructor(private supabaseService: SupabaseService) {
+    this.currentToday = this.obtenerFechaSistema();
+    console.log('🔔 NotificationService iniciado. Fecha:', this.currentToday);
+  }
 
   ngOnDestroy() {
     this.stopPolling();
     this.unsubscribeFromAlerts();
   }
 
-  // ✅ NUEVO: Polling como respaldo para Vercel
+  private obtenerFechaSistema(): string {
+    const formatter = new Intl.DateTimeFormat('es-CO', {
+      timeZone: 'America/Bogota',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
+    const parts = formatter.formatToParts(new Date());
+    const year = parts.find(p => p.type === 'year')?.value || '';
+    const month = parts.find(p => p.type === 'month')?.value || '';
+    const day = parts.find(p => p.type === 'day')?.value || '';
+    return `${year}-${month}-${day}`;
+  }
+
+  // ✅ FUNCIÓN CRÍTICA: Genera timestamp ISO válido
+  private getValidTimestamp(): string {
+    return new Date().toISOString();
+  }
+
   startPolling() {
     this.stopPolling();
-    this.getAlerts(20);
+    this.getAlerts(50);
     this.pollingInterval = setInterval(() => {
-      this.getAlerts(20);
+      this.getAlerts(50);
     }, this.POLLING_TIME);
-    console.log('✅ Polling iniciado (cada 10s)');
   }
 
   stopPolling() {
     if (this.pollingInterval) {
       clearInterval(this.pollingInterval);
       this.pollingInterval = undefined;
-      console.log('⏹️ Polling detenido');
+    }
+  }
+
+  async cleanupOldAlerts(plantId: string, today: string) {
+    try {
+      console.log('🧹 Limpiando alertas anteriores a:', today);
+
+      const { data: oldAlerts, error: fetchError } = await this.supabaseService
+        .from('alerts')
+        .select('id, format_type, dia, acknowledged, created_at')
+        .eq('plant_id', plantId)
+        .neq('dia', today)
+        .eq('acknowledged', false);
+
+      if (fetchError || !oldAlerts || oldAlerts.length === 0) {
+        return;
+      }
+
+      const alertsToDelete = oldAlerts.filter(alert => {
+        const isPersistent = this.persistentFormats.includes(alert.format_type);
+        return !isPersistent;
+      });
+
+      if (alertsToDelete.length === 0) return;
+
+      console.log(`️ Eliminando ${alertsToDelete.length} alertas antiguas`);
+
+      for (const alert of alertsToDelete) {
+        await this.supabaseService
+          .from('alerts')
+          .delete()
+          .eq('id', alert.id);
+      }
+
+      console.log('✅ Limpieza completada');
+    } catch (error) {
+      console.error('❌ Error en cleanupOldAlerts:', error);
     }
   }
 
   async checkMissingDailyForms(plantId: string, today: string) {
     try {
-      console.log(' Verificando formularios faltantes para:', today);
+      console.log('🔍 Verificando formularios faltantes para:', today);
       
       for (const [formatCode, formatName] of Object.entries(this.formatToRoute)) {
         const { data: checklists, error: checkError } = await this.supabaseService
@@ -87,24 +146,29 @@ export class NotificationService implements OnDestroy {
         if (checkError) continue;
 
         if (checklists && checklists.length > 0) {
-          const { data: alertsToUpdate } = await this.supabaseService
-            .from('alerts')
-            .select('id')
-            .eq('plant_id', plantId)
-            .eq('format_type', formatCode)
-            .eq('parameter', 'falta_diligenciar')
-            .eq('acknowledged', false);
+          const isPersistent = this.persistentFormats.includes(formatCode);
+          
+          if (!isPersistent) {
+            const { data: alertsToUpdate } = await this.supabaseService
+              .from('alerts')
+              .select('id')
+              .eq('plant_id', plantId)
+              .eq('format_type', formatCode)
+              .eq('parameter', 'falta_diligenciar')
+              .eq('dia', today)
+              .eq('acknowledged', false);
 
-          if (alertsToUpdate && alertsToUpdate.length > 0) {
-            for (const alert of alertsToUpdate) {
-              await this.supabaseService
-                .from('alerts')
-                .update({ 
-                  acknowledged: true,
-                  acknowledged_by: null,
-                  acknowledged_at: new Date().toISOString()
-                })
-                .eq('id', alert.id);
+            if (alertsToUpdate && alertsToUpdate.length > 0) {
+              for (const alert of alertsToUpdate) {
+                await this.supabaseService
+                  .from('alerts')
+                  .update({ 
+                    acknowledged: true,
+                    acknowledged_by: 'system_auto_resolve',
+                    acknowledged_at: this.getValidTimestamp()
+                  })
+                  .eq('id', alert.id);
+              }
             }
           }
         } else {
@@ -119,6 +183,7 @@ export class NotificationService implements OnDestroy {
             .limit(1);
 
           if (!existingAlert || existingAlert.length === 0) {
+            // ✅ CORRECCIÓN CRÍTICA: Usar timestamp ISO válido
             await this.supabaseService
               .from('alerts')
               .insert({
@@ -129,7 +194,7 @@ export class NotificationService implements OnDestroy {
                 severity: 'warning',
                 message: `El formulario de ${formatName} no ha sido diligenciado hoy.`,
                 acknowledged: false,
-                created_at: new Date().toISOString()
+                created_at: this.getValidTimestamp() // ← ISO válido
               });
           }
         }
@@ -139,22 +204,61 @@ export class NotificationService implements OnDestroy {
     }
   }
 
-  async getAlerts(limit: number = 20) {
+  async getAlerts(limit: number = 50) {
     try {
-      const { data, error } = await this.supabaseService
+      const today = this.obtenerFechaSistema();
+      const { data: userData } = await this.supabaseService.getSupabase().auth.getUser();
+      const plantId = userData?.user?.user_metadata?.['plant_id'] as string | undefined;
+
+      if (this.currentToday !== today) {
+        console.log(' Cambio de día detectado');
+        if (plantId) {
+          await this.cleanupOldAlerts(plantId, today);
+        }
+        this.currentToday = today;
+        this.alertsSubject.next([]);
+        this.unreadCount$.next(0);
+      }
+
+      // ✅ FILTRO DOBLE: dia = hoy Y created_at >= inicio del día
+      const startOfDay = new Date();
+      startOfDay.setHours(0, 0, 0, 0);
+
+      const { data: alertsToday, error: errorToday } = await this.supabaseService
         .from('alerts')
         .select('*')
+        .eq('dia', today)
         .eq('acknowledged', false)
+        .gte('created_at', startOfDay.toISOString())
         .order('created_at', { ascending: false })
         .limit(limit);
 
-      if (error) throw error;
+      if (errorToday) {
+        console.error(' Error obteniendo alertas:', errorToday);
+        this.alertsSubject.next([]);
+        this.unreadCount$.next(0);
+        return [];
+      }
 
-      this.alertsSubject.next(data || []);
-      this.updateUnreadCount(data || []);
-      return data || [];
+      // ✅ VALIDACIÓN: Filtrar alertas con created_at inválido
+      const validAlerts = (alertsToday || []).filter(alert => {
+        const isValidDate = !isNaN(new Date(alert.created_at).getTime());
+        if (!isValidDate) {
+          console.warn('⚠️ Alerta con created_at inválido:', alert.id, alert.created_at);
+        }
+        return isValidDate;
+      });
+
+      console.log(`✅ Encontradas ${validAlerts.length} alertas válidas de hoy`);
+
+      this.alertsSubject.next(validAlerts);
+      this.updateUnreadCount(validAlerts);
+      
+      return validAlerts;
     } catch (error) {
-      console.error('Error obteniendo alertas:', error);
+      console.error('❌ Error en getAlerts:', error);
+      this.alertsSubject.next([]);
+      this.unreadCount$.next(0);
       return [];
     }
   }
@@ -166,7 +270,7 @@ export class NotificationService implements OnDestroy {
         .update({ 
           acknowledged: true,
           acknowledged_by: userId,
-          acknowledged_at: new Date().toISOString()
+          acknowledged_at: this.getValidTimestamp()
         })
         .eq('id', alertId);
 
@@ -178,27 +282,30 @@ export class NotificationService implements OnDestroy {
       this.alertsSubject.next(updated);
       this.updateUnreadCount(updated);
     } catch (error) {
-      console.error('Error reconociendo alerta:', error);
+      console.error('❌ Error reconociendo alerta:', error);
     }
   }
 
   async acknowledgeAllAlerts(userId: string) {
     try {
+      const today = this.obtenerFechaSistema();
+      
       const { error } = await this.supabaseService
         .from('alerts')
         .update({ 
           acknowledged: true,
           acknowledged_by: userId,
-          acknowledged_at: new Date().toISOString()
+          acknowledged_at: this.getValidTimestamp()
         })
+        .eq('dia', today)
         .eq('acknowledged', false);
 
       if (error) throw error;
 
       this.alertsSubject.next([]);
-      this.updateUnreadCount([]);
+      this.unreadCount$.next(0);
     } catch (error) {
-      console.error('Error reconociendo todas las alertas:', error);
+      console.error('❌ Error reconociendo todas las alertas:', error);
     }
   }
 
@@ -215,11 +322,17 @@ export class NotificationService implements OnDestroy {
         schema: 'public', 
         table: 'alerts' 
       }, (payload) => {
-        const current = this.alertsSubject.getValue();
         const newAlert = payload.new as Alert;
-        if (!newAlert.acknowledged) {
-          this.alertsSubject.next([newAlert, ...current]);
-          this.updateUnreadCount([newAlert, ...current]);
+        const today = this.obtenerFechaSistema();
+        
+        if (newAlert.dia === today && !newAlert.acknowledged) {
+          const current = this.alertsSubject.getValue();
+          const exists = current.some(a => a.id === newAlert.id);
+          
+          if (!exists) {
+            this.alertsSubject.next([newAlert, ...current]);
+            this.updateUnreadCount([newAlert, ...current]);
+          }
         }
       })
       .on('postgres_changes', { 
@@ -227,23 +340,29 @@ export class NotificationService implements OnDestroy {
         schema: 'public', 
         table: 'alerts' 
       }, (payload) => {
+        const updatedAlert = payload.new as Alert;
+        if (updatedAlert.acknowledged) {
+          const current = this.alertsSubject.getValue();
+          const updated = current.filter(a => a.id !== updatedAlert.id); 
+          this.alertsSubject.next(updated);
+          this.updateUnreadCount(updated);
+        }
+      })
+      .on('postgres_changes', { 
+        event: 'DELETE', 
+        schema: 'public', 
+        table: 'alerts' 
+      }, (payload) => {
         const current = this.alertsSubject.getValue();
-        // ✅ CORREGIDO: Usar notación de corchetes ['id']
-        const updated = current.filter(a => a.id !== payload.new['id']); 
+        const updated = current.filter(a => a.id !== payload.old['id']); 
         this.alertsSubject.next(updated);
         this.updateUnreadCount(updated);
       })
       .subscribe((status) => {
-        console.log('📡 Estado del canal realtime:', status);
-        
-        if (status === 'CLOSED' || status === 'TIMED_OUT' || status === 'CHANNEL_ERROR') {
-          console.warn('️ Realtime falló, activando polling como respaldo...');
-          this.startPolling();
-        }
-        
         if (status === 'SUBSCRIBED') {
-          console.log('✅ Realtime conectado correctamente');
           this.stopPolling();
+        } else if (status === 'CLOSED' || status === 'TIMED_OUT') {
+          this.startPolling();
         }
       });
 
@@ -259,6 +378,26 @@ export class NotificationService implements OnDestroy {
 
   private updateUnreadCount(alerts: Alert[]) {
     this.unreadCount$.next(alerts.filter(a => !a.acknowledged).length);
+  }
+
+  // ✅ PIPE SEGURO PARA FECHAS
+  formatAlertDate(dateString: string | null | undefined): string {
+    if (!dateString) return 'Sin fecha';
+    
+    const date = new Date(dateString);
+    
+    if (isNaN(date.getTime())) {
+      console.warn('️ Fecha inválida:', dateString);
+      return 'Fecha inválida';
+    }
+    
+    return date.toLocaleString('es-CO', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
   }
 
   getAlertIcon(severity: string): string {
@@ -292,7 +431,11 @@ export class NotificationService implements OnDestroy {
     return this.formatToRoute[formatType] || null;
   }
 
-  async forceReloadAlerts(limit: number = 20) {
+  isPersistentFormat(formatType: string): boolean {
+    return this.persistentFormats.includes(formatType);
+  }
+
+  async forceReloadAlerts(limit: number = 50) {
     return await this.getAlerts(limit);
   }
 }
