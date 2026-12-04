@@ -1,13 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap');
+
 ion-menu ion-content {
   --background: var(--ion-item-background, var(--ion-background-color, #fff));
 }
 
-// ion-menu.md ion-content {
-//   --padding-start: 8px;
-//   --padding-end: 8px;
-//   --padding-top: 20px;
-//   --padding-bottom: 20px;
-// }
+.bpm-sidebar {
+  position: relative;
+}
+
+.bpm-script-sub {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+}
+
+.bpm-topbar {
+  backdrop-filter: blur(10px);
+}
+
+.bpm-shell-footer {
+  padding-bottom: calc(6px + var(--ion-safe-area-bottom, 0px));
+}
 
 ion-menu.md ion-list {
   padding: 20px 0;
@@ -29,17 +41,13 @@ ion-menu.md ion-list#inbox-list {
 ion-menu.md ion-list#inbox-list ion-list-header {
   font-size: 22px;
   font-weight: 600;
-
   min-height: 20px;
 }
 
 ion-menu.md ion-list#labels-list ion-list-header {
   font-size: 16px;
-
   margin-bottom: 18px;
-
   color: #757575;
-
   min-height: 26px;
 }
 
@@ -110,7 +118,6 @@ ion-menu.ios ion-note {
 ion-note {
   display: inline-block;
   font-size: 16px;
-
   color: var(--ion-color-medium-shade);
 }
 
@@ -120,18 +127,18 @@ ion-item.selected {
 
 ion-app {
   height: 100%;
-  
+
   ion-content {
     --background: var(--ion-background-color, #f9fafb);
   }
 }
 
-// Soporte para safe areas (notch, home indicator)
+/* Soporte para safe areas (notch, home indicator) */
 @supports (padding-top: env(safe-area-inset-top)) {
   ion-header {
     padding-top: env(safe-area-inset-top);
   }
-  
+
   ion-footer {
     padding-bottom: env(safe-area-inset-bottom);
   }

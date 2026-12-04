@@ -1,0 +1,27 @@
+.bpm-settings-root {
+  font-family: var(--font-family-base, 'Inter', system-ui, -apple-system, sans-serif);
+}
+
+.bpm-section-card {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1565c0 0%, #2e7d32 100%);
+    opacity: 0.9;
+  }
+}
+
+:host-context(html:not(.dark)) .bpm-settings-content {
+  --background: #f2f7fc;
+}
+
+:host-context(html.dark) .bpm-settings-content {
+  --background: #0C121E;
+}

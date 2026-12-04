@@ -1,238 +1,236 @@
 <!-- Dashboard - Se muestra cuando está logueado -->
 <ion-app *ngIf="isLoggedIn">
   <ion-split-pane contentId="main-content" when="md">
-    
+
     <!-- Sidebar -->
     <ion-menu contentId="main-content" type="overlay" side="start">
-      <ion-content class="ion-no-padding"  [scrollEvents]="true">
-        <div class="flex flex-col h-full select-none" 
+      <ion-content class="ion-no-padding" [scrollEvents]="true">
+        <div class="bpm-sidebar flex flex-col h-full select-none relative"
              [style.background-color]="'var(--sidebar-bg)'"
              [style.color]="'var(--sidebar-text)'">
-          
+
           <!-- Logo Section -->
-          <div class="flex items-center gap-3 px-6 py-5 border-b flex-shrink-0"
-               style="border-color: rgba(128,128,128,0.2)">
-            <div class="flex items-center justify-center w-10 h-10 rounded-lg shadow-lg overflow-hidden"
-                 [style.background-color]="brandLogo ? 'transparent' : 'var(--color-primary)'">
+          <div class="flex items-center gap-3 px-4 py-4 border-b flex-shrink-0"
+               style="border-color: rgba(21,101,192,0.12)">
+            <div class="flex items-center justify-center w-11 h-11 rounded-xl shadow-sm overflow-hidden flex-shrink-0 bg-gradient-to-br from-[#1976d2] to-[#0d47a1]"
+                 [style.background-color]="brandLogo ? 'transparent' : undefined">
               <img *ngIf="brandLogo" [src]="brandLogo" alt="Logo" class="w-full h-full object-contain p-1">
-              <svg *ngIf="!brandLogo" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 18V9a6 6 0 0 1 12 0v9M3 20h18a1 1 0 0 0 1-1v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1a1 1 0 0 0 1 1z" stroke-linecap="round" stroke-linejoin="round"/>
+              <svg *ngIf="!brandLogo" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M12 3l7 3v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.2 12.2l2 2 3.8-4" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <div>
-              <h1 class="text-lg font-bold tracking-wide" [style.color]="'var(--sidebar-text)'">Sistema BPM</h1>
-              <p class="text-[10px] font-medium uppercase tracking-wider" [style.color]="'var(--sidebar-text)'" style="opacity: 0.6">Control de Calidad</p>
+            <div class="min-w-0">
+              <div class="flex items-baseline gap-0.5 leading-none">
+                <h1 class="text-xl font-extrabold tracking-tight truncate text-[#0d47a1] dark:text-white">
+                  BPM<span class="text-[#2e7d32] dark:text-[#4ade80]">360</span>
+                </h1>
+              </div>
+              <p class="bpm-script-sub text-[12px] font-bold text-[#2e7d32] dark:text-[#4ade80] mt-1 truncate">
+                Calidad e inocuidad en cada proceso
+              </p>
             </div>
           </div>
 
           <!-- Menu Section -->
-          <nav class="flex-1 px-3 py-6 overflow-y-auto space-y-6 custom-scrollbar">
-            
-            <!-- SECCIÓN: PRINCIPAL -->
-            <div>
-              <h3 class="px-3 text-[10px] font-bold uppercase tracking-widest mb-2" 
-                  [style.color]="'var(--sidebar-text)'" style="opacity: 0.4">
-                Principal
-              </h3>
-              <div class="space-y-1">
-                <a routerLink="/pages/home" 
-                   routerLinkActive="active-menu-item" 
-                   class="group flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200"
-                   [style.color]="'var(--sidebar-text)'"
-                   (mouseenter)="onMenuEnter($event)"
-                   (mouseleave)="onMenuLeave($event)">
-                  <svg class="w-5 h-5 opacity-70 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                    <polyline points="9 22 9 12 15 12 15 22"/>
-                  </svg>
-                  <span>Inicio</span>
-                </a>
+          <nav class="flex-1 px-3 py-4 overflow-y-auto space-y-5 custom-scrollbar">
 
-                <a routerLink="/pages/dashboard" 
-                   routerLinkActive="active-menu-item" 
-                   class="group flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200"
-                   [style.color]="'var(--sidebar-text)'"
-                   (mouseenter)="onMenuEnter($event)"
-                   (mouseleave)="onMenuLeave($event)">
-                  <svg class="w-5 h-5 opacity-70 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="7" height="9" rx="1"/>
-                    <rect x="14" y="3" width="7" height="5" rx="1"/>
-                    <rect x="14" y="12" width="7" height="9" rx="1"/>
-                    <rect x="3" y="16" width="7" height="5" rx="1"/>
-                  </svg>
-                  <span>Dashboard General</span>
-                </a>
-              </div>
+            <!-- SECCIÓN PRINCIPAL (Inicio / Dashboard General) -->
+            <div class="space-y-1">
+              <a routerLink="/pages/home"
+                 routerLinkActive="active-menu-item"
+                 class="group flex items-center gap-3 w-full px-3 py-2.5 text-sm font-semibold rounded-xl transition-all duration-200"
+                 [style.color]="'var(--sidebar-text)'"
+                 (mouseenter)="onMenuEnter($event)"
+                 (mouseleave)="onMenuLeave($event)">
+                <svg class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-opacity flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                  <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span class="truncate">Inicio</span>
+              </a>
+
+              <a routerLink="/pages/dashboard"
+                 routerLinkActive="active-menu-item"
+                 class="group flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200"
+                 [style.color]="'var(--sidebar-text)'"
+                 (mouseenter)="onMenuEnter($event)"
+                 (mouseleave)="onMenuLeave($event)">
+                <svg class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-opacity flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="9" rx="1"/>
+                  <rect x="14" y="3" width="7" height="5" rx="1"/>
+                  <rect x="14" y="12" width="7" height="9" rx="1"/>
+                  <rect x="3" y="16" width="7" height="5" rx="1"/>
+                </svg>
+                <span class="truncate">Dashboard General</span>
+              </a>
             </div>
 
             <!-- SECCIÓN: GESTIÓN -->
             <div>
-              <h3 class="px-3 text-[10px] font-bold uppercase tracking-widest mb-2" 
-                  [style.color]="'var(--sidebar-text)'" style="opacity: 0.4">
+              <h3 class="px-3 text-[10px] font-bold uppercase tracking-widest mb-1.5 text-[#64748b] dark:text-slate-400">
                 Gestión
               </h3>
               <div class="space-y-1">
-                <a routerLink="/pages/empleados" 
-                   routerLinkActive="active-menu-item" 
-                   class="group flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200"
+                <a routerLink="/pages/empleados"
+                   routerLinkActive="active-menu-item"
+                   class="group flex items-center gap-3 w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
                    [style.color]="'var(--sidebar-text)'"
                    (mouseenter)="onMenuEnter($event)"
                    (mouseleave)="onMenuLeave($event)">
-                  <svg class="w-5 h-5 opacity-70 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-opacity flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
                   </svg>
-                  <span>Empleados</span>
+                  <span class="truncate">Empleados</span>
                 </a>
               </div>
             </div>
 
             <!-- SECCIÓN: FORMATOS DE CONTROL (Dropdown) -->
             <div>
-              <h3 class="px-3 text-[10px] font-bold uppercase tracking-widest mb-2" 
-                  [style.color]="'var(--sidebar-text)'" style="opacity: 0.4">
+              <h3 class="px-3 text-[10px] font-bold uppercase tracking-widest mb-1.5 text-[#64748b] dark:text-slate-400">
                 Formatos de Control
               </h3>
-              
-              <!-- Botón Desplegable -->
-              <button 
+
+              <button
+                type="button"
                 (click)="toggleFormatosControl()"
-                class="group flex items-center justify-between w-full px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200"
+                class="group flex items-center justify-between w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
                 [style.color]="'var(--sidebar-text)'"
                 [style.background-color]="showFormatosControl ? 'var(--sidebar-hover)' : 'transparent'"
                 (mouseenter)="onMenuEnter($event)"
                 (mouseleave)="onMenuLeave($event)">
-                <div class="flex items-center gap-3">
-                  <svg class="w-5 h-5 opacity-70 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <div class="flex items-center gap-3 min-w-0">
+                  <svg class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-opacity flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                     <polyline points="14 2 14 8 20 8"/>
                     <line x1="16" y1="13" x2="8" y2="13"/>
                     <line x1="16" y1="17" x2="8" y2="17"/>
                     <polyline points="10 9 9 9 8 9"/>
                   </svg>
-                  <span>Formatos de control</span>
+                  <span class="truncate">Formatos de control</span>
                 </div>
-                <svg 
-                  class="w-4 h-4 transition-transform duration-200" 
+                <svg
+                  class="w-4 h-4 transition-transform duration-200 flex-shrink-0"
                   [class.rotate-180]="showFormatosControl"
-                  [style.color]="'var(--sidebar-text)'" 
-                  style="opacity: 0.5"
+                  [style.color]="'var(--sidebar-text)'"
+                  style="opacity: 0.55"
                   fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                 </svg>
               </button>
-              
+
               <!-- Lista de Formatos -->
-              <ul class="space-y-1 mt-1 overflow-hidden pl-4 border-l-2" 
+              <ul class="space-y-1 mt-1.5 overflow-hidden pl-3.5 border-l-2"
                   [style.border-color]="'var(--color-primary)'"
-                  *ngIf="showFormatosControl"
-                  style="opacity: 0.9">
+                  *ngIf="showFormatosControl">
                 <li>
-                  <a [routerLink]="'/pages/limpiezaydesinfeccion'" [queryParams]="{ date: getCurrentDateForUrl() }" 
+                  <a [routerLink]="'/pages/limpiezaydesinfeccion'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-current opacity-50 group-hover:opacity-100 transition-opacity"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
                     <span class="truncate">Limpieza y Desinfección</span>
                   </a>
                 </li>
                 <li>
-                  <a [routerLink]="'/pages/verificacion'" [queryParams]="{ date: getCurrentDateForUrl() }" 
+                  <a [routerLink]="'/pages/verificacion'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-current opacity-50 group-hover:opacity-100 transition-opacity"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
                     <span class="truncate">Verificación de Limpieza</span>
                   </a>
                 </li>
                 <li>
-                  <a [routerLink]="'/pages/hornos'" [queryParams]="{ date: getCurrentDateForUrl() }" 
+                  <a [routerLink]="'/pages/hornos'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-current opacity-50 group-hover:opacity-100 transition-opacity"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
                     <span class="truncate">Temperatura de Hornos</span>
                   </a>
                 </li>
                 <li>
-                  <a [routerLink]="'/pages/higienicas'" [queryParams]="{ date: getCurrentDateForUrl() }" 
+                  <a [routerLink]="'/pages/higienicas'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-current opacity-50 group-hover:opacity-100 transition-opacity"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
                     <span class="truncate">Prácticas Higiénicas</span>
                   </a>
                 </li>
                 <li>
-                  <a [routerLink]="'/pages/residuos'" [queryParams]="{ date: getCurrentDateForUrl() }" 
+                  <a [routerLink]="'/pages/residuos'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-current opacity-50 group-hover:opacity-100 transition-opacity"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
                     <span class="truncate">Inspección de Residuos</span>
                   </a>
                 </li>
                 <li>
-                  <a [routerLink]="'/pages/plagas'" [queryParams]="{ date: getCurrentDateForUrl() }" 
+                  <a [routerLink]="'/pages/plagas'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-current opacity-50 group-hover:opacity-100 transition-opacity"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
                     <span class="truncate">Control de Plagas</span>
                   </a>
                 </li>
                 <li>
-                  <a [routerLink]="'/pages/ph-cloro'" [queryParams]="{ date: getCurrentDateForUrl() }" 
+                  <a [routerLink]="'/pages/ph-cloro'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-current opacity-50 group-hover:opacity-100 transition-opacity"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
                     <span class="truncate">Seguimiento pH y Cloro</span>
                   </a>
                 </li>
                 <li>
-                  <a [routerLink]="'/pages/devolucion'" [queryParams]="{ date: getCurrentDateForUrl() }" 
+                  <a [routerLink]="'/pages/devolucion'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-current opacity-50 group-hover:opacity-100 transition-opacity"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
                     <span class="truncate">Devolución de Producto</span>
                   </a>
                 </li>
                 <li>
-                  <a [routerLink]="'/pages/materia-prima'" [queryParams]="{ date: getCurrentDateForUrl() }" 
+                  <a [routerLink]="'/pages/materia-prima'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-current opacity-50 group-hover:opacity-100 transition-opacity"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
                     <span class="truncate">Control de Materia Prima</span>
                   </a>
                 </li>
                 <li>
-                  <a [routerLink]="'/pages/temp-hr'" [queryParams]="{ date: getCurrentDateForUrl() }" 
+                  <a [routerLink]="'/pages/temp-hr'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-current opacity-50 group-hover:opacity-100 transition-opacity"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
                     <span class="truncate">Registro Temp y HR CC</span>
                   </a>
                 </li>
@@ -240,83 +238,106 @@
             </div>
 
             <!-- SECCIÓN: HERRAMIENTAS Y SISTEMA -->
-            <div class="pt-2 border-t" style="border-color: rgba(128,128,128,0.1)">
-              <h3 class="px-3 text-[10px] font-bold uppercase tracking-widest mb-2" 
-                  [style.color]="'var(--sidebar-text)'" style="opacity: 0.4">
+            <div>
+              <h3 class="px-3 text-[10px] font-bold uppercase tracking-widest mb-1.5 text-[#64748b] dark:text-slate-400">
                 Herramientas
               </h3>
               <div class="space-y-1">
-                <a routerLink="/pages/exportar" 
+                <a routerLink="/pages/exportar"
                    routerLinkActive="active-menu-item"
-                   class="group flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200"
+                   class="group flex items-center gap-3 w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
                    [style.color]="'var(--sidebar-text)'"
                    (mouseenter)="onMenuEnter($event)"
                    (mouseleave)="onMenuLeave($event)">
-                  <svg class="w-5 h-5 opacity-70 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-opacity flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                     <polyline points="7 10 12 15 17 10"/>
                     <line x1="12" x2="12" y1="15" y2="3"/>
                   </svg>
-                  <span>Exportar Datos</span>
+                  <span class="truncate">Exportar Datos</span>
                 </a>
 
-                <a routerLink="/pages/settings" 
+                <a routerLink="/pages/settings"
                    routerLinkActive="active-menu-item"
-                   class="group flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200"
+                   class="group flex items-center gap-3 w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
                    [style.color]="'var(--sidebar-text)'"
                    (mouseenter)="onMenuEnter($event)"
                    (mouseleave)="onMenuLeave($event)">
-                  <svg class="w-5 h-5 opacity-70 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-opacity flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
                     <circle cx="12" cy="12" r="3"/>
                   </svg>
-                  <span>Configuración</span>
+                  <span class="truncate">Configuración</span>
                 </a>
 
-                <a routerLink="/pages/profile" 
+                <a routerLink="/pages/profile"
                    routerLinkActive="active-menu-item"
-                   class="group flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200"
+                   class="group flex items-center gap-3 w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
                    [style.color]="'var(--sidebar-text)'"
                    (mouseenter)="onMenuEnter($event)"
                    (mouseleave)="onMenuLeave($event)">
-                  <svg class="w-5 h-5 opacity-70 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-opacity flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                     <circle cx="12" cy="7" r="4"/>
                   </svg>
-                  <span>Mi Perfil</span>
+                  <span class="truncate">Mi Perfil</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Tarjeta "¿Necesitas ayuda?" estilo BPM360 -->
+            <div class="hidden sm:block pt-1">
+              <div class="rounded-2xl bg-gradient-to-br from-[#e8f2fc] to-[#f4f9fd] dark:from-[#172236] dark:to-[#131c2c] border border-[#cfe0f2] dark:border-[#2D313A] p-3.5 shadow-xs">
+                <div class="flex items-start gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-white dark:bg-[#1C2434] text-[#1565c0] dark:text-[#60a5fa] flex items-center justify-center shadow-xs flex-shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-[#0f294a] dark:text-white leading-tight">¿Necesitas ayuda?</p>
+                    <p class="text-[11px] text-[#475569] dark:text-gray-400 mt-0.5 leading-snug">Estamos para ayudarte</p>
+                  </div>
+                </div>
+                <a routerLink="/pages/settings"
+                   class="mt-3 w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1976d2] hover:bg-[#1565c0] text-white text-[11px] font-semibold shadow-xs transition-colors">
+                  <span>Soporte Técnico</span>
+                  <span>→</span>
                 </a>
               </div>
             </div>
 
           </nav>
-          
+
           <!-- User Profile Section -->
-          <div class="p-4 border-t flex-shrink-0" style="border-color: rgba(128,128,128,0.2)">
-            <div class="flex items-center gap-3">
-              <button 
+          <div class="p-3 border-t flex-shrink-0" style="border-color: rgba(21,101,192,0.12)">
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
                 routerLink="/pages/profile"
-                class="flex items-center gap-3 flex-1 min-w-0 px-2 py-2 rounded-lg transition-colors group"
+                class="flex items-center gap-2.5 flex-1 min-w-0 px-2 py-1.5 rounded-lg transition-colors group"
                 (mouseenter)="onMenuEnter($event)"
                 (mouseleave)="onMenuLeave($event)"
               >
                 <div class="h-9 w-9 rounded-full overflow-hidden border-2 flex-shrink-0 flex items-center justify-center transition-colors shadow-sm"
                      [style.background-color]="userAvatarUrl ? 'transparent' : 'var(--color-primary)'"
-                     style="border-color: rgba(128,128,128,0.3)">
+                     style="border-color: rgba(21,101,192,0.25)">
                   <img *ngIf="userAvatarUrl" [src]="userAvatarUrl" alt="Avatar" class="w-full h-full object-cover">
                   <span *ngIf="!userAvatarUrl" class="text-white font-bold text-xs">{{ userInitials }}</span>
                 </div>
                 <div class="flex-1 min-w-0 text-left">
-                  <p class="text-sm font-semibold truncate transition-colors" 
+                  <p class="text-xs sm:text-sm font-semibold truncate transition-colors"
                      [style.color]="'var(--sidebar-text)'">{{ userName }}</p>
-                  <p class="text-[10px] truncate" [style.color]="'var(--sidebar-text)'" style="opacity: 0.6">{{ userRole }}</p>
+                  <p class="text-[10px] truncate" [style.color]="'var(--sidebar-text)'" style="opacity: 0.65">{{ userRole }}</p>
                 </div>
               </button>
 
-              <button 
-                (click)="logout()" 
+              <button
+                type="button"
+                (click)="logout()"
                 class="flex items-center justify-center w-9 h-9 rounded-lg transition-colors flex-shrink-0 hover:bg-rose-500/10"
                 [style.color]="'var(--sidebar-text)'"
-                style="opacity: 0.6"
+                style="opacity: 0.7"
                 (mouseenter)="onHoverColor($event, '#EF4444')"
                 (mouseleave)="onLeaveColor($event, 'var(--sidebar-text)')"
                 title="Cerrar Sesión"
@@ -327,43 +348,61 @@
               </button>
             </div>
           </div>
-          
+
         </div>
       </ion-content>
     </ion-menu>
 
     <!-- Main Content -->
-    <div class="ion-page" id="main-content">
-      <header class="sticky top-0 z-50 flex w-full border-b shadow-sm flex-shrink-0"
+    <div class="ion-page bpm-main-shell" id="main-content">
+      <header class="bpm-topbar sticky top-0 z-50 flex w-full border-b shadow-2xs flex-shrink-0"
               [style.background-color]="'var(--header-bg)'"
               [style.color]="'var(--header-text)'"
-              style="border-color: rgba(128,128,128,0.2)">
-        <div class="flex flex-grow items-center justify-between px-4 py-4 md:px-6 2xl:px-11">
-          <div class="flex items-center gap-4">
-            <div class="lg:hidden">
+              style="border-color: rgba(21,101,192,0.12)">
+        <div class="flex flex-grow items-center justify-between px-3 sm:px-5 py-2.5 md:px-6">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="lg:hidden flex-shrink-0">
               <ion-menu-button [style.color]="'var(--header-text)'"></ion-menu-button>
             </div>
-            <div class="hidden md:block">
-              <h2 class="text-lg font-semibold" [style.color]="'var(--header-text)'">Sistema BPM</h2>
-              <p class="text-xs" [style.color]="'var(--header-text)'" style="opacity: 0.7">{{ currentDate }}</p>
+
+            <!-- Insignia de sistema en header -->
+            <div class="hidden sm:flex items-center justify-center w-9 h-9 rounded-lg bg-[#eef5fc] dark:bg-[#172236] text-[#1565c0] dark:text-[#60a5fa] border border-[#d6e6f5] dark:border-[#2D313A] flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+              </svg>
+            </div>
+
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-sm sm:text-base font-extrabold tracking-tight truncate text-[#0f294a] dark:text-white">
+                  Sistema BPM360
+                </h2>
+                <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#e6f4ea] text-[#2e7d32] dark:bg-[#4ade80]/15 dark:text-[#4ade80]">
+                  Calidad e Inocuidad
+                </span>
+              </div>
+              <p class="text-[11px] text-[#64748b] dark:text-gray-400 truncate">{{ currentDate }}</p>
             </div>
           </div>
 
-          <div class="flex items-center gap-3 md:gap-5">
-            <button (click)="toggleDarkMode()" 
-                    class="flex h-10 w-10 items-center justify-center rounded-lg border transition-all"
+          <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+            <!-- Toggle Dark Mode -->
+            <button type="button"
+                    (click)="toggleDarkMode()"
+                    class="flex h-9 w-9 items-center justify-center rounded-full border transition-all"
                     [style.background-color]="'var(--header-bg)'"
                     [style.color]="'var(--header-text)'"
-                    style="border-color: rgba(128,128,128,0.3)"
+                    style="border-color: rgba(21,101,192,0.16)"
                     (mouseenter)="onHoverBorder($event, 'var(--color-primary)')"
-                    (mouseleave)="onLeaveBorder($event, 'rgba(128,128,128,0.3)')">
+                    (mouseleave)="onLeaveBorder($event, 'rgba(21,101,192,0.16)')"
+                    title="Cambiar tema">
               <span class="block dark:hidden">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
                 </svg>
               </span>
               <span class="hidden dark:block">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="4"/>
                   <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
                 </svg>
@@ -371,42 +410,44 @@
             </button>
 
             <!-- ALERTAS -->
-                        <!-- ALERTAS -->
             <div class="relative" id="alerts-container">
-              <button 
+              <button
+                type="button"
                 (click)="showAlerts = !showAlerts"
-                class="relative flex h-10 w-10 items-center justify-center rounded-lg border transition-all"
+                class="relative flex h-9 w-9 items-center justify-center rounded-full border transition-all"
                 [style.background-color]="'var(--header-bg)'"
                 [style.color]="'var(--header-text)'"
-                style="border-color: rgba(128,128,128,0.3)"
+                style="border-color: rgba(21,101,192,0.16)"
                 (mouseenter)="onHoverBorder($event, 'var(--color-primary)')"
-                (mouseleave)="onLeaveBorder($event, 'rgba(128,128,128,0.3)')">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                (mouseleave)="onLeaveBorder($event, 'rgba(21,101,192,0.16)')"
+                title="Alertas del sistema">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
                   <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
                 </svg>
-                <span 
-                  *ngIf="unreadCount > 0" 
-                  class="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white dark:ring-[#171F2C] animate-pulse">
+                <span
+                  *ngIf="unreadCount > 0"
+                  class="absolute -top-1 -right-1 h-4 min-w-4 px-1 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center ring-2 ring-white dark:ring-[#171F2C]">
                   {{ unreadCount > 9 ? '9+' : unreadCount }}
                 </span>
               </button>
 
               <!-- Popover de Alertas -->
-              <div 
-                *ngIf="showAlerts" 
-                class="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-96 max-w-sm rounded-2xl shadow-2xl border z-50 overflow-hidden"
+              <div
+                *ngIf="showAlerts"
+                class="absolute right-0 mt-2 w-[calc(100vw-1.5rem)] sm:w-96 max-w-sm rounded-2xl shadow-2xl border z-50 overflow-hidden"
                 [style.background-color]="'var(--header-bg)'"
                 style="border-color: rgba(128,128,128,0.2)">
-                
+
                 <div class="flex items-center justify-between px-4 py-3 border-b flex-shrink-0" style="border-color: rgba(128,128,128,0.2)">
                   <div class="min-w-0 flex-1">
                     <h4 class="text-sm font-bold truncate" [style.color]="'var(--header-text)'">Alertas del Sistema</h4>
-                    <p class="text-[10px] mt-0.5" [style.color]="'var(--header-text)'" style="opacity: 0.5">{{ unreadCount }} sin reconocer</p>
+                    <p class="text-[10px] mt-0.5" [style.color]="'var(--header-text)'" style="opacity: 0.55">{{ unreadCount }} sin reconocer</p>
                   </div>
-                  <button 
+                  <button
+                    type="button"
                     *ngIf="unreadCount > 0"
-                    (click)="reconocerTodas()" 
+                    (click)="reconocerTodas()"
                     class="text-xs font-semibold flex-shrink-0 ml-2 hover:underline"
                     [style.color]="'var(--color-primary)'">
                     Reconocer todas
@@ -420,10 +461,10 @@
                       <polyline points="22 4 12 14.01 9 11.01"/>
                     </svg>
                     <p class="text-sm font-medium" [style.color]="'var(--header-text)'">Sin alertas activas</p>
-                    <p class="text-xs mt-1" [style.color]="'var(--header-text)'" style="opacity: 0.5">Todo está bajo control</p>
+                    <p class="text-xs mt-1" [style.color]="'var(--header-text)'" style="opacity: 0.55">Todo está bajo control</p>
                   </div>
 
-                  <div *ngFor="let alert of alerts" 
+                  <div *ngFor="let alert of alerts"
                        class="px-4 py-3 border-b transition-colors cursor-pointer group"
                        [class.bg-rose-50/50]="alert.severity === 'critical' && !alert.acknowledged"
                        [class.hover\:bg-gray-50]="!alert.acknowledged"
@@ -434,14 +475,14 @@
                       <div class="flex-shrink-0 mt-0.5">
                         <span class="text-xl">{{ notificationService.getAlertIcon(alert.severity) }}</span>
                       </div>
-                      
+
                       <div class="flex-1 min-w-0">
                         <div class="flex items-start justify-between gap-2">
                           <p class="text-xs font-bold leading-tight line-clamp-2" [style.color]="'var(--header-text)'">
                             {{ alert.message }}
                           </p>
-                          <!-- ✅ BOTÓN X PARA CERRAR SIN REDIRIGIR -->
-                          <button 
+                          <button
+                            type="button"
                             (click)="cerrarAlertaSinRedirigir($event, alert)"
                             class="text-gray-400 hover:text-rose-500 transition-colors p-1 rounded-full hover:bg-rose-50 dark:hover:bg-rose-500/10 flex-shrink-0"
                             title="Descartar notificación">
@@ -450,7 +491,7 @@
                             </svg>
                           </button>
                         </div>
-                        
+
                         <div class="mt-1.5 space-y-1">
                           <div class="flex flex-wrap items-center gap-1.5 text-xs">
                             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border whitespace-nowrap"
@@ -458,13 +499,13 @@
                               {{ notificationService.getSeverityLabel(alert.severity) }}
                             </span>
                           </div>
-                          <p class="text-[10px] mt-1.5" [style.color]="'var(--header-text)'" style="opacity: 0.5">
+                          <p class="text-[10px] mt-1.5" [style.color]="'var(--header-text)'" style="opacity: 0.55">
                             {{ getTimeAgo(alert.created_at) }}
                           </p>
                         </div>
                       </div>
 
-                      <div *ngIf="!alert.acknowledged" 
+                      <div *ngIf="!alert.acknowledged"
                            class="flex-shrink-0 w-2 h-2 rounded-full mt-2 animate-pulse"
                            [style.background-color]="'var(--color-primary)'"></div>
                     </div>
@@ -472,7 +513,8 @@
                 </div>
 
                 <div class="px-4 py-3 border-t flex-shrink-0" [style.background-color]="'var(--sidebar-hover)'" style="border-color: rgba(128,128,128,0.2)">
-                  <button 
+                  <button
+                    type="button"
                     routerLink="/pages/dashboard"
                     (click)="showAlerts = false"
                     class="w-full text-center text-xs font-semibold hover:underline"
@@ -484,31 +526,53 @@
             </div>
 
             <!-- User Avatar -->
-            <button 
+            <button
+              type="button"
               routerLink="/pages/profile"
-              class="flex items-center gap-3 pl-3 border-l rounded-lg px-2 py-1.5 transition-all cursor-pointer group"
-              style="border-color: rgba(128,128,128,0.2)"
+              class="flex items-center gap-2.5 pl-2 sm:pl-3 border-l rounded-full pr-2.5 py-1 transition-all cursor-pointer group"
+              style="border-color: rgba(21,101,192,0.14)"
               (mouseenter)="onHoverBg($event, 'var(--sidebar-hover)')"
               (mouseleave)="onLeaveBg($event)"
             >
-              <div class="hidden text-right lg:block">
-                <p class="text-sm font-semibold transition-colors" 
-                   [style.color]="'var(--header-text)'">{{ userName }}</p>
-                <p class="text-xs" [style.color]="'var(--header-text)'" style="opacity: 0.6">{{ userRole }}</p>
-              </div>
-              <div class="h-10 w-10 rounded-full overflow-hidden border-2 flex items-center justify-center flex-shrink-0 transition-colors"
-                   [style.background-color]="userAvatarUrl ? 'transparent' : 'var(--color-primary)'"
-                   style="border-color: rgba(128,128,128,0.3)">
+              <div class="h-8 w-8 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 shadow-xs bg-[#1976d2] text-white"
+                   [style.background-color]="userAvatarUrl ? 'transparent' : undefined">
                 <img *ngIf="userAvatarUrl" [src]="userAvatarUrl" alt="Avatar" class="w-full h-full object-cover">
-                <span *ngIf="!userAvatarUrl" class="text-white font-bold text-sm">{{ userInitials }}</span>
+                <span *ngIf="!userAvatarUrl" class="font-bold text-xs">{{ userInitials }}</span>
               </div>
+              <div class="hidden md:block text-left leading-tight">
+                <p class="text-xs font-bold truncate max-w-[160px]" [style.color]="'var(--header-text)'">{{ userName }}</p>
+                <p class="text-[10px] truncate" [style.color]="'var(--header-text)'" style="opacity: 0.65">{{ userRole }}</p>
+              </div>
+              <svg class="hidden md:block w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
             </button>
 
           </div>
         </div>
       </header>
 
-      <ion-router-outlet class="flex-1 overflow-hidden"></ion-router-outlet>
+      <!-- Área central de páginas -->
+      <div class="flex-1 min-h-0 relative overflow-hidden flex flex-col">
+        <ion-router-outlet class="flex-1 overflow-hidden"></ion-router-outlet>
+      </div>
+
+      <!-- Barra inferior BPM360 -->
+      <footer class="bpm-shell-footer flex-shrink-0 w-full bg-[#092952] text-white px-4 py-1.5">
+        <div class="flex flex-wrap items-center justify-center md:justify-between gap-2 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase font-medium">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-white">BPM<span class="text-[#66bb6a]">360</span></span>
+            <span class="text-white/35">|</span>
+            <span>INNOVACIÓN, CALIDAD Y CONFIANZA</span>
+          </div>
+          <div class="hidden lg:flex items-center gap-1.5 text-white/85 tracking-normal normal-case text-[11px]">
+            <svg class="w-3.5 h-3.5 text-[#66bb6a]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            <span>Sistema de Gestión de Buenas Prácticas de Manufactura</span>
+          </div>
+        </div>
+      </footer>
     </div>
 
   </ion-split-pane>

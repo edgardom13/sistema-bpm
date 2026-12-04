@@ -1,0 +1,31 @@
+.bpm-profile-root {
+  font-family: var(--font-family-base, 'Inter', system-ui, -apple-system, sans-serif);
+}
+
+.bpm-profile-card {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1565c0 0%, #2e7d32 100%);
+    opacity: 0.9;
+  }
+}
+
+.bpm-primary-btn {
+  background: linear-gradient(90deg, #1565c0 0%, #1e88e5 52%, #2e7d32 100%);
+}
+
+:host-context(html:not(.dark)) .bpm-profile-content {
+  --background: #f2f7fc;
+}
+
+:host-context(html.dark) .bpm-profile-content {
+  --background: #0C121E;
+}

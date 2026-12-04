@@ -18,41 +18,43 @@
 @import "@ionic/angular/css/flex-utils.css";
 
 /* =========================================================================
-   VARIABLES CSS DINÁMICAS - SISTEMA DE CONFIGURACIÓN
+   VARIABLES CSS DINÁMICAS - SISTEMA DE CONFIGURACIÓN (PALETA BPM360)
    ========================================================================= */
 
 :root {
-  /* Colores principales */
-  --color-primary: #3C50E0;
-  --color-primary-hover: #2D42D0;
-  --color-primary-light: rgba(60, 80, 224, 0.1);
-  
+  /* Colores principales BPM360 */
+  --color-primary: #1565c0;
+  --color-primary-hover: #0d47a1;
+  --color-primary-light: rgba(21, 101, 192, 0.12);
+  --color-accent-green: #2e7d32;
+  --color-accent-green-light: rgba(46, 125, 50, 0.12);
+
   /* Sidebar */
   --sidebar-bg: #FFFFFF;
-  --sidebar-text: #374151;
-  --sidebar-hover: #F9FAFB;
-  --sidebar-active: rgba(60, 80, 224, 0.1);
-  
+  --sidebar-text: #1e293b;
+  --sidebar-hover: #f1f6fb;
+  --sidebar-active: rgba(21, 101, 192, 0.12);
+
   /* Header */
   --header-bg: #FFFFFF;
-  --header-text: #1F2937;
-  
+  --header-text: #0f294a;
+
   /* Tipografía */
   --font-family-base: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-size-base: 14px;
   --font-size-small: 12px;
   --font-size-large: 16px;
-  
+
   /* Iconos */
   --icon-size: 20px;
-  
+
   /* Bordes */
   --border-radius: 8px;
-  
+
   /* Ionic */
   --ion-font-family: var(--font-family-base);
 
-   --ion-safe-area-top: env(safe-area-inset-top);
+  --ion-safe-area-top: env(safe-area-inset-top);
   --ion-safe-area-bottom: env(safe-area-inset-bottom);
   --ion-safe-area-left: env(safe-area-inset-left);
   --ion-safe-area-right: env(safe-area-inset-right);
@@ -176,8 +178,8 @@ ion-menu button:hover .bg-\[\#3C50E0\] {
 }
 
 .high-contrast {
-  --color-primary: #0000FF;
-  --color-primary-hover: #0000CC;
+  --color-primary: #0d47a1;
+  --color-primary-hover: #002171;
 }
 
 /* =========================================================================
@@ -205,15 +207,15 @@ ion-menu {
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  
+
   > header {
     flex-shrink: 0;
     z-index: 50;
     position: sticky;
     top: 0;
   }
-  
-  > ion-router-outlet {
+
+  > .flex-1.min-h-0 > ion-router-outlet {
     flex: 1;
     overflow: hidden;
     position: relative;
@@ -225,7 +227,7 @@ ion-menu {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  
+
   > ion-content {
     --padding-start: 0;
     --padding-end: 0;
@@ -245,31 +247,31 @@ ion-menu {
 
 html:not(.dark) {
   .ion-page > ion-content {
-    --background: #F9FAFB;
+    --background: #f2f7fc;
   }
-  
+
   ion-content.bg-gray-50 {
-    --background: #F9FAFB;
+    --background: #f2f7fc;
   }
-  
+
   .bg-white {
     background-color: #FFFFFF;
   }
-  
+
   .text-gray-800, h1, h2, h3, h4, h5, h6 {
-    color: #1F2937;
+    color: #0f294a;
   }
-  
+
   .text-gray-600, .text-gray-700 {
-    color: #4B5563;
+    color: #334155;
   }
-  
+
   .text-gray-500 {
-    color: #6B7280;
+    color: #64748b;
   }
-  
+
   .border-gray-200 {
-    border-color: #E5E7EB;
+    border-color: #dbe6f0;
   }
 }
 
@@ -281,44 +283,44 @@ html.dark {
   .ion-page > ion-content {
     --background: #0C121E;
   }
-  
+
   ion-content.bg-gray-50,
   ion-content {
     --background: #0C121E;
   }
-  
+
   .bg-white {
     background-color: #1C2434;
   }
-  
+
   .text-gray-800,
   h1, h2, h3, h4, h5, h6 {
     color: #FFFFFF;
   }
-  
+
   .text-gray-600,
   .text-gray-700 {
     color: #CBD5E1;
   }
-  
+
   .text-gray-500 {
     color: #94A3B8;
   }
-  
+
   .border-gray-200 {
     border-color: #2D313A;
   }
-  
+
   input,
   .bg-gray-50 {
     background-color: #171F2C;
     color: #FFFFFF;
-    
+
     &::placeholder {
       color: #64748B;
     }
   }
-  
+
   .hover\:bg-gray-50:hover {
     background-color: #171F2C;
   }
@@ -328,20 +330,22 @@ html.dark {
    SCROLLBAR PERSONALIZADO
    ========================================================================= */
 
-.ion-page > ion-content {
+.ion-page > ion-content,
+.custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
-  
+  scrollbar-color: rgba(21, 101, 192, 0.28) transparent;
+
   &::-webkit-scrollbar {
     width: 6px;
+    height: 6px;
   }
-  
+
   &::-webkit-scrollbar-track {
     background: transparent;
   }
-  
+
   &::-webkit-scrollbar-thumb {
-    background-color: rgba(148, 163, 184, 0.3);
+    background-color: rgba(21, 101, 192, 0.28);
     border-radius: 20px;
   }
 }
@@ -353,19 +357,17 @@ html.dark {
 @media (min-width: 768px) {
   ion-content {
     overflow-y: auto;
-    height: calc(100vh - 73px);
   }
 }
 
 @media (max-width: 767px) {
   ion-menu {
-    --width: 260px;
-    --max-width: 260px;
+    --width: 268px;
+    --max-width: 268px;
   }
-  
+
   ion-content {
     overflow-y: auto;
-    height: calc(100dvh - 65px);
   }
 }
 
@@ -376,26 +378,12 @@ html.dark {
 .active-menu-item {
   background-color: var(--sidebar-active) !important;
   color: var(--color-primary) !important;
-  font-weight: 600;
+  font-weight: 700 !important;
+  box-shadow: inset 3px 0 0 #2e7d32;
 }
 
-.active-menu-item:hover {
-  background-color: var(--sidebar-active) !important;
-  color: var(--color-primary) !important;
-}
-
-/* =========================================================================
-   MENÚ ACTIVO (routerLinkActive)
-   ========================================================================= */
-
-/* =========================================================================
-   MENÚ ACTIVO (routerLinkActive)
-   ========================================================================= */
-
-.active-menu-item {
-  background-color: var(--sidebar-active) !important;
-  color: var(--color-primary) !important;
-  font-weight: 600;
+html.dark .active-menu-item {
+  box-shadow: inset 3px 0 0 #4ade80;
 }
 
 .active-menu-item:hover {
@@ -407,20 +395,19 @@ html.dark {
    TOASTS GLOBALES - ADAPTADOS AL TEMA (CLARO/OSCURO)
    ========================================================================= */
 
-/* Toast Base - Modo Claro */
 ion-toast {
   --background: #FFFFFF;
   --color: #1F2937;
   --border-radius: var(--border-radius);
   --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
   --border-left: 4px solid var(--color-primary);
-  
+
   .toast-message {
     color: #1F2937;
     font-size: var(--font-size-small);
     font-weight: 500;
   }
-  
+
   .toast-button {
     color: var(--color-primary);
     font-weight: 600;
@@ -428,52 +415,43 @@ ion-toast {
   }
 }
 
-/* Toast Base - Modo Oscuro */
 html.dark ion-toast {
   --background: #1C2434;
   --color: #FFFFFF;
   --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-  
+
   .toast-message {
     color: #FFFFFF;
   }
-  
+
   .toast-button {
     color: var(--color-primary);
   }
 }
 
-/* Toast de Éxito (Success) */
 ion-toast.success {
-  --background: #10B981;
+  --background: #2e7d32;
   --color: #FFFFFF;
-  --border-left: 4px solid #059669;
-  
-  .toast-message {
-    color: #FFFFFF;
-  }
-  
+  --border-left: 4px solid #1b5e20;
+
+  .toast-message,
   .toast-button {
     color: #FFFFFF;
   }
 }
 
 html.dark ion-toast.success {
-  --background: #10B981;
+  --background: #2e7d32;
   --color: #FFFFFF;
 }
 
-/* Toast de Error (Error/Danger) */
 ion-toast.error,
 ion-toast.danger {
   --background: #EF4444;
   --color: #FFFFFF;
   --border-left: 4px solid #DC2626;
-  
-  .toast-message {
-    color: #FFFFFF;
-  }
-  
+
+  .toast-message,
   .toast-button {
     color: #FFFFFF;
   }
@@ -485,16 +463,12 @@ html.dark ion-toast.danger {
   --color: #FFFFFF;
 }
 
-/* Toast de Advertencia (Warning) */
 ion-toast.warning {
   --background: #F59E0B;
   --color: #FFFFFF;
   --border-left: 4px solid #D97706;
-  
-  .toast-message {
-    color: #FFFFFF;
-  }
-  
+
+  .toast-message,
   .toast-button {
     color: #FFFFFF;
   }
@@ -505,30 +479,25 @@ html.dark ion-toast.warning {
   --color: #FFFFFF;
 }
 
-/* Toast Informativo (Info) */
 ion-toast.info {
-  --background: #3B82F6;
+  --background: #1565c0;
   --color: #FFFFFF;
-  --border-left: 4px solid #2563EB;
-  
-  .toast-message {
-    color: #FFFFFF;
-  }
-  
+  --border-left: 4px solid #0d47a1;
+
+  .toast-message,
   .toast-button {
     color: #FFFFFF;
   }
 }
 
 html.dark ion-toast.info {
-  --background: #3B82F6;
+  --background: #1565c0;
   --color: #FFFFFF;
 }
 
-/* Animación de entrada mejorada */
 ion-toast {
   animation: toastSlideIn 0.3s ease-out;
-  
+
   @keyframes toastSlideIn {
     from {
       opacity: 0;
@@ -541,13 +510,65 @@ ion-toast {
   }
 }
 
-/* Posición superior con margen seguro */
 ion-toast.toast-top {
   top: calc(var(--ion-safe-area-top) + 10px);
 }
 
-/* Borde izquierdo decorativo */
 ion-toast::part(container) {
   border-left: var(--border-left);
   border-radius: var(--border-radius);
+}
+
+/* Refuerzo de transición suave para tarjetas y botones en modo claro y oscuro */
+html:not(.dark) ion-content.bpm-home-content {
+  --background: #f2f7fc;
+}
+
+html.dark ion-content.bpm-home-content {
+  --background: #0C121E;
+}
+
+/* Fondo de ion-content en dashboard según tema claro u oscuro */
+html:not(.dark) ion-content.bpm-dashboard-content {
+  --background: #f2f7fc;
+}
+
+html.dark ion-content.bpm-dashboard-content {
+  --background: #0C121E;
+}
+
+/* Fondo de ion-content en gestión de empleados según tema claro u oscuro */
+html:not(.dark) ion-content.bpm-empleados-content {
+  --background: #f2f7fc;
+}
+
+html.dark ion-content.bpm-empleados-content {
+  --background: #0C121E;
+}
+
+/* Fondo de ion-content en configuración según tema claro u oscuro */
+html:not(.dark) ion-content.bpm-settings-content {
+  --background: #f2f7fc;
+}
+
+html.dark ion-content.bpm-settings-content {
+  --background: #0C121E;
+}
+
+/* Fondo de ion-content en perfil según tema claro u oscuro */
+html:not(.dark) ion-content.bpm-profile-content {
+  --background: #f2f7fc;
+}
+
+html.dark ion-content.bpm-profile-content {
+  --background: #0C121E;
+}
+
+/* Fondo de ion-content en formatos de control según tema claro u oscuro */
+html:not(.dark) ion-content.bpm-formato-content {
+  --background: #f2f7fc;
+}
+
+html.dark ion-content.bpm-formato-content {
+  --background: #0C121E;
 }

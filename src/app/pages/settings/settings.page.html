@@ -1,305 +1,369 @@
-<ion-content class="ion-no-padding bg-gray-50 dark:bg-[#0C121E]">
-  
-  <!-- ✅ HEADER A ANCHO COMPLETO -->
-  <div class="sticky top-0 z-40 bg-white/80 dark:bg-[#1C2434]/80 backdrop-blur-xl border-b border-gray-200/60 dark:border-[#2D313A]/60 w-full">
-    <div class="px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <button 
-          routerLink="/pages/dashboard"
-          class="flex items-center justify-center w-10 h-10 rounded-lg border border-gray-200 dark:border-[#2D313A] text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#171F2C] transition-all"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-          </svg>
-        </button>
-        <div>
-          <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Configuración</h1>
-          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Personaliza la apariencia y datos de tu sistema</p>
-        </div>
-      </div>
-      <button 
-        (click)="resetConfig()"
-        class="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-[#1C2434] hover:bg-gray-200 dark:hover:bg-[#171F2C] text-gray-700 dark:text-gray-300 text-sm font-semibold rounded-xl transition-colors border border-gray-200 dark:border-[#2D313A]"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-        </svg>
-        Restablecer
-      </button>
-    </div>
-  </div>
+<ion-content class="ion-no-padding bpm-settings-content" [fullscreen]="true">
+  <div class="bpm-settings-root min-h-screen w-full relative overflow-x-hidden bg-gradient-to-b from-[#eef5fb] via-[#f6fafe] to-[#ebf3fa] dark:from-[#0C121E] dark:via-[#0E1524] dark:to-[#131C2E]">
 
-  <!-- ✅ CONTENIDO CENTRADO CON MAX-WIDTH -->
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6">
-    
-    <!-- Tabs Navigation -->
-    <div class="flex space-x-1 bg-gray-100 dark:bg-[#1C2434] p-1 rounded-xl mb-6 overflow-x-auto">
-      <button 
-        *ngFor="let tab of tabs"
-        (click)="activeTab = tab.id"
-        class="flex-1 min-w-[120px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap"
-        [class.bg-white]="activeTab === tab.id"
-        [class.dark:bg-[#2D313A]]="activeTab === tab.id"
-        [class.text-gray-900]="activeTab === tab.id"
-        [class.dark:text-white]="activeTab === tab.id"
-        [class.shadow-sm]="activeTab === tab.id"
-        [class.text-gray-500]="activeTab !== tab.id"
-        [class.dark:text-gray-400]="activeTab !== tab.id"
-        [class.hover:text-gray-700]="activeTab !== tab.id"
-        [class.dark:hover:text-gray-200]="activeTab !== tab.id"
-      >
-        <span [innerHTML]="tab.icon" class="flex items-center"></span>
-        {{ tab.name }}
-      </button>
-    </div>
-
-    <!-- Tab Content -->
-    <div class="space-y-6">
-      
-      <!-- ============================================ -->
-      <!-- TAB 1: MARCA E IDENTIDAD -->
-      <!-- ============================================ -->
-      <div *ngIf="activeTab === 'marca'" class="bg-white dark:bg-[#1C2434] rounded-2xl p-6 border border-gray-200 dark:border-[#2D313A] shadow-sm">
-        <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-          <span class="text-xl">🏢</span> Identidad de la Empresa
-        </h2>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Logo / Foto de Marca -->
-          <div class="space-y-3 md:col-span-2">
-            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Logo o Foto de Marca</label>
-            <div class="flex flex-col sm:flex-row items-start gap-4">
-              
-              <!-- Caja de Vista Previa -->
-              <div class="w-24 h-24 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-600 flex items-center justify-center overflow-hidden bg-gray-50 dark:bg-[#121824] flex-shrink-0 relative group">
-                <img *ngIf="config.brandLogo" [src]="config.brandLogo" class="w-full h-full object-contain p-2" alt="Logo">
-                <span *ngIf="!config.brandLogo" class="text-3xl text-gray-400">🖼️</span>
-              </div>
-              
-              <!-- Botones de Acción -->
-              <div class="flex-1 space-y-3 w-full">
-                <div class="flex flex-wrap gap-2">
-                  <!-- Botón Subir -->
-                  <label class="cursor-pointer flex items-center gap-2 px-4 py-2 bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm font-semibold rounded-lg border border-blue-200 dark:border-blue-500/30 hover:bg-blue-100 dark:hover:bg-blue-500/20 transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-                    </svg>
-                    Subir Imagen
-                    <input type="file" accept="image/png, image/jpeg, image/svg+xml" class="hidden" (change)="onLogoUpload($event)">
-                  </label>
-                  
-                  <!-- Botón Eliminar (solo si hay logo) -->
-                  <button *ngIf="config.brandLogo" (click)="removeLogo()" class="flex items-center gap-2 px-4 py-2 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 text-sm font-semibold rounded-lg border border-rose-200 dark:border-rose-500/30 hover:bg-rose-100 dark:hover:bg-rose-500/20 transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                    </svg>
-                    Eliminar
-                  </button>
-                </div>
-                <p class="text-[10px] text-gray-400">Formatos: PNG, JPG, SVG. Se recomienda fondo transparente. Tamaño máximo: 500KB.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Nombre de la Empresa -->
-          <div class="space-y-3">
-            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Nombre de la Empresa</label>
-            <input 
-              type="text" 
-              [value]="config.companyName"
-              (input)="onColorChange('companyName', $any($event.target).value)"
-              class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2.5 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition-colors"
-              placeholder="Ej: Pan del Sur S.A."
-            >
-          </div>
-
-          <!-- Establecimiento -->
-          <div class="space-y-3">
-            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Nombre del Establecimiento</label>
-            <input 
-              type="text" 
-              [value]="config.establishmentName"
-              (input)="onColorChange('establishmentName', $any($event.target).value)"
-              class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2.5 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition-colors"
-              placeholder="Ej: Planta Principal - Bogotá"
-            >
-          </div>
-
-          <!-- Modo de Visualización -->
-          <div class="space-y-3 md:col-span-2">
-            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Modo de Visualización</label>
-            <div class="grid grid-cols-2 gap-3">
-              <button (click)="setLightMode()" class="flex items-center gap-3 p-4 rounded-xl border-2 transition-all"
-                [class.border-blue-500]="!config.darkMode" [class.bg-blue-50]="!config.darkMode" [class.dark:bg-blue-500/10]="!config.darkMode"
-                [class.border-gray-200]="config.darkMode" [class.dark:border-gray-700]="config.darkMode">
-                <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                <div class="text-left">
-                  <p class="text-sm font-bold text-gray-900 dark:text-white">Modo Claro</p>
-                  <p class="text-[10px] text-gray-500">Ideal para ambientes iluminados</p>
-                </div>
-              </button>
-              <button (click)="setDarkMode()" class="flex items-center gap-3 p-4 rounded-xl border-2 transition-all"
-                [class.border-blue-500]="config.darkMode" [class.bg-blue-50]="config.darkMode" [class.dark:bg-blue-500/10]="config.darkMode"
-                [class.border-gray-200]="!config.darkMode" [class.dark:border-gray-700]="!config.darkMode">
-                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-                <div class="text-left">
-                  <p class="text-sm font-bold text-gray-900 dark:text-white">Modo Oscuro</p>
-                  <p class="text-[10px] text-gray-500">Reduce la fatiga visual</p>
-                </div>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ============================================ -->
-      <!-- TAB 2: COLORES Y TEMAS -->
-      <!-- ============================================ -->
-      <div *ngIf="activeTab === 'colores'" class="space-y-6">
-        <!-- Presets -->
-        <div class="bg-white dark:bg-[#1C2434] rounded-2xl p-6 border border-gray-200 dark:border-[#2D313A] shadow-sm">
-          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-            <span class="text-xl">🎨</span> Temas Predefinidos
-          </h2>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-            <button *ngFor="let preset of presets" (click)="onPresetSelect(preset.key)"
-              class="group relative flex flex-col items-center gap-2 p-3 rounded-xl border-2 transition-all hover:scale-105"
-              [class.border-blue-500]="config.preset === preset.key"
-              [class.border-gray-200]="config.preset !== preset.key"
-              [class.dark:border-gray-700]="config.preset !== preset.key"
-              [class.bg-blue-50]="config.preset === preset.key"
-              [class.dark:bg-blue-500/10]="config.preset === preset.key">
-              <div *ngIf="config.preset === preset.key" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center">
-                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
-              </div>
-              <div class="w-12 h-12 rounded-full shadow-lg group-hover:shadow-xl transition-shadow" [style.background-color]="preset.color"></div>
-              <span class="text-[11px] font-semibold text-gray-700 dark:text-gray-300 text-center leading-tight">{{ preset.name }}</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Custom Colors Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Primary -->
-          <div class="bg-white dark:bg-[#1C2434] rounded-2xl p-6 border border-gray-200 dark:border-[#2D313A] shadow-sm">
-            <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-3">Color Primario</h3>
-            <div class="flex items-center gap-3 mb-3">
-              <input type="color" [value]="config.primaryColor" (input)="onColorChange('primaryColor', $any($event.target).value)" class="w-12 h-12 rounded-lg border-2 border-gray-200 dark:border-[#2D313A] cursor-pointer">
-              <input type="text" [value]="config.primaryColor" (input)="onColorChange('primaryColor', $any($event.target).value)" class="flex-1 bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2 text-sm font-mono text-gray-900 dark:text-white focus:outline-none">
-            </div>
-            <div class="p-3 rounded-lg bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] flex gap-2 flex-wrap">
-              <div class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white shadow-sm" [style.background-color]="config.primaryColor">Botón Primario</div>
-              <div class="px-3 py-1.5 rounded-lg text-xs font-semibold border" [style.color]="config.primaryColor" [style.border-color]="config.primaryColor">Solo Borde</div>
-            </div>
-          </div>
-
-          <!-- Sidebar -->
-          <div class="bg-white dark:bg-[#1C2434] rounded-2xl p-6 border border-gray-200 dark:border-[#2D313A] shadow-sm">
-            <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-3">Barra Lateral (Menú)</h3>
-            <div class="space-y-3">
-              <div class="flex items-center gap-3">
-                <input type="color" [value]="config.sidebarBg" (input)="onColorChange('sidebarBg', $any($event.target).value)" class="w-10 h-10 rounded-lg border-2 border-gray-200 dark:border-[#2D313A] cursor-pointer flex-shrink-0">
-                <div class="flex-1">
-                  <p class="text-xs text-gray-500 mb-1">Fondo del Sidebar</p>
-                  <input type="text" [value]="config.sidebarBg" (input)="onColorChange('sidebarBg', $any($event.target).value)" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-2 py-1.5 text-xs font-mono text-gray-900 dark:text-white">
-                </div>
-              </div>
-              <div class="flex items-center gap-3">
-                <input type="color" [value]="config.sidebarText" (input)="onColorChange('sidebarText', $any($event.target).value)" class="w-10 h-10 rounded-lg border-2 border-gray-200 dark:border-[#2D313A] cursor-pointer flex-shrink-0">
-                <div class="flex-1">
-                  <p class="text-xs text-gray-500 mb-1">Color del Texto</p>
-                  <input type="text" [value]="config.sidebarText" (input)="onColorChange('sidebarText', $any($event.target).value)" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-2 py-1.5 text-xs font-mono text-gray-900 dark:text-white">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ============================================ -->
-      <!-- TAB 3: TIPOGRAFÍA Y ESTILO -->
-      <!-- ============================================ -->
-      <div *ngIf="activeTab === 'estilo'" class="bg-white dark:bg-[#1C2434] rounded-2xl p-6 border border-gray-200 dark:border-[#2D313A] shadow-sm">
-        <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-          <span class="text-xl">🔤</span> Tipografía y Bordes
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Font -->
-          <div class="space-y-3">
-            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Familia de Fuente</label>
-            <select [value]="config.fontFamily" (change)="onFontChange($any($event.target).value)" class="w-full bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] rounded-lg px-3 py-2.5 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition-colors">
-              <option *ngFor="let font of fontFamilies" [value]="font">{{ font }}</option>
-            </select>
-          </div>
-
-          <!-- Font Size -->
-          <div class="space-y-3">
-            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Tamaño Base: {{ config.fontSizeBase }}px</label>
-            <input type="range" [min]="12" [max]="18" [value]="config.fontSizeBase" (input)="onNumberChange('fontSizeBase', $any($event.target).value)" class="w-full h-2 bg-gray-200 dark:bg-[#121824] rounded-lg appearance-none cursor-pointer accent-blue-500">
-            <div class="flex justify-between text-[10px] text-gray-400">
-              <span>12px (Compacto)</span>
-              <span>18px (Grande)</span>
-            </div>
-          </div>
-
-          <!-- Border Radius -->
-          <div class="space-y-3">
-            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Radio de Bordes: {{ config.borderRadius }}px</label>
-            <input type="range" [min]="0" [max]="24" [value]="config.borderRadius" (input)="onNumberChange('borderRadius', $any($event.target).value)" class="w-full h-2 bg-gray-200 dark:bg-[#121824] rounded-lg appearance-none cursor-pointer accent-blue-500">
-            <div class="flex justify-between text-[10px] text-gray-400">
-              <span>Cuadrado (0px)</span>
-              <span>Muy redondeado (24px)</span>
-            </div>
-          </div>
-
-          <!-- Icon Size -->
-          <div class="space-y-3">
-            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Tamaño de Iconos: {{ config.iconSize }}px</label>
-            <input type="range" [min]="14" [max]="32" [value]="config.iconSize" (input)="onNumberChange('iconSize', $any($event.target).value)" class="w-full h-2 bg-gray-200 dark:bg-[#121824] rounded-lg appearance-none cursor-pointer accent-blue-500">
-            <div class="flex justify-between text-[10px] text-gray-400">
-              <span>14px (Compacto)</span>
-              <span>32px (Grande)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Preview -->
-        <div class="mt-6 p-4 rounded-xl bg-gray-50 dark:bg-[#121824] border border-gray-200 dark:border-[#2D313A] flex items-center gap-4 flex-wrap">
-          <div class="w-12 h-12 flex items-center justify-center text-white font-bold shadow-md transition-all"
-            [style.background-color]="config.primaryColor"
-            [style.border-radius.px]="config.borderRadius">
-            <svg [style.width.px]="config.iconSize" [style.height.px]="config.iconSize" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-            </svg>
-          </div>
-          <div class="px-5 py-2.5 text-white font-semibold text-sm shadow-md transition-all"
-            [style.background-color]="config.primaryColor"
-            [style.border-radius.px]="config.borderRadius"
-            [style.font-size.px]="config.fontSizeBase">
-            Botón de ejemplo
-          </div>
-          <div class="px-5 py-2.5 font-semibold text-sm border-2 transition-all"
-            [style.color]="config.primaryColor"
-            [style.border-color]="config.primaryColor"
-            [style.border-radius.px]="config.borderRadius"
-            [style.font-size.px]="config.fontSizeBase">
-            Solo borde
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Footer info -->
-    <div class="mt-6 bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/30 rounded-xl p-4 flex items-start gap-3">
-      <svg class="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    <!-- Detalle decorativo superior derecho en escritorio -->
+    <div class="hidden xl:block pointer-events-none select-none absolute top-0 right-0 w-[340px] h-[140px] opacity-20 dark:opacity-15 z-0">
+      <svg viewBox="0 0 340 140" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M80,0 C165,15 225,90 340,115 L340,0 Z" fill="#1565c0"></path>
+        <path d="M155,0 C225,20 270,100 340,130 L340,0 Z" fill="#2e7d32"></path>
       </svg>
-      <div class="text-xs text-blue-700 dark:text-blue-300">
-        <p class="font-semibold mb-1">Los cambios se aplican automáticamente</p>
-        <p>Toda la configuración se guarda localmente. La foto de marca y los nombres se reflejarán inmediatamente en el sidebar y los headers del sistema.</p>
+    </div>
+
+    <!-- ✅ HEADER A ANCHO COMPLETO -->
+    <div class="sticky top-0 z-30 bg-white/85 dark:bg-[#1C2434]/85 backdrop-blur-xl border-b border-[#dbe6f0] dark:border-[#2D313A] w-full">
+      <div class="px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            routerLink="/pages/dashboard"
+            class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-[#f4f8fc] dark:bg-[#121824] text-[#0f294a] dark:text-gray-300 hover:border-[#1565c0] hover:text-[#1565c0] dark:hover:text-white transition-all flex-shrink-0"
+            title="Volver al Dashboard"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-2xl font-extrabold text-[#0f294a] dark:text-white tracking-tight truncate">
+                Configuración
+              </h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2e7d32]/12 text-[#2e7d32] dark:bg-[#4ade80]/15 dark:text-[#4ade80]">
+                BPM360
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#64748b] dark:text-gray-400 mt-0.5 truncate">
+              Personaliza la apariencia y datos de tu sistema
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          (click)="resetConfig()"
+          class="flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-[#f4f8fc] dark:bg-[#121824] hover:bg-[#e6f0fa] dark:hover:bg-[#171F2C] text-[#0f294a] dark:text-gray-200 text-xs sm:text-sm font-semibold rounded-xl transition-colors border border-[#dbe6f0] dark:border-[#2D313A] flex-shrink-0"
+        >
+          <svg class="w-4 h-4 text-[#1565c0] dark:text-[#60a5fa]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span>Restablecer</span>
+        </button>
       </div>
     </div>
 
+    <!-- ✅ CONTENIDO CENTRADO CON MAX-WIDTH -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+
+      <!-- Tabs Navigation -->
+      <div class="flex space-x-1 bg-white/90 dark:bg-[#1C2434] p-1.5 rounded-2xl mb-6 overflow-x-auto border border-[#dbe6f0] dark:border-[#2D313A] shadow-2xs">
+        <button
+          type="button"
+          *ngFor="let tab of tabs"
+          (click)="activeTab = tab.id"
+          class="flex-1 min-w-[120px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap"
+          [class.bg-gradient-to-r]="activeTab === tab.id"
+          [class.from-[#1565c0]]="activeTab === tab.id"
+          [class.to-[#2e7d32]]="activeTab === tab.id"
+          [class.text-white]="activeTab === tab.id"
+          [class.shadow-sm]="activeTab === tab.id"
+          [class.text-[#475569]]="activeTab !== tab.id"
+          [class.dark:text-gray-400]="activeTab !== tab.id"
+          [class.hover:text-[#0f294a]]="activeTab !== tab.id"
+          [class.dark:hover:text-gray-200]="activeTab !== tab.id"
+        >
+          <span [innerHTML]="tab.icon" class="flex items-center"></span>
+          <span>{{ tab.name }}</span>
+        </button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="space-y-6">
+
+        <!-- ============================================ -->
+        <!-- TAB 1: MARCA E IDENTIDAD -->
+        <!-- ============================================ -->
+        <div *ngIf="activeTab === 'marca'" class="bpm-section-card bg-white dark:bg-[#1C2434] rounded-2xl p-5 sm:p-6 border border-[#dbe6f0] dark:border-[#2D313A] shadow-sm">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#0f294a] dark:text-white mb-6 flex items-center gap-2">
+            <span class="text-xl">🏢</span>
+            <span>Identidad de la Empresa</span>
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Logo / Foto de Marca -->
+            <div class="space-y-3 md:col-span-2">
+              <label class="block text-[11px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider">
+                Logo o Foto de Marca
+              </label>
+              <div class="flex flex-col sm:flex-row items-start gap-4">
+
+                <!-- Caja de Vista Previa -->
+                <div class="w-24 h-24 rounded-2xl border-2 border-dashed border-[#cbd5e1] dark:border-gray-600 flex items-center justify-center overflow-hidden bg-[#f4f8fc] dark:bg-[#121824] flex-shrink-0 relative group">
+                  <img *ngIf="config.brandLogo" [src]="config.brandLogo" class="w-full h-full object-contain p-2" alt="Logo">
+                  <span *ngIf="!config.brandLogo" class="text-3xl text-gray-400">🖼️</span>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="flex-1 space-y-2.5 w-full">
+                  <div class="flex flex-wrap gap-2">
+                    <label class="cursor-pointer flex items-center gap-2 px-4 py-2 bg-[#1565c0]/10 dark:bg-blue-500/15 text-[#1565c0] dark:text-blue-400 text-xs sm:text-sm font-bold rounded-xl border border-[#1565c0]/25 dark:border-blue-500/30 hover:bg-[#1565c0]/15 dark:hover:bg-blue-500/25 transition-colors">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                      </svg>
+                      <span>Subir Imagen</span>
+                      <input type="file" accept="image/png, image/jpeg, image/svg+xml" class="hidden" (change)="onLogoUpload($event)">
+                    </label>
+
+                    <button
+                      type="button"
+                      *ngIf="config.brandLogo"
+                      (click)="removeLogo()"
+                      class="flex items-center gap-2 px-4 py-2 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs sm:text-sm font-bold rounded-xl border border-rose-200 dark:border-rose-500/30 hover:bg-rose-100 dark:hover:bg-rose-500/20 transition-colors">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                      </svg>
+                      <span>Eliminar</span>
+                    </button>
+                  </div>
+                  <p class="text-[11px] text-[#64748b] dark:text-gray-400">
+                    Formatos: PNG, JPG, SVG. Se recomienda fondo transparente. Tamaño máximo: 500KB.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nombre de la Empresa -->
+            <div class="space-y-2">
+              <label class="block text-[11px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider">
+                Nombre de la Empresa
+              </label>
+              <input
+                type="text"
+                [value]="config.companyName"
+                (input)="onColorChange('companyName', $any($event.target).value)"
+                class="w-full bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0f294a] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-[#0F1520] focus:border-[#1565c0] transition-colors"
+                placeholder="Ej: Pan del Sur S.A."
+              >
+            </div>
+
+            <!-- Establecimiento -->
+            <div class="space-y-2">
+              <label class="block text-[11px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider">
+                Nombre del Establecimiento
+              </label>
+              <input
+                type="text"
+                [value]="config.establishmentName"
+                (input)="onColorChange('establishmentName', $any($event.target).value)"
+                class="w-full bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0f294a] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-[#0F1520] focus:border-[#1565c0] transition-colors"
+                placeholder="Ej: Planta Principal - Bogotá"
+              >
+            </div>
+
+            <!-- Modo de Visualización -->
+            <div class="space-y-2.5 md:col-span-2">
+              <label class="block text-[11px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1">
+                Modo de Visualización
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  (click)="setLightMode()"
+                  class="flex items-center gap-3.5 p-4 rounded-xl border-2 transition-all"
+                  [class.border-[#1565c0]]="!config.darkMode"
+                  [class.bg-[#eef6ff]]="!config.darkMode"
+                  [class.dark:bg-blue-500/10]="!config.darkMode"
+                  [class.border-[#dbe6f0]]="config.darkMode"
+                  [class.dark:border-gray-700]="config.darkMode"
+                >
+                  <svg class="w-6 h-6 text-amber-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                  </svg>
+                  <div class="text-left">
+                    <p class="text-sm font-bold text-[#0f294a] dark:text-white">Modo Claro</p>
+                    <p class="text-[11px] text-[#64748b] dark:text-gray-400">Ideal para ambientes iluminados</p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  (click)="setDarkMode()"
+                  class="flex items-center gap-3.5 p-4 rounded-xl border-2 transition-all"
+                  [class.border-[#1565c0]]="config.darkMode"
+                  [class.bg-[#eef6ff]]="config.darkMode"
+                  [class.dark:bg-blue-500/10]="config.darkMode"
+                  [class.border-[#dbe6f0]]="!config.darkMode"
+                  [class.dark:border-gray-700]="!config.darkMode"
+                >
+                  <svg class="w-6 h-6 text-[#1565c0] dark:text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                  </svg>
+                  <div class="text-left">
+                    <p class="text-sm font-bold text-[#0f294a] dark:text-white">Modo Oscuro</p>
+                    <p class="text-[11px] text-[#64748b] dark:text-gray-400">Reduce la fatiga visual</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- TAB 2: COLORES Y TEMAS -->
+        <!-- ============================================ -->
+        <div *ngIf="activeTab === 'colores'" class="space-y-6">
+          <!-- Presets -->
+          <div class="bpm-section-card bg-white dark:bg-[#1C2434] rounded-2xl p-5 sm:p-6 border border-[#dbe6f0] dark:border-[#2D313A] shadow-sm">
+            <h2 class="text-base sm:text-lg font-extrabold text-[#0f294a] dark:text-white mb-4 flex items-center gap-2">
+              <span class="text-xl">🎨</span>
+              <span>Temas Predefinidos</span>
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+              <button
+                type="button"
+                *ngFor="let preset of presets"
+                (click)="onPresetSelect(preset.key)"
+                class="group relative flex flex-col items-center gap-2 p-3.5 rounded-xl border-2 transition-all hover:scale-[1.02]"
+                [class.border-[#1565c0]]="config.preset === preset.key"
+                [class.border-[#dbe6f0]]="config.preset !== preset.key"
+                [class.dark:border-gray-700]="config.preset !== preset.key"
+                [class.bg-[#eef6ff]]="config.preset === preset.key"
+                [class.dark:bg-blue-500/10]="config.preset === preset.key"
+              >
+                <div *ngIf="config.preset === preset.key" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#2e7d32] flex items-center justify-center">
+                  <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                  </svg>
+                </div>
+                <div class="w-12 h-12 rounded-full shadow-md transition-shadow" [style.background-color]="preset.color"></div>
+                <span class="text-[11px] font-bold text-[#334155] dark:text-gray-300 text-center leading-tight">{{ preset.name }}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Colors Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Primary -->
+            <div class="bg-white dark:bg-[#1C2434] rounded-2xl p-5 sm:p-6 border border-[#dbe6f0] dark:border-[#2D313A] shadow-sm">
+              <h3 class="text-sm font-extrabold text-[#0f294a] dark:text-white mb-3">Color Primario</h3>
+              <div class="flex items-center gap-3 mb-3">
+                <input type="color" [value]="config.primaryColor" (input)="onColorChange('primaryColor', $any($event.target).value)" class="w-12 h-12 rounded-xl border-2 border-[#dbe6f0] dark:border-[#2D313A] cursor-pointer">
+                <input type="text" [value]="config.primaryColor" (input)="onColorChange('primaryColor', $any($event.target).value)" class="flex-1 bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3 py-2 text-sm font-mono text-[#0f294a] dark:text-white focus:outline-none">
+              </div>
+              <div class="p-3 rounded-xl bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] flex gap-2 flex-wrap">
+                <div class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white shadow-xs" [style.background-color]="config.primaryColor">Botón Primario</div>
+                <div class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border" [style.color]="config.primaryColor" [style.border-color]="config.primaryColor">Solo Borde</div>
+              </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="bg-white dark:bg-[#1C2434] rounded-2xl p-5 sm:p-6 border border-[#dbe6f0] dark:border-[#2D313A] shadow-sm">
+              <h3 class="text-sm font-extrabold text-[#0f294a] dark:text-white mb-3">Barra Lateral (Menú)</h3>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                  <input type="color" [value]="config.sidebarBg" (input)="onColorChange('sidebarBg', $any($event.target).value)" class="w-10 h-10 rounded-xl border-2 border-[#dbe6f0] dark:border-[#2D313A] cursor-pointer flex-shrink-0">
+                  <div class="flex-1">
+                    <p class="text-[11px] text-[#64748b] dark:text-gray-400 mb-1">Fondo del Sidebar</p>
+                    <input type="text" [value]="config.sidebarBg" (input)="onColorChange('sidebarBg', $any($event.target).value)" class="w-full bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-2.5 py-1.5 text-xs font-mono text-[#0f294a] dark:text-white">
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <input type="color" [value]="config.sidebarText" (input)="onColorChange('sidebarText', $any($event.target).value)" class="w-10 h-10 rounded-xl border-2 border-[#dbe6f0] dark:border-[#2D313A] cursor-pointer flex-shrink-0">
+                  <div class="flex-1">
+                    <p class="text-[11px] text-[#64748b] dark:text-gray-400 mb-1">Color del Texto</p>
+                    <input type="text" [value]="config.sidebarText" (input)="onColorChange('sidebarText', $any($event.target).value)" class="w-full bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-2.5 py-1.5 text-xs font-mono text-[#0f294a] dark:text-white">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- TAB 3: TIPOGRAFÍA Y ESTILO -->
+        <!-- ============================================ -->
+        <div *ngIf="activeTab === 'estilo'" class="bpm-section-card bg-white dark:bg-[#1C2434] rounded-2xl p-5 sm:p-6 border border-[#dbe6f0] dark:border-[#2D313A] shadow-sm">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#0f294a] dark:text-white mb-6 flex items-center gap-2">
+            <span class="text-xl">🔤</span>
+            <span>Tipografía y Bordes</span>
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Font -->
+            <div class="space-y-2.5">
+              <label class="block text-[11px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider">Familia de Fuente</label>
+              <select [value]="config.fontFamily" (change)="onFontChange($any($event.target).value)" class="w-full bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0f294a] dark:text-white focus:outline-none focus:border-[#1565c0] transition-colors">
+                <option *ngFor="let font of fontFamilies" [value]="font">{{ font }}</option>
+              </select>
+            </div>
+
+            <!-- Font Size -->
+            <div class="space-y-2.5">
+              <label class="block text-[11px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider">Tamaño Base: {{ config.fontSizeBase }}px</label>
+              <input type="range" [min]="12" [max]="18" [value]="config.fontSizeBase" (input)="onNumberChange('fontSizeBase', $any($event.target).value)" class="w-full h-2 bg-[#dbe6f0] dark:bg-[#121824] rounded-lg appearance-none cursor-pointer accent-[#1565c0]">
+              <div class="flex justify-between text-[10px] text-[#64748b] dark:text-gray-400">
+                <span>12px (Compacto)</span>
+                <span>18px (Grande)</span>
+              </div>
+            </div>
+
+            <!-- Border Radius -->
+            <div class="space-y-2.5">
+              <label class="block text-[11px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider">Radio de Bordes: {{ config.borderRadius }}px</label>
+              <input type="range" [min]="0" [max]="24" [value]="config.borderRadius" (input)="onNumberChange('borderRadius', $any($event.target).value)" class="w-full h-2 bg-[#dbe6f0] dark:bg-[#121824] rounded-lg appearance-none cursor-pointer accent-[#1565c0]">
+              <div class="flex justify-between text-[10px] text-[#64748b] dark:text-gray-400">
+                <span>Cuadrado (0px)</span>
+                <span>Muy redondeado (24px)</span>
+              </div>
+            </div>
+
+            <!-- Icon Size -->
+            <div class="space-y-2.5">
+              <label class="block text-[11px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider">Tamaño de Iconos: {{ config.iconSize }}px</label>
+              <input type="range" [min]="14" [max]="32" [value]="config.iconSize" (input)="onNumberChange('iconSize', $any($event.target).value)" class="w-full h-2 bg-[#dbe6f0] dark:bg-[#121824] rounded-lg appearance-none cursor-pointer accent-[#1565c0]">
+              <div class="flex justify-between text-[10px] text-[#64748b] dark:text-gray-400">
+                <span>14px (Compacto)</span>
+                <span>32px (Grande)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preview -->
+          <div class="mt-6 p-4 rounded-xl bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] flex items-center gap-4 flex-wrap">
+            <div class="w-12 h-12 flex items-center justify-center text-white font-bold shadow-md transition-all"
+              [style.background-color]="config.primaryColor"
+              [style.border-radius.px]="config.borderRadius">
+              <svg [style.width.px]="config.iconSize" [style.height.px]="config.iconSize" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <div class="px-5 py-2.5 text-white font-semibold text-sm shadow-md transition-all"
+              [style.background-color]="config.primaryColor"
+              [style.border-radius.px]="config.borderRadius"
+              [style.font-size.px]="config.fontSizeBase">
+              Botón de ejemplo
+            </div>
+            <div class="px-5 py-2.5 font-semibold text-sm border-2 transition-all"
+              [style.color]="config.primaryColor"
+              [style.border-color]="config.primaryColor"
+              [style.border-radius.px]="config.borderRadius"
+              [style.font-size.px]="config.fontSizeBase">
+              Solo borde
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer info -->
+      <div class="mt-6 bg-[#eef8f0] dark:bg-emerald-500/10 border border-[#2e7d32]/25 dark:border-emerald-500/30 rounded-xl p-4 flex items-start gap-3">
+        <svg class="w-5 h-5 text-[#2e7d32] dark:text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <div class="text-xs text-[#1e3a29] dark:text-emerald-200">
+          <p class="font-bold mb-1">Los cambios se aplican automáticamente · BPM360</p>
+          <p class="text-[#334155] dark:text-emerald-300/90">Toda la configuración se guarda localmente. La foto de marca y los nombres se reflejarán inmediatamente en el sidebar y los headers del sistema.</p>
+        </div>
+      </div>
+
+    </div>
   </div>
 </ion-content>

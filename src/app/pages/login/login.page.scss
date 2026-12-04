@@ -1,0 +1,28 @@
+/* Fuente caligráfica para "Calidad e inocuidad en cada proceso" */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap');
+
+.bpm-login-root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.bpm-script-tagline {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+}
+
+/* Degradado horizontal azul -> verde del botón principal */
+.bpm-submit-btn {
+  background: linear-gradient(90deg, #1565c0 0%, #1e88e5 52%, #2e7d32 100%);
+}
+
+/* Fondo fotográfico opcional para la columna izquierda en escritorio */
+.bpm-plant-bg {
+  /* Reemplaza con tu imagen local en assets si deseas mostrar la foto de planta/operario:
+     */ background-image: url('/assets/img/bpm-plant-bg.jpg');
+ 
+}
+
+/* Asegura que el fondo de ion-content no muestre franjas blancas por defecto en Ionic */
+ion-content.ion-no-padding {
+  --background: transparent;
+}
