@@ -286,65 +286,186 @@
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-              <button type="button" routerLink="/pages/limpiezaydesinfeccion" [queryParams]="{ date: fechaHoy }" class="flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-blue-200 dark:border-blue-500/30 bg-blue-50/80 dark:bg-blue-500/10 hover:bg-blue-100 dark:hover:bg-blue-500/20 transition-all group">
-                <span class="text-2xl group-hover:scale-110 transition-transform">🧹</span>
-                <span class="text-xs font-semibold text-[#1565c0] dark:text-blue-400 text-center leading-tight">Limpieza y Desinfección</span>
-                <span class="text-[10px] font-semibold text-[#1565c0]/80 dark:text-blue-300">{{ statsPorFormulario.limpieza }} hoy</span>
+
+              <!-- 1. Limpieza y Desinfección -->
+              <button type="button" routerLink="/pages/limpiezaydesinfeccion" [queryParams]="{ date: fechaHoy }"
+                class="bpm-dash-action bpm-icon-spray flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-[#f8fbfe] dark:bg-[#121824] hover:border-[#1d5fd6]/50 hover:shadow-md transition-all group">
+                <div class="bpm-badge-ring w-12 h-12 rounded-full bg-[#1d5fd6] flex items-center justify-center shadow-sm">
+                  <svg class="bpm-svg-icon w-7 h-7 text-white" viewBox="0 0 48 48" fill="none">
+                    <path d="M17 13h9v4h-9z" fill="currentColor"/>
+                    <path d="M14 14h4v3h-4z" fill="currentColor"/>
+                    <path d="M26 14h7l2 2.5-2 2.5h-7z" fill="currentColor"/>
+                    <path d="M15 21c0-2.2 1.8-4 4-4h3c2.2 0 4 1.8 4 4v17c0 1.7-1.3 3-3 3h-5c-1.7 0-3-1.3-3-3V21z" fill="currentColor"/>
+                    <g class="bpm-sparkle-1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                      <line x1="35" y1="10" x2="35" y2="14"/>
+                      <line x1="33" y1="12" x2="37" y2="12"/>
+                    </g>
+                    <g class="bpm-sparkle-2" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <line x1="39" y1="21" x2="39" y2="24"/>
+                      <line x1="37.5" y1="22.5" x2="40.5" y2="22.5"/>
+                    </g>
+                    <circle class="bpm-mist-dot" cx="31" cy="23" r="1.4" fill="currentColor"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-[#1e293b] dark:text-gray-200 text-center leading-tight">Limpieza y Desinfección</span>
+                <span class="text-[10px] font-bold text-[#1d5fd6] dark:text-blue-400">{{ statsPorFormulario.limpieza }} hoy</span>
               </button>
 
-              <button type="button" routerLink="/pages/verificacion" [queryParams]="{ date: fechaHoy }" class="flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/80 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition-all group">
-                <span class="text-2xl group-hover:scale-110 transition-transform">🔍</span>
-                <span class="text-xs font-semibold text-[#2e7d32] dark:text-emerald-400 text-center leading-tight">Verificación de Limpieza</span>
-                <span class="text-[10px] font-semibold text-[#2e7d32]/80 dark:text-emerald-300">{{ statsPorFormulario.verificacion }} hoy</span>
+              <!-- 2. Verificación de Limpieza -->
+              <button type="button" routerLink="/pages/verificacion" [queryParams]="{ date: fechaHoy }"
+                class="bpm-dash-action bpm-icon-check flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-[#f8fbfe] dark:bg-[#121824] hover:border-[#0f8a96]/50 hover:shadow-md transition-all group">
+                <div class="bpm-badge-ring w-12 h-12 rounded-full bg-[#0f8a96] flex items-center justify-center shadow-sm">
+                  <svg class="bpm-svg-icon w-7 h-7 text-white" viewBox="0 0 48 48" fill="none">
+                    <rect x="11" y="10" width="21" height="27" rx="3" stroke="currentColor" stroke-width="2.6"/>
+                    <path d="M17 7h9a2 2 0 0 1 2 2v3H15V9a2 2 0 0 1 2-2z" fill="currentColor"/>
+                    <path d="M15.5 18.5l1.5 1.5 3-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="23" y1="18.5" x2="28.5" y2="18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M15.5 24.5l1.5 1.5 3-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="23" y1="24.5" x2="28.5" y2="24.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M15.5 30.5l1.5 1.5 3-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="23" y1="30.5" x2="27" y2="30.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="33" cy="33" r="7" fill="#0f8a96" stroke="currentColor" stroke-width="2.2"/>
+                    <path class="bpm-check-badge" d="M29.8 33l2.2 2.2 4.3-4.3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-[#1e293b] dark:text-gray-200 text-center leading-tight">Verificación de Limpieza</span>
+                <span class="text-[10px] font-bold text-[#0f8a96] dark:text-teal-400">{{ statsPorFormulario.verificacion }} hoy</span>
               </button>
 
-              <button type="button" routerLink="/pages/hornos" [queryParams]="{ date: fechaHoy }" class="flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-orange-200 dark:border-orange-500/30 bg-orange-50/80 dark:bg-orange-500/10 hover:bg-orange-100 dark:hover:bg-orange-500/20 transition-all group">
-                <span class="text-2xl group-hover:scale-110 transition-transform">🔥</span>
-                <span class="text-xs font-semibold text-orange-700 dark:text-orange-400 text-center leading-tight">Temperatura de Hornos</span>
-                <span class="text-[10px] font-semibold text-orange-600/80 dark:text-orange-300">{{ statsPorFormulario.hornos }} hoy</span>
+              <!-- 3. Temperatura de Hornos -->
+              <button type="button" routerLink="/pages/hornos" [queryParams]="{ date: fechaHoy }"
+                class="bpm-dash-action bpm-icon-oven flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-[#f8fbfe] dark:bg-[#121824] hover:border-[#f47c15]/50 hover:shadow-md transition-all group">
+                <div class="bpm-badge-ring w-12 h-12 rounded-full bg-[#f47c15] flex items-center justify-center shadow-sm">
+                  <svg class="bpm-svg-icon w-7 h-7 text-white" viewBox="0 0 48 48" fill="none">
+                    <rect x="8" y="12" width="24" height="24" rx="3" stroke="currentColor" stroke-width="2.5"/>
+                    <line x1="8" y1="18.5" x2="32" y2="18.5" stroke="currentColor" stroke-width="2.3"/>
+                    <circle cx="13" cy="15.2" r="1.3" fill="currentColor"/>
+                    <circle cx="17.5" cy="15.2" r="1.3" fill="currentColor"/>
+                    <rect x="12" y="22" width="16" height="10.5" rx="1.5" stroke="currentColor" stroke-width="2"/>
+                    <path class="bpm-heat-wave" d="M16.5 29.5c0-1.5 1-2 1-3.5s-1-2-1-3.5M20 29.5c0-1.5 1-2 1-3.5s-1-2-1-3.5M23.5 29.5c0-1.5 1-2 1-3.5s-1-2-1-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    <rect x="34.5" y="11" width="5.5" height="19" rx="2.75" fill="#f47c15" stroke="currentColor" stroke-width="2.2"/>
+                    <circle cx="37.25" cy="32.5" r="4.5" fill="#f47c15" stroke="currentColor" stroke-width="2.2"/>
+                    <line x1="37.25" y1="21" x2="37.25" y2="32.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-[#1e293b] dark:text-gray-200 text-center leading-tight">Temperatura de Hornos</span>
+                <span class="text-[10px] font-bold text-[#f47c15] dark:text-orange-400">{{ statsPorFormulario.hornos }} hoy</span>
               </button>
 
-              <button type="button" routerLink="/pages/higienicas" [queryParams]="{ date: fechaHoy }" class="flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-purple-200 dark:border-purple-500/30 bg-purple-50/80 dark:bg-purple-500/10 hover:bg-purple-100 dark:hover:bg-purple-500/20 transition-all group">
-                <span class="text-2xl group-hover:scale-110 transition-transform">✨</span>
-                <span class="text-xs font-semibold text-purple-700 dark:text-purple-400 text-center leading-tight">Prácticas Higiénicas</span>
-                <span class="text-[10px] font-semibold text-purple-600/80 dark:text-purple-300">{{ statsPorFormulario.higienicas }} hoy</span>
+              <!-- 4. Prácticas Higiénicas -->
+              <button type="button" routerLink="/pages/higienicas" [queryParams]="{ date: fechaHoy }"
+                class="bpm-dash-action bpm-icon-hygiene flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-[#f8fbfe] dark:bg-[#121824] hover:border-[#6a1fd6]/50 hover:shadow-md transition-all group">
+                <div class="bpm-badge-ring w-12 h-12 rounded-full bg-[#6a1fd6] flex items-center justify-center shadow-sm">
+                  <svg class="bpm-svg-icon w-7 h-7 text-white" viewBox="0 0 48 48" fill="none">
+                    <path class="bpm-drop-top" d="M29 9c0 0-4.2 5.2-4.2 8a4.2 4.2 0 0 0 8.4 0c0-2.8-4.2-8-4.2-8z" fill="currentColor"/>
+                    <path class="bpm-drop-side" d="M36.5 16.5c0 0-2.8 3.5-2.8 5.4a2.8 2.8 0 0 0 5.6 0c0-1.9-2.8-5.4-2.8-5.4z" fill="currentColor"/>
+                    <path d="M11 29.5c0-1.7 1.4-3 3.1-3h7.9l5.5-2.6c1.5-.7 3.3.1 3.9 1.6.5 1.3-.2 2.8-1.6 3.3l-5.7 2.2H14.1c-1.7 0-3.1-1.3-3.1-1.9z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                    <path d="M11 35c0-1.7 1.4-3 3.1-3h12.4l5.8-2.4c1.5-.6 3.2.2 3.7 1.7.5 1.3-.2 2.7-1.6 3.2l-6.1 2.3H14.1c-1.7 0-3.1-1.3-3.1-1.8z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-[#1e293b] dark:text-gray-200 text-center leading-tight">Prácticas Higiénicas</span>
+                <span class="text-[10px] font-bold text-[#6a1fd6] dark:text-purple-400">{{ statsPorFormulario.higienicas }} hoy</span>
               </button>
 
-              <button type="button" routerLink="/pages/residuos" [queryParams]="{ date: fechaHoy }" class="flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/80 dark:bg-amber-500/10 hover:bg-amber-100 dark:hover:bg-amber-500/20 transition-all group">
-                <span class="text-2xl group-hover:scale-110 transition-transform">🗑️</span>
-                <span class="text-xs font-semibold text-amber-700 dark:text-amber-400 text-center leading-tight">Inspección de Residuos</span>
-                <span class="text-[10px] font-semibold text-amber-600/80 dark:text-amber-300">{{ statsPorFormulario.residuos }} hoy</span>
+              <!-- 5. Inspección de Residuos -->
+              <button type="button" routerLink="/pages/residuos" [queryParams]="{ date: fechaHoy }"
+                class="bpm-dash-action bpm-icon-waste flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-[#f8fbfe] dark:bg-[#121824] hover:border-[#d61f26]/50 hover:shadow-md transition-all group">
+                <div class="bpm-badge-ring w-12 h-12 rounded-full bg-[#d61f26] flex items-center justify-center shadow-sm">
+                  <svg class="bpm-svg-icon w-7 h-7 text-white" viewBox="0 0 48 48" fill="none">
+                    <path class="bpm-bin-lid" d="M13 13h22M20.5 13v-2.2a1.8 1.8 0 0 1 1.8-1.8h3.4a1.8 1.8 0 0 1 1.8 1.8V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M15.5 16.5h17l-1.5 21.5a2.5 2.5 0 0 1-2.5 2.3h-9a2.5 2.5 0 0 1-2.5-2.3l-1.5-21.5z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+                    <g class="bpm-recycle-loop" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M24 22.5l2.3 3.8h-4.6z"/>
+                      <path d="M28.5 31.5l-2.3 2.5-1.2-2.2"/>
+                      <path d="M19.5 31.5l1.2-2.2 2.3 2.5"/>
+                    </g>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-[#1e293b] dark:text-gray-200 text-center leading-tight">Inspección de Residuos</span>
+                <span class="text-[10px] font-bold text-[#d61f26] dark:text-rose-400">{{ statsPorFormulario.residuos }} hoy</span>
               </button>
 
-              <button type="button" routerLink="/pages/plagas" [queryParams]="{ date: fechaHoy }" class="flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/80 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 transition-all group">
-                <span class="text-2xl group-hover:scale-110 transition-transform">🪲</span>
-                <span class="text-xs font-semibold text-rose-700 dark:text-rose-400 text-center leading-tight">Control de Plagas</span>
-                <span class="text-[10px] font-semibold text-rose-600/80 dark:text-rose-300">{{ statsPorFormulario.plagas }} hoy</span>
+              <!-- 6. Control de Plagas -->
+              <button type="button" routerLink="/pages/plagas" [queryParams]="{ date: fechaHoy }"
+                class="bpm-dash-action bpm-icon-pests flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-[#f8fbfe] dark:bg-[#121824] hover:border-[#1f7d24]/50 hover:shadow-md transition-all group">
+                <div class="bpm-badge-ring w-12 h-12 rounded-full bg-[#1f7d24] flex items-center justify-center shadow-sm">
+                  <svg class="bpm-svg-icon w-7 h-7 text-white" viewBox="0 0 48 48" fill="none">
+                    <g class="bpm-bug-body" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                      <ellipse cx="24" cy="26.5" rx="4.5" ry="7.5" fill="currentColor" fill-opacity="0.25"/>
+                      <circle cx="24" cy="17.5" r="2.7"/>
+                      <path d="M21.8 15.2l-2.5-2.7M26.2 15.2l2.5-2.7"/>
+                      <path d="M19.8 23l-4.3-2.2M19.5 26.8h-4.8M20.2 30.5l-4 2.5"/>
+                      <path d="M28.2 23l4.3-2.2M28.5 26.8h4.8M27.8 30.5l4 2.5"/>
+                    </g>
+                    <circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="2.6"/>
+                    <line x1="14.2" y1="14.2" x2="33.8" y2="33.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-[#1e293b] dark:text-gray-200 text-center leading-tight">Control de Plagas</span>
+                <span class="text-[10px] font-bold text-[#1f7d24] dark:text-emerald-400">{{ statsPorFormulario.plagas }} hoy</span>
               </button>
 
-              <button type="button" routerLink="/pages/ph-cloro" [queryParams]="{ date: fechaHoy }" class="flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-cyan-200 dark:border-cyan-500/30 bg-cyan-50/80 dark:bg-cyan-500/10 hover:bg-cyan-100 dark:hover:bg-cyan-500/20 transition-all group">
-                <span class="text-2xl group-hover:scale-110 transition-transform">💧</span>
-                <span class="text-xs font-semibold text-cyan-700 dark:text-cyan-400 text-center leading-tight">Seguimiento pH y Cloro</span>
-                <span class="text-[10px] font-semibold text-cyan-600/80 dark:text-cyan-300">{{ statsPorFormulario.phCloro }} hoy</span>
+              <!-- 7. Seguimiento pH y Cloro -->
+              <button type="button" routerLink="/pages/ph-cloro" [queryParams]="{ date: fechaHoy }"
+                class="bpm-dash-action bpm-icon-ph flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-[#f8fbfe] dark:bg-[#121824] hover:border-[#0097e6]/50 hover:shadow-md transition-all group">
+                <div class="bpm-badge-ring w-12 h-12 rounded-full bg-[#0097e6] flex items-center justify-center shadow-sm">
+                  <svg class="bpm-svg-icon w-7 h-7 text-white" viewBox="0 0 48 48" fill="none">
+                    <path class="bpm-ph-drop" d="M24 8.5C24 8.5 13.5 20.5 13.5 27.5a10.5 10.5 0 0 0 21 0C34.5 20.5 24 8.5 24 8.5z" fill="currentColor"/>
+                    <text x="24" y="29.5" text-anchor="middle" fill="#0097e6" font-size="10.5" font-weight="900" font-family="system-ui, sans-serif">pH</text>
+                    <path class="bpm-ph-wave" d="M11 36.5c2.5-2 5-2 7.5 0s5 2 7.5 0 5-2 7.5 0 3.5 1 4.5 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-[#1e293b] dark:text-gray-200 text-center leading-tight">Seguimiento pH y Cloro</span>
+                <span class="text-[10px] font-bold text-[#0097e6] dark:text-sky-400">{{ statsPorFormulario.phCloro }} hoy</span>
               </button>
 
-              <button type="button" routerLink="/pages/devolucion" [queryParams]="{ date: fechaHoy }" class="flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-violet-200 dark:border-violet-500/30 bg-violet-50/80 dark:bg-violet-500/10 hover:bg-violet-100 dark:hover:bg-violet-500/20 transition-all group">
-                <span class="text-2xl group-hover:scale-110 transition-transform">🔄</span>
-                <span class="text-xs font-semibold text-violet-700 dark:text-violet-400 text-center leading-tight">Devolución de Producto</span>
-                <span class="text-[10px] font-semibold text-violet-600/80 dark:text-violet-300">{{ statsPorFormulario.devolucion }} hoy</span>
+              <!-- 8. Devolución de Producto -->
+              <button type="button" routerLink="/pages/devolucion" [queryParams]="{ date: fechaHoy }"
+                class="bpm-dash-action bpm-icon-return flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-[#f8fbfe] dark:bg-[#121824] hover:border-[#124396]/50 hover:shadow-md transition-all group">
+                <div class="bpm-badge-ring w-12 h-12 rounded-full bg-[#124396] flex items-center justify-center shadow-sm">
+                  <svg class="bpm-svg-icon w-7 h-7 text-white" viewBox="0 0 48 48" fill="none">
+                    <path d="M24 16.5l6.5 3.6v7.8L24 31.5l-6.5-3.6v-7.8L24 16.5z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+                    <polyline points="17.8 20.3 24 23.8 30.2 20.3" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <line x1="24" y1="23.8" x2="24" y2="31.2" stroke="currentColor" stroke-width="2"/>
+                    <path class="bpm-return-arc" d="M11.5 24A12.5 12.5 0 1 1 15.2 32.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <polyline class="bpm-return-arc" points="11.5 35.5 15.4 33 13 29.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-[#1e293b] dark:text-gray-200 text-center leading-tight">Devolución de Producto</span>
+                <span class="text-[10px] font-bold text-[#124396] dark:text-indigo-400">{{ statsPorFormulario.devolucion }} hoy</span>
               </button>
 
-              <button type="button" routerLink="/pages/materia-prima" [queryParams]="{ date: fechaHoy }" class="flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-fuchsia-200 dark:border-fuchsia-500/30 bg-fuchsia-50/80 dark:bg-fuchsia-500/10 hover:bg-fuchsia-100 dark:hover:bg-fuchsia-500/20 transition-all group">
-                <span class="text-2xl group-hover:scale-110 transition-transform">📦</span>
-                <span class="text-xs font-semibold text-fuchsia-700 dark:text-fuchsia-400 text-center leading-tight">Control de Materia Prima</span>
-                <span class="text-[10px] font-semibold text-fuchsia-600/80 dark:text-fuchsia-300">{{ statsPorFormulario.materiaPrima }} hoy</span>
+              <!-- 9. Control de Materia Prima -->
+              <button type="button" routerLink="/pages/materia-prima" [queryParams]="{ date: fechaHoy }"
+                class="bpm-dash-action bpm-icon-raw flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-[#f8fbfe] dark:bg-[#121824] hover:border-[#e0a800]/50 hover:shadow-md transition-all group">
+                <div class="bpm-badge-ring w-12 h-12 rounded-full bg-[#e0a800] flex items-center justify-center shadow-sm">
+                  <svg class="bpm-svg-icon w-7 h-7 text-white" viewBox="0 0 48 48" fill="none">
+                    <path d="M21 12h10l-1.8 4.2H22.8L21 12z" fill="currentColor"/>
+                    <path d="M22.5 16.2h7c2.8 4.2 4.5 9.2 4.5 15.3 0 3.2-2.2 5.5-5.5 5.5h-8c-3.3 0-5.5-2.3-5.5-5.5 0-6.1 1.7-11.1 4.5-15.3h3z" fill="currentColor"/>
+                    <path class="bpm-leaf-flutter" d="M12.5 34.5c0-5.5 4.8-9 9.5-9 0 5.5-4.5 9-9.5 9z" fill="#e0a800" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-[#1e293b] dark:text-gray-200 text-center leading-tight">Control de Materia Prima</span>
+                <span class="text-[10px] font-bold text-[#c48f00] dark:text-amber-400">{{ statsPorFormulario.materiaPrima }} hoy</span>
               </button>
 
-              <button type="button" routerLink="/pages/temp-hr" [queryParams]="{ date: fechaHoy }" class="flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-teal-200 dark:border-teal-500/30 bg-teal-50/80 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 transition-all group">
-                <span class="text-2xl group-hover:scale-110 transition-transform">🌡️</span>
-                <span class="text-xs font-semibold text-teal-700 dark:text-teal-400 text-center leading-tight">Registro Temp y HR</span>
-                <span class="text-[10px] font-semibold text-teal-600/80 dark:text-teal-300">{{ statsPorFormulario.tempHr }} hoy</span>
+              <!-- 10. Registro Temp y HR -->
+              <button type="button" routerLink="/pages/temp-hr" [queryParams]="{ date: fechaHoy }"
+                class="bpm-dash-action bpm-icon-temphr flex flex-col items-center justify-between gap-2 p-3.5 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-[#f8fbfe] dark:bg-[#121824] hover:border-[#455a64]/50 hover:shadow-md transition-all group">
+                <div class="bpm-badge-ring w-12 h-12 rounded-full bg-[#455a64] flex items-center justify-center shadow-sm">
+                  <svg class="bpm-svg-icon w-7 h-7 text-white" viewBox="0 0 48 48" fill="none">
+                    <path d="M16 11a3.5 3.5 0 0 1 7 0v14.8a6.5 6.5 0 1 1-7 0V11z" stroke="currentColor" stroke-width="2.5"/>
+                    <line class="bpm-temp-level" x1="19.5" y1="18" x2="19.5" y2="29.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                    <circle cx="19.5" cy="30" r="3.5" fill="currentColor"/>
+                    <circle cx="27.5" cy="14" r="1.6" stroke="currentColor" stroke-width="1.8"/>
+                    <text x="30.5" y="18" fill="currentColor" font-size="8" font-weight="800" font-family="system-ui, sans-serif">C</text>
+                    <text x="27" y="34" fill="currentColor" font-size="9.5" font-weight="800" font-family="system-ui, sans-serif">%</text>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-[#1e293b] dark:text-gray-200 text-center leading-tight">Registro Temp y HR</span>
+                <span class="text-[10px] font-bold text-[#455a64] dark:text-slate-400">{{ statsPorFormulario.tempHr }} hoy</span>
               </button>
+
             </div>
           </div>
 
