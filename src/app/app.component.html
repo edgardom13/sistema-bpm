@@ -10,14 +10,14 @@
              [style.color]="'var(--sidebar-text)'">
 
           <!-- Logo Section -->
-          <div class="flex items-center gap-3 px-4 py-4 border-b flex-shrink-0"
+          <div class="bpm-logo-zone flex items-center gap-3 px-4 py-4 border-b flex-shrink-0"
                style="border-color: rgba(21,101,192,0.12)">
-            <div class="flex items-center justify-center w-11 h-11 rounded-xl shadow-sm overflow-hidden flex-shrink-0 bg-gradient-to-br from-[#1976d2] to-[#0d47a1]"
+            <div class="bpm-logo-shield flex items-center justify-center w-11 h-11 rounded-xl shadow-sm overflow-hidden flex-shrink-0 bg-gradient-to-br from-[#1976d2] to-[#0d47a1]"
                  [style.background-color]="brandLogo ? 'transparent' : undefined">
               <img *ngIf="brandLogo" [src]="brandLogo" alt="Logo" class="w-full h-full object-contain p-1">
               <svg *ngIf="!brandLogo" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
                 <path d="M12 3l7 3v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M9.2 12.2l2 2 3.8-4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="bpm-shield-check" d="M9.2 12.2l2 2 3.8-4" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
             <div class="min-w-0">
@@ -39,11 +39,11 @@
             <div class="space-y-1">
               <a routerLink="/pages/home"
                  routerLinkActive="active-menu-item"
-                 class="group flex items-center gap-3 w-full px-3 py-2.5 text-sm font-semibold rounded-xl transition-all duration-200"
+                 class="bpm-nav-link group flex items-center gap-3 w-full px-3 py-2.5 text-sm font-semibold rounded-xl transition-all duration-200"
                  [style.color]="'var(--sidebar-text)'"
                  (mouseenter)="onMenuEnter($event)"
                  (mouseleave)="onMenuLeave($event)">
-                <svg class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-opacity flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="bpm-nav-icon w-5 h-5 opacity-80 group-hover:opacity-100 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
                   <polyline points="9 22 9 12 15 12 15 22"/>
                 </svg>
@@ -52,11 +52,11 @@
 
               <a routerLink="/pages/dashboard"
                  routerLinkActive="active-menu-item"
-                 class="group flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200"
+                 class="bpm-nav-link group flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200"
                  [style.color]="'var(--sidebar-text)'"
                  (mouseenter)="onMenuEnter($event)"
                  (mouseleave)="onMenuLeave($event)">
-                <svg class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-opacity flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="bpm-nav-icon w-5 h-5 opacity-75 group-hover:opacity-100 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="3" width="7" height="9" rx="1"/>
                   <rect x="14" y="3" width="7" height="5" rx="1"/>
                   <rect x="14" y="12" width="7" height="9" rx="1"/>
@@ -74,11 +74,11 @@
               <div class="space-y-1">
                 <a routerLink="/pages/empleados"
                    routerLinkActive="active-menu-item"
-                   class="group flex items-center gap-3 w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
+                   class="bpm-nav-link group flex items-center gap-3 w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
                    [style.color]="'var(--sidebar-text)'"
                    (mouseenter)="onMenuEnter($event)"
                    (mouseleave)="onMenuLeave($event)">
-                  <svg class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-opacity flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg class="bpm-nav-icon w-5 h-5 opacity-75 group-hover:opacity-100 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
                   </svg>
                   <span class="truncate">Empleados</span>
@@ -95,13 +95,13 @@
               <button
                 type="button"
                 (click)="toggleFormatosControl()"
-                class="group flex items-center justify-between w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
+                class="bpm-nav-link group flex items-center justify-between w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
                 [style.color]="'var(--sidebar-text)'"
                 [style.background-color]="showFormatosControl ? 'var(--sidebar-hover)' : 'transparent'"
                 (mouseenter)="onMenuEnter($event)"
                 (mouseleave)="onMenuLeave($event)">
                 <div class="flex items-center gap-3 min-w-0">
-                  <svg class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-opacity flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg class="bpm-nav-icon w-5 h-5 opacity-75 group-hover:opacity-100 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                     <polyline points="14 2 14 8 20 8"/>
                     <line x1="16" y1="13" x2="8" y2="13"/>
@@ -120,120 +120,225 @@
                 </svg>
               </button>
 
-              <!-- Lista de Formatos -->
-              <ul class="space-y-1 mt-1.5 overflow-hidden pl-3.5 border-l-2"
+              <!-- Lista de Formatos con Íconos Animados -->
+              <ul class="bpm-submenu-list space-y-1 mt-1.5 overflow-hidden pl-2.5 border-l-2"
                   [style.border-color]="'var(--color-primary)'"
                   *ngIf="showFormatosControl">
+
+                <!-- 1. Limpieza y Desinfección -->
                 <li>
                   <a [routerLink]="'/pages/limpiezaydesinfeccion'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="bpm-nav-link bpm-icon-spray group flex items-center gap-2.5 px-2.5 py-1.5 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
+                    <span class="bpm-format-pill w-6 h-6 rounded-full bg-[#1976d2]/12 dark:bg-blue-500/20 text-[#1565c0] dark:text-blue-400 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 48 48" fill="none">
+                        <path d="M17 13h9v4h-9z" fill="currentColor"/>
+                        <path d="M14 14h4v3h-4z" fill="currentColor"/>
+                        <path d="M26 14h7l2 2.5-2 2.5h-7z" fill="currentColor"/>
+                        <path d="M15 21c0-2.2 1.8-4 4-4h3c2.2 0 4 1.8 4 4v17c0 1.7-1.3 3-3 3h-5c-1.7 0-3-1.3-3-3V21z" fill="currentColor"/>
+                        <g class="bpm-sparkle-1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                          <line x1="35" y1="10" x2="35" y2="14"/>
+                          <line x1="33" y1="12" x2="37" y2="12"/>
+                        </g>
+                        <circle class="bpm-mist-dot" cx="32" cy="23" r="1.8" fill="currentColor"/>
+                      </svg>
+                    </span>
                     <span class="truncate">Limpieza y Desinfección</span>
                   </a>
                 </li>
+
+                <!-- 2. Verificación de Limpieza -->
                 <li>
                   <a [routerLink]="'/pages/verificacion'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="bpm-nav-link bpm-icon-check group flex items-center gap-2.5 px-2.5 py-1.5 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
+                    <span class="bpm-format-pill w-6 h-6 rounded-full bg-[#2e7d32]/12 dark:bg-emerald-500/20 text-[#2e7d32] dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 48 48" fill="none">
+                        <rect x="11" y="10" width="21" height="27" rx="3" stroke="currentColor" stroke-width="2.8"/>
+                        <path d="M17 7h9a2 2 0 0 1 2 2v3H15V9a2 2 0 0 1 2-2z" fill="currentColor"/>
+                        <line x1="17" y1="19" x2="27" y2="19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                        <line x1="17" y1="25" x2="27" y2="25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="33" cy="33" r="7.5" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.4"/>
+                        <path class="bpm-check-badge" d="M29.6 33l2.3 2.3 4.5-4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
                     <span class="truncate">Verificación de Limpieza</span>
                   </a>
                 </li>
+
+                <!-- 3. Temperatura de Hornos -->
                 <li>
                   <a [routerLink]="'/pages/hornos'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="bpm-nav-link bpm-icon-oven group flex items-center gap-2.5 px-2.5 py-1.5 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
+                    <span class="bpm-format-pill w-6 h-6 rounded-full bg-amber-500/15 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 48 48" fill="none">
+                        <rect x="8" y="12" width="24" height="24" rx="3" stroke="currentColor" stroke-width="2.8"/>
+                        <line x1="8" y1="18.5" x2="32" y2="18.5" stroke="currentColor" stroke-width="2.4"/>
+                        <path class="bpm-heat-wave" d="M16.5 30c0-1.6 1-2.1 1-3.7s-1-2.1-1-3.7M20.5 30c0-1.6 1-2.1 1-3.7s-1-2.1-1-3.7M24.5 30c0-1.6 1-2.1 1-3.7s-1-2.1-1-3.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="34.5" y="11" width="5.5" height="19" rx="2.75" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.4"/>
+                        <circle cx="37.25" cy="32.5" r="4.5" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+                      </svg>
+                    </span>
                     <span class="truncate">Temperatura de Hornos</span>
                   </a>
                 </li>
+
+                <!-- 4. Prácticas Higiénicas -->
                 <li>
                   <a [routerLink]="'/pages/higienicas'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="bpm-nav-link bpm-icon-hygiene group flex items-center gap-2.5 px-2.5 py-1.5 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
+                    <span class="bpm-format-pill w-6 h-6 rounded-full bg-[#1976d2]/12 dark:bg-blue-500/20 text-[#1976d2] dark:text-blue-400 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 48 48" fill="none">
+                        <path class="bpm-drop-top" d="M29 9c0 0-4.2 5.2-4.2 8a4.2 4.2 0 0 0 8.4 0c0-2.8-4.2-8-4.2-8z" fill="currentColor"/>
+                        <path class="bpm-drop-side" d="M36.5 16.5c0 0-2.8 3.5-2.8 5.4a2.8 2.8 0 0 0 5.6 0c0-1.9-2.8-5.4-2.8-5.4z" fill="currentColor"/>
+                        <path d="M11 29.5c0-1.7 1.4-3 3.1-3h7.9l5.5-2.6c1.5-.7 3.3.1 3.9 1.6.5 1.3-.2 2.8-1.6 3.3l-5.7 2.2H14.1c-1.7 0-3.1-1.3-3.1-1.9z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+                        <path d="M11 35c0-1.7 1.4-3 3.1-3h12.4l5.8-2.4c1.5-.6 3.2.2 3.7 1.7.5 1.3-.2 2.7-1.6 3.2l-6.1 2.3H14.1c-1.7 0-3.1-1.3-3.1-1.8z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
                     <span class="truncate">Prácticas Higiénicas</span>
                   </a>
                 </li>
+
+                <!-- 5. Inspección de Residuos -->
                 <li>
                   <a [routerLink]="'/pages/residuos'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="bpm-nav-link bpm-icon-waste group flex items-center gap-2.5 px-2.5 py-1.5 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
+                    <span class="bpm-format-pill w-6 h-6 rounded-full bg-[#2e7d32]/12 dark:bg-emerald-500/20 text-[#2e7d32] dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 48 48" fill="none">
+                        <path class="bpm-bin-lid" d="M13 13h22M20.5 13v-2.2a1.8 1.8 0 0 1 1.8-1.8h3.4a1.8 1.8 0 0 1 1.8 1.8V13" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M15.5 16.5h17l-1.5 21.5a2.5 2.5 0 0 1-2.5 2.3h-9a2.5 2.5 0 0 1-2.5-2.3l-1.5-21.5z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+                        <g class="bpm-recycle-loop" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M24 22.5l2.3 3.8h-4.6z"/>
+                          <path d="M28.5 31.5l-2.3 2.5-1.2-2.2"/>
+                          <path d="M19.5 31.5l1.2-2.2 2.3 2.5"/>
+                        </g>
+                      </svg>
+                    </span>
                     <span class="truncate">Inspección de Residuos</span>
                   </a>
                 </li>
+
+                <!-- 6. Control de Plagas -->
                 <li>
                   <a [routerLink]="'/pages/plagas'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="bpm-nav-link bpm-icon-pests group flex items-center gap-2.5 px-2.5 py-1.5 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
+                    <span class="bpm-format-pill w-6 h-6 rounded-full bg-[#1565c0]/12 dark:bg-blue-500/20 text-[#1565c0] dark:text-blue-400 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 48 48" fill="none">
+                        <g class="bpm-bug-body" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                          <ellipse cx="24" cy="26.5" rx="4.5" ry="7.5" fill="currentColor" fill-opacity="0.25"/>
+                          <circle cx="24" cy="17.5" r="2.7"/>
+                          <path d="M19.8 23l-4.3-2.2M19.5 26.8h-4.8M20.2 30.5l-4 2.5"/>
+                          <path d="M28.2 23l4.3-2.2M28.5 26.8h4.8M27.8 30.5l4 2.5"/>
+                        </g>
+                        <circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="2.8"/>
+                        <line x1="14.2" y1="14.2" x2="33.8" y2="33.8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                      </svg>
+                    </span>
                     <span class="truncate">Control de Plagas</span>
                   </a>
                 </li>
+
+                <!-- 7. Seguimiento pH y Cloro -->
                 <li>
                   <a [routerLink]="'/pages/ph-cloro'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="bpm-nav-link bpm-icon-ph group flex items-center gap-2.5 px-2.5 py-1.5 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
+                    <span class="bpm-format-pill w-6 h-6 rounded-full bg-sky-500/15 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 48 48" fill="none">
+                        <path class="bpm-ph-drop" d="M24 8.5C24 8.5 13.5 20.5 13.5 27.5a10.5 10.5 0 0 0 21 0C34.5 20.5 24 8.5 24 8.5z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2"/>
+                        <text x="24" y="29.5" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="900" font-family="system-ui, sans-serif">pH</text>
+                        <path class="bpm-ph-wave" d="M11 36.5c2.5-2 5-2 7.5 0s5 2 7.5 0 5-2 7.5 0 3.5 1 4.5 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                      </svg>
+                    </span>
                     <span class="truncate">Seguimiento pH y Cloro</span>
                   </a>
                 </li>
+
+                <!-- 8. Devolución de Producto -->
                 <li>
                   <a [routerLink]="'/pages/devolucion'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="bpm-nav-link bpm-icon-return group flex items-center gap-2.5 px-2.5 py-1.5 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
+                    <span class="bpm-format-pill w-6 h-6 rounded-full bg-[#0d47a1]/12 dark:bg-indigo-500/20 text-[#0d47a1] dark:text-indigo-400 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 48 48" fill="none">
+                        <path d="M24 16.5l6.5 3.6v7.8L24 31.5l-6.5-3.6v-7.8L24 16.5z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+                        <polyline points="17.8 20.3 24 23.8 30.2 20.3" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path class="bpm-return-arc" d="M11.5 24A12.5 12.5 0 1 1 15.2 32.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                        <polyline class="bpm-return-arc" points="11.5 35.5 15.4 33 13 29.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
                     <span class="truncate">Devolución de Producto</span>
                   </a>
                 </li>
+
+                <!-- 9. Control de Materia Prima -->
                 <li>
                   <a [routerLink]="'/pages/materia-prima'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="bpm-nav-link bpm-icon-raw group flex items-center gap-2.5 px-2.5 py-1.5 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
+                    <span class="bpm-format-pill w-6 h-6 rounded-full bg-[#2e7d32]/12 dark:bg-emerald-500/20 text-[#2e7d32] dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 48 48" fill="none">
+                        <path d="M21 12h10l-1.8 4.2H22.8L21 12z" fill="currentColor"/>
+                        <path d="M22.5 16.2h7c2.8 4.2 4.5 9.2 4.5 15.3 0 3.2-2.2 5.5-5.5 5.5h-8c-3.3 0-5.5-2.3-5.5-5.5 0-6.1 1.7-11.1 4.5-15.3h3z" fill="currentColor" fill-opacity="0.85"/>
+                        <path class="bpm-leaf-flutter" d="M12.5 34.5c0-5.5 4.8-9 9.5-9 0 5.5-4.5 9-9.5 9z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
                     <span class="truncate">Control de Materia Prima</span>
                   </a>
                 </li>
+
+                <!-- 10. Registro Temp y HR CC -->
                 <li>
                   <a [routerLink]="'/pages/temp-hr'" [queryParams]="{ date: getCurrentDateForUrl() }"
                      routerLinkActive="active-menu-item"
-                     class="group flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-lg transition-all"
+                     class="bpm-nav-link bpm-icon-temphr group flex items-center gap-2.5 px-2.5 py-1.5 text-sm font-medium rounded-lg transition-all"
                      [style.color]="'var(--sidebar-text)'"
                      (mouseenter)="onMenuEnter($event)"
                      (mouseleave)="onMenuLeave($event)">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] opacity-80 flex-shrink-0"></span>
+                    <span class="bpm-format-pill w-6 h-6 rounded-full bg-[#1976d2]/12 dark:bg-blue-500/20 text-[#1976d2] dark:text-blue-400 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 48 48" fill="none">
+                        <path d="M16 11a3.5 3.5 0 0 1 7 0v14.8a6.5 6.5 0 1 1-7 0V11z" stroke="currentColor" stroke-width="2.8"/>
+                        <line class="bpm-temp-level" x1="19.5" y1="18" x2="19.5" y2="29.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="19.5" cy="30" r="3.5" fill="currentColor"/>
+                        <text x="29" y="18" fill="currentColor" font-size="9" font-weight="900" font-family="system-ui, sans-serif">°C</text>
+                        <text x="27.5" y="34" fill="currentColor" font-size="10" font-weight="900" font-family="system-ui, sans-serif">%</text>
+                      </svg>
+                    </span>
                     <span class="truncate">Registro Temp y HR CC</span>
                   </a>
                 </li>
+
               </ul>
             </div>
 
@@ -259,11 +364,11 @@
 
                 <a routerLink="/pages/settings"
                    routerLinkActive="active-menu-item"
-                   class="group flex items-center gap-3 w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
+                   class="bpm-nav-link bpm-icon-settings group flex items-center gap-3 w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
                    [style.color]="'var(--sidebar-text)'"
                    (mouseenter)="onMenuEnter($event)"
                    (mouseleave)="onMenuLeave($event)">
-                  <svg class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-opacity flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg class="bpm-nav-icon bpm-gear-spin w-5 h-5 opacity-75 group-hover:opacity-100 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
                     <circle cx="12" cy="12" r="3"/>
                   </svg>
@@ -272,11 +377,11 @@
 
                 <a routerLink="/pages/profile"
                    routerLinkActive="active-menu-item"
-                   class="group flex items-center gap-3 w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
+                   class="bpm-nav-link group flex items-center gap-3 w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
                    [style.color]="'var(--sidebar-text)'"
                    (mouseenter)="onMenuEnter($event)"
                    (mouseleave)="onMenuLeave($event)">
-                  <svg class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-opacity flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg class="bpm-nav-icon w-5 h-5 opacity-75 group-hover:opacity-100 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                     <circle cx="12" cy="7" r="4"/>
                   </svg>
@@ -319,7 +424,7 @@
                 (mouseenter)="onMenuEnter($event)"
                 (mouseleave)="onMenuLeave($event)"
               >
-                <div class="h-9 w-9 rounded-full overflow-hidden border-2 flex-shrink-0 flex items-center justify-center transition-colors shadow-sm"
+                <div class="h-9 w-9 rounded-full overflow-hidden border-2 flex-shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-105 shadow-sm"
                      [style.background-color]="userAvatarUrl ? 'transparent' : 'var(--color-primary)'"
                      style="border-color: rgba(21,101,192,0.25)">
                   <img *ngIf="userAvatarUrl" [src]="userAvatarUrl" alt="Avatar" class="w-full h-full object-cover">
@@ -335,14 +440,14 @@
               <button
                 type="button"
                 (click)="logout()"
-                class="flex items-center justify-center w-9 h-9 rounded-lg transition-colors flex-shrink-0 hover:bg-rose-500/10"
+                class="bpm-logout-btn flex items-center justify-center w-9 h-9 rounded-lg transition-colors flex-shrink-0 hover:bg-rose-500/10"
                 [style.color]="'var(--sidebar-text)'"
                 style="opacity: 0.7"
                 (mouseenter)="onHoverColor($event, '#EF4444')"
                 (mouseleave)="onLeaveColor($event, 'var(--sidebar-text)')"
                 title="Cerrar Sesión"
               >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                 </svg>
               </button>
@@ -366,7 +471,7 @@
             </div>
 
             <!-- Insignia de sistema en header -->
-            <div class="hidden sm:flex items-center justify-center w-9 h-9 rounded-lg bg-[#eef5fc] dark:bg-[#172236] text-[#1565c0] dark:text-[#60a5fa] border border-[#d6e6f5] dark:border-[#2D313A] flex-shrink-0">
+            <div class="bpm-header-badge hidden sm:flex items-center justify-center w-9 h-9 rounded-lg bg-[#eef5fc] dark:bg-[#172236] text-[#1565c0] dark:text-[#60a5fa] border border-[#d6e6f5] dark:border-[#2D313A] flex-shrink-0">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
               </svg>
@@ -377,7 +482,8 @@
                 <h2 class="text-sm sm:text-base font-extrabold tracking-tight truncate text-[#0f294a] dark:text-white">
                   Sistema BPM360
                 </h2>
-                <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#e6f4ea] text-[#2e7d32] dark:bg-[#4ade80]/15 dark:text-[#4ade80]">
+                <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#e6f4ea] text-[#2e7d32] dark:bg-[#4ade80]/15 dark:text-[#4ade80]">
+                  <span class="bpm-pulse-dot w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80]"></span>
                   Calidad e Inocuidad
                 </span>
               </div>
@@ -389,7 +495,7 @@
             <!-- Toggle Dark Mode -->
             <button type="button"
                     (click)="toggleDarkMode()"
-                    class="flex h-9 w-9 items-center justify-center rounded-full border transition-all"
+                    class="bpm-top-action flex h-9 w-9 items-center justify-center rounded-full border transition-all"
                     [style.background-color]="'var(--header-bg)'"
                     [style.color]="'var(--header-text)'"
                     style="border-color: rgba(21,101,192,0.16)"
@@ -414,14 +520,14 @@
               <button
                 type="button"
                 (click)="showAlerts = !showAlerts"
-                class="relative flex h-9 w-9 items-center justify-center rounded-full border transition-all"
+                class="bpm-top-action bpm-bell-trigger relative flex h-9 w-9 items-center justify-center rounded-full border transition-all"
                 [style.background-color]="'var(--header-bg)'"
                 [style.color]="'var(--header-text)'"
                 style="border-color: rgba(21,101,192,0.16)"
                 (mouseenter)="onHoverBorder($event, 'var(--color-primary)')"
                 (mouseleave)="onLeaveBorder($event, 'rgba(21,101,192,0.16)')"
                 title="Alertas del sistema">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="bpm-bell-svg w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
                   <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
                 </svg>
@@ -435,7 +541,7 @@
               <!-- Popover de Alertas -->
               <div
                 *ngIf="showAlerts"
-                class="absolute right-0 mt-2 w-[calc(100vw-1.5rem)] sm:w-96 max-w-sm rounded-2xl shadow-2xl border z-50 overflow-hidden"
+                class="bpm-popover-enter absolute right-0 mt-2 w-[calc(100vw-1.5rem)] sm:w-96 max-w-sm rounded-2xl shadow-2xl border z-50 overflow-hidden"
                 [style.background-color]="'var(--header-bg)'"
                 style="border-color: rgba(128,128,128,0.2)">
 
@@ -534,7 +640,7 @@
               (mouseenter)="onHoverBg($event, 'var(--sidebar-hover)')"
               (mouseleave)="onLeaveBg($event)"
             >
-              <div class="h-8 w-8 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 shadow-xs bg-[#1976d2] text-white"
+              <div class="h-8 w-8 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 shadow-xs bg-[#1976d2] text-white transition-transform duration-200 group-hover:scale-105"
                    [style.background-color]="userAvatarUrl ? 'transparent' : undefined">
                 <img *ngIf="userAvatarUrl" [src]="userAvatarUrl" alt="Avatar" class="w-full h-full object-cover">
                 <span *ngIf="!userAvatarUrl" class="font-bold text-xs">{{ userInitials }}</span>
@@ -543,7 +649,7 @@
                 <p class="text-xs font-bold truncate max-w-[160px]" [style.color]="'var(--header-text)'">{{ userName }}</p>
                 <p class="text-[10px] truncate" [style.color]="'var(--header-text)'" style="opacity: 0.65">{{ userRole }}</p>
               </div>
-              <svg class="hidden md:block w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="hidden md:block w-3.5 h-3.5 opacity-60 transition-transform duration-200 group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
               </svg>
             </button>
@@ -552,13 +658,29 @@
         </div>
       </header>
 
-      <!-- Área central de páginas -->
-      <div class="flex-1 min-h-0 relative overflow-hidden flex flex-col">
-        <ion-router-outlet class="flex-1 overflow-hidden"></ion-router-outlet>
+      <!-- Área central de páginas con ondulaciones azul y verde -->
+      <div class="bpm-content-stage flex-1 min-h-0 relative overflow-hidden flex flex-col">
+        <!-- Ondulación decorativa superior derecha (azul y verde) -->
+        <div class="bpm-wave-top pointer-events-none select-none hidden md:block" aria-hidden="true">
+          <svg viewBox="0 0 560 180" fill="none" preserveAspectRatio="none">
+            <path class="bpm-wave-blue" d="M120,0 C225,14 295,112 560,145 L560,0 Z" fill="#1565c0" fill-opacity="0.11"/>
+            <path class="bpm-wave-green" d="M235,0 C315,24 375,126 560,162 L560,0 Z" fill="#2e7d32" fill-opacity="0.12"/>
+          </svg>
+        </div>
+
+        <ion-router-outlet class="relative z-10 flex-1 overflow-hidden"></ion-router-outlet>
+
+        <!-- Ondulación decorativa inferior sobre el footer (azul y verde) -->
+        <div class="bpm-wave-bottom pointer-events-none select-none" aria-hidden="true">
+          <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none">
+            <path class="bpm-wave-blue" d="M0,26 C310,64 620,4 960,34 C1180,54 1320,22 1440,14 L1440,72 L0,72 Z" fill="#1565c0" fill-opacity="0.14"/>
+            <path class="bpm-wave-green" d="M0,42 C260,12 560,64 900,32 C1150,10 1310,48 1440,36 L1440,72 L0,72 Z" fill="#2e7d32" fill-opacity="0.16"/>
+          </svg>
+        </div>
       </div>
 
       <!-- Barra inferior BPM360 -->
-      <footer class="bpm-shell-footer flex-shrink-0 w-full bg-[#092952] text-white px-4 py-1.5">
+      <footer class="bpm-shell-footer relative z-20 flex-shrink-0 w-full bg-[#092952] text-white px-4 py-1.5">
         <div class="flex flex-wrap items-center justify-center md:justify-between gap-2 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase font-medium">
           <div class="flex items-center gap-2">
             <span class="font-bold text-white">BPM<span class="text-[#66bb6a]">360</span></span>
@@ -566,7 +688,7 @@
             <span>INNOVACIÓN, CALIDAD Y CONFIANZA</span>
           </div>
           <div class="hidden lg:flex items-center gap-1.5 text-white/85 tracking-normal normal-case text-[11px]">
-            <svg class="w-3.5 h-3.5 text-[#66bb6a]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="bpm-footer-shield w-3.5 h-3.5 text-[#66bb6a]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
             </svg>
             <span>Sistema de Gestión de Buenas Prácticas de Manufactura</span>
