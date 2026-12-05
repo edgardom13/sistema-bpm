@@ -80,10 +80,10 @@ const routes: Routes = [
   },
   
   // ✅ Utilidades y Configuración
-  {
-    path: 'pages/exportar',
-    loadChildren: () => import('./pages/exportar/exportar.module').then(m => m.ExportarPageModule)
-  },
+  // {
+  //   path: 'pages/exportar',
+  //   loadChildren: () => import('./pages/exportar/exportar.module').then(m => m.ExportarPageModule)
+  // },
   {
     path: 'pages/profile',
     loadChildren: () => import('./pages/profile/profile.module').then(m => m.ProfilePageModule)
