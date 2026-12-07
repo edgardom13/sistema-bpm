@@ -1,6 +1,6 @@
 <!-- Dashboard - Se muestra cuando está logueado -->
 <ion-app *ngIf="isLoggedIn">
-  <ion-split-pane contentId="main-content" when="md">
+  <ion-split-pane contentId="main-content" when="lg">
 
     <!-- Sidebar -->
     <ion-menu contentId="main-content" type="overlay" side="start">
@@ -64,26 +64,6 @@
                 </svg>
                 <span class="truncate">Dashboard General</span>
               </a>
-            </div>
-
-            <!-- SECCIÓN: GESTIÓN -->
-            <div>
-              <h3 class="px-3 text-[10px] font-bold uppercase tracking-widest mb-1.5 text-[#64748b] dark:text-slate-400">
-                Gestión
-              </h3>
-              <div class="space-y-1">
-                <a routerLink="/pages/empleados"
-                   routerLinkActive="active-menu-item"
-                   class="bpm-nav-link group flex items-center gap-3 w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
-                   [style.color]="'var(--sidebar-text)'"
-                   (mouseenter)="onMenuEnter($event)"
-                   (mouseleave)="onMenuLeave($event)">
-                  <svg class="bpm-nav-icon w-5 h-5 opacity-75 group-hover:opacity-100 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-                  </svg>
-                  <span class="truncate">Empleados</span>
-                </a>
-              </div>
             </div>
 
             <!-- SECCIÓN: FORMATOS DE CONTROL (Dropdown) -->
@@ -348,20 +328,6 @@
                 Herramientas
               </h3>
               <div class="space-y-1">
-                <!-- <a routerLink="/pages/exportar"
-                   routerLinkActive="active-menu-item"
-                   class="group flex items-center gap-3 w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
-                   [style.color]="'var(--sidebar-text)'"
-                   (mouseenter)="onMenuEnter($event)"
-                   (mouseleave)="onMenuLeave($event)">
-                  <svg class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-opacity flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                    <polyline points="7 10 12 15 17 10"/>
-                    <line x1="12" x2="12" y1="15" y2="3"/>
-                  </svg>
-                  <span class="truncate">Exportar Datos</span>
-                </a> -->
-
                 <a routerLink="/pages/settings"
                    routerLinkActive="active-menu-item"
                    class="bpm-nav-link bpm-icon-settings group flex items-center gap-3 w-full px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200"
@@ -389,28 +355,6 @@
                 </a>
               </div>
             </div>
-
-            <!-- Tarjeta "¿Necesitas ayuda?" estilo BPM360 -->
-            <!-- <div class="hidden sm:block pt-1">
-              <div class="rounded-2xl bg-gradient-to-br from-[#e8f2fc] to-[#f4f9fd] dark:from-[#172236] dark:to-[#131c2c] border border-[#cfe0f2] dark:border-[#2D313A] p-3.5 shadow-xs">
-                <div class="flex items-start gap-2.5">
-                  <div class="w-9 h-9 rounded-xl bg-white dark:bg-[#1C2434] text-[#1565c0] dark:text-[#60a5fa] flex items-center justify-center shadow-xs flex-shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
-                    </svg>
-                  </div>
-                  <div class="min-w-0">
-                    <p class="text-xs font-bold text-[#0f294a] dark:text-white leading-tight">¿Necesitas ayuda?</p>
-                    <p class="text-[11px] text-[#475569] dark:text-gray-400 mt-0.5 leading-snug">Estamos para ayudarte</p>
-                  </div>
-                </div>
-                <a routerLink="/pages/settings"
-                   class="mt-3 w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1976d2] hover:bg-[#1565c0] text-white text-[11px] font-semibold shadow-xs transition-colors">
-                  <span>Soporte Técnico</span>
-                  <span>→</span>
-                </a>
-              </div>
-            </div> -->
 
           </nav>
 
@@ -466,7 +410,8 @@
               style="border-color: rgba(21,101,192,0.12)">
         <div class="flex flex-grow items-center justify-between px-3 sm:px-5 py-2.5 md:px-6">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="lg:hidden flex-shrink-0">
+            <!-- Botón hamburguesa oculto en móvil y escritorio -->
+            <div class="bpm-mobile-menu-btn hidden flex-shrink-0">
               <ion-menu-button [style.color]="'var(--header-text)'"></ion-menu-button>
             </div>
 
@@ -480,7 +425,7 @@
             <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
                 <h2 class="text-sm sm:text-base font-extrabold tracking-tight truncate text-[#0f294a] dark:text-white">
-                  Sistema BPM360
+                  BPM360
                 </h2>
                 <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#e6f4ea] text-[#2e7d32] dark:bg-[#4ade80]/15 dark:text-[#4ade80]">
                   <span class="bpm-pulse-dot w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80]"></span>

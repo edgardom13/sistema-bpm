@@ -576,3 +576,38 @@ html.dark ion-content.bpm-profile-content,
 html.dark ion-content.bpm-formato-content {
   --background: transparent;
 }
+
+/* Móvil (menos de 1024px): sin sidebar ni botón hamburguesa */
+@media (max-width: 1023.98px) {
+  ion-split-pane {
+    --side-width: 0px;
+    --side-min-width: 0px;
+    --side-max-width: 0px;
+  }
+
+  ion-menu,
+  ion-menu-button,
+  .bpm-mobile-menu-btn {
+    display: none !important;
+  }
+}
+
+/* Escritorio (1024px en adelante): sidebar visible completo */
+@media (min-width: 1024px) {
+  ion-split-pane {
+    --side-width: 280px;
+    --side-min-width: 280px;
+    --side-max-width: 280px;
+  }
+
+  ion-menu {
+    display: block !important;
+    --width: 280px;
+    --max-width: 280px;
+  }
+
+  ion-menu-button,
+  .bpm-mobile-menu-btn {
+    display: none !important;
+  }
+}
