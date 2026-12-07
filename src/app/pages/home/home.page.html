@@ -55,70 +55,7 @@
       </div>
 
       <div *ngIf="!loading">
-        <!-- Stats Rápidas -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-7 sm:mb-8">
-
-          <!-- Registros Hoy -->
-          <div class="bpm-stat-card bg-white dark:bg-[#1C2434] rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] p-4 sm:p-5 shadow-sm hover:shadow-md transition-all">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <p class="text-[10px] font-bold text-[#64748b] dark:text-gray-400 uppercase tracking-wider">Registros Hoy</p>
-                <p class="text-2xl sm:text-3xl font-extrabold text-[#0f294a] dark:text-white mt-1">{{ stats.registrosHoy }}</p>
-              </div>
-              <div class="w-11 h-11 rounded-xl bg-[#1565c0]/10 dark:bg-blue-500/20 flex items-center justify-center flex-shrink-0">
-                <svg class="w-5 h-5 text-[#1565c0] dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- Alertas Activas -->
-          <div class="bpm-stat-card bg-white dark:bg-[#1C2434] rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] p-4 sm:p-5 shadow-sm hover:shadow-md transition-all">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <p class="text-[10px] font-bold text-[#64748b] dark:text-gray-400 uppercase tracking-wider">Alertas Activas</p>
-                <p class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">{{ stats.alertas }}</p>
-              </div>
-              <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-500/20 flex items-center justify-center flex-shrink-0">
-                <svg class="w-5 h-5 text-rose-600 dark:text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- Empleados -->
-          <div class="bpm-stat-card bg-white dark:bg-[#1C2434] rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] p-4 sm:p-5 shadow-sm hover:shadow-md transition-all">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <p class="text-[10px] font-bold text-[#64748b] dark:text-gray-400 uppercase tracking-wider">Empleados</p>
-                <p class="text-2xl sm:text-3xl font-extrabold text-[#2e7d32] dark:text-emerald-400 mt-1">{{ stats.empleados }}</p>
-              </div>
-              <div class="w-11 h-11 rounded-xl bg-[#2e7d32]/12 dark:bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
-                <svg class="w-5 h-5 text-[#2e7d32] dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- Formatos -->
-          <div class="bpm-stat-card bg-white dark:bg-[#1C2434] rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] p-4 sm:p-5 shadow-sm hover:shadow-md transition-all">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <p class="text-[10px] font-bold text-[#64748b] dark:text-gray-400 uppercase tracking-wider">Formatos</p>
-                <p class="text-2xl sm:text-3xl font-extrabold text-[#0d47a1] dark:text-sky-400 mt-1">10</p>
-              </div>
-              <div class="w-11 h-11 rounded-xl bg-[#0d47a1]/10 dark:bg-sky-500/20 flex items-center justify-center flex-shrink-0">
-                <svg class="w-5 h-5 text-[#0d47a1] dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-        </div>
+       
 
         <!-- Acciones Rápidas -->
         <div class="mb-7 sm:mb-8">
@@ -333,6 +270,71 @@
             </button> -->
 
           </div>
+        </div>
+
+         <!-- Stats Rápidas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-7 sm:mb-8">
+
+          <!-- Registros Hoy -->
+          <div class="bpm-stat-card bg-white dark:bg-[#1C2434] rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] p-4 sm:p-5 shadow-sm hover:shadow-md transition-all">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[10px] font-bold text-[#64748b] dark:text-gray-400 uppercase tracking-wider">Registros Hoy</p>
+                <p class="text-2xl sm:text-3xl font-extrabold text-[#0f294a] dark:text-white mt-1">{{ stats.registrosHoy }}</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-[#1565c0]/10 dark:bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-[#1565c0] dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alertas Activas -->
+          <div class="bpm-stat-card bg-white dark:bg-[#1C2434] rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] p-4 sm:p-5 shadow-sm hover:shadow-md transition-all">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[10px] font-bold text-[#64748b] dark:text-gray-400 uppercase tracking-wider">Alertas Activas</p>
+                <p class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">{{ stats.alertas }}</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-500/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-rose-600 dark:text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empleados -->
+          <div class="bpm-stat-card bg-white dark:bg-[#1C2434] rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] p-4 sm:p-5 shadow-sm hover:shadow-md transition-all">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[10px] font-bold text-[#64748b] dark:text-gray-400 uppercase tracking-wider">Empleados</p>
+                <p class="text-2xl sm:text-3xl font-extrabold text-[#2e7d32] dark:text-emerald-400 mt-1">{{ stats.empleados }}</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-[#2e7d32]/12 dark:bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-[#2e7d32] dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formatos -->
+          <div class="bpm-stat-card bg-white dark:bg-[#1C2434] rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] p-4 sm:p-5 shadow-sm hover:shadow-md transition-all">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[10px] font-bold text-[#64748b] dark:text-gray-400 uppercase tracking-wider">Formatos</p>
+                <p class="text-2xl sm:text-3xl font-extrabold text-[#0d47a1] dark:text-sky-400 mt-1">10</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-[#0d47a1]/10 dark:bg-sky-500/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-[#0d47a1] dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
         </div>
 
         <!-- Últimos Registros -->
