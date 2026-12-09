@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastController, LoadingController } from '@ionic/angular';
 import { SupabaseService } from '../../services/supabase.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -21,23 +22,27 @@ export class LoginPage implements OnInit {
     private fb: FormBuilder,
     private router: Router,
     private supabaseService: SupabaseService,
+    private authService: AuthService,
     private toastCtrl: ToastController,
     private loadingCtrl: LoadingController
   ) {}
 
-  ngOnInit() {
-    this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]]
-    });
+  async ngOnInit() {
+  // ✅ Limpiar cualquier rastro de sesión anterior
+  localStorage.removeItem('auth');
+  localStorage.removeItem('user');
+  
+  this.loginForm = this.fb.group({
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(6)]]
+  });
 
-    // Cargar email guardado si existe
-    const savedEmail = localStorage.getItem('rememberedEmail');
-    if (savedEmail) {
-      this.loginForm.patchValue({ email: savedEmail });
-      this.rememberMe = true;
-    }
+  const savedEmail = localStorage.getItem('rememberedEmail');
+  if (savedEmail) {
+    this.loginForm.patchValue({ email: savedEmail });
+    this.rememberMe = true;
   }
+}
 
   get f() {
     return this.loginForm.controls;
@@ -55,20 +60,20 @@ export class LoginPage implements OnInit {
     try {
       const { email, password } = this.loginForm.value;
       
+      console.log('🔑 Login intentando con:', email);
+
       const { data, error } = await this.supabaseService
         .getSupabase()
         .auth
         .signInWithPassword({ email, password });
 
-      if (error) throw error;
-
-      // Guardar sesión
-      localStorage.setItem('auth', 'true');
-      if (data.user) {
-        localStorage.setItem('user', JSON.stringify(data.user));
+      if (error) {
+        console.error('❌ Error de Supabase:', error);
+        throw error;
       }
 
-      // Manejar "rememberMe"
+      console.log('✅ Login exitoso, user:', data.user?.email);
+
       if (this.rememberMe) {
         localStorage.setItem('rememberedEmail', email);
       } else {
@@ -76,12 +81,20 @@ export class LoginPage implements OnInit {
       }
 
       await this.showToast('Bienvenido', 'success');
-      this.router.navigate(['/pages/home']);
+
+      // ✅ Esperar a que el estado de autenticación se actualice
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      console.log('🧭 Navegando a /pages/home...');
+      
+      // ✅ Usar navigateByUrl con replaceUrl
+      await this.router.navigateByUrl('/pages/home', { replaceUrl: true });
+      
+      console.log('✅ Navegación completada');
 
     } catch (error: any) {
-      console.error('Error login:', error);
+      console.error('❌ Error en login:', error);
       
-      // Mensajes de error personalizados
       if (error.message?.includes('Invalid login credentials')) {
         this.errorMessage = 'Correo o contraseña incorrectos';
       } else if (error.message?.includes('Email not confirmed')) {
@@ -92,10 +105,7 @@ export class LoginPage implements OnInit {
         this.errorMessage = error.message || 'Error al iniciar sesión';
       }
 
-      // Solo mostrar toast para errores críticos
-      if (error.message?.includes('Too many requests')) {
-        await this.showToast(this.errorMessage, 'error');
-      }
+      await this.showToast(this.errorMessage, 'error');
     } finally {
       this.loading = false;
     }
@@ -111,7 +121,6 @@ export class LoginPage implements OnInit {
     await toast.present();
   }
 
-  // Método para limpiar el formulario
   clearForm() {
     this.loginForm.reset();
     this.errorMessage = '';

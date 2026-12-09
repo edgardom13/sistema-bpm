@@ -44,30 +44,36 @@ export class ProfilePage implements OnInit {
   }
 
   async cargarPerfil() {
-    try {
-      this.loading = true;
-      const user = await this.supabaseService.getCurrentUser();
-      
-      if (user) {
-        this.user = user;
-        this.profileData = {
-          name: user.user_metadata?.['name'] || user.email?.split('@')[0] || '',
-          email: user.email || '',
-          phone: user.user_metadata?.['phone'] || '',
-          role: user.user_metadata?.['role'] || 'Supervisor CC',
-          company: user.user_metadata?.['company'] || 'Pan del Sur',
-          avatar_url: user.user_metadata?.['avatar_url'] || ''
-        };
-      } else {
-        await this.showToast('Error: No hay usuario autenticado', 'error');
-      }
-    } catch (error: any) {
-      console.error('Error cargando perfil:', error);
-      await this.showToast('Error al cargar perfil: ' + error.message, 'error');
-    } finally {
-      this.loading = false;
+  try {
+    this.loading = true;
+
+    // ✅ Validación real contra el servidor
+    const user = await this.supabaseService.getCurrentUser();
+
+    if (!user) {
+      // 🔴 No hay usuario → redirigir inmediatamente al login
+      await this.showToast('Sesión expirada. Inicia sesión de nuevo.', 'error');
+      this.router.navigate(['/login']);
+      return;
     }
+
+    this.user = user;
+    this.profileData = {
+      name: user.user_metadata?.['name'] || user.email?.split('@')[0] || 'Sin nombre',
+      email: user.email || '',
+      phone: user.user_metadata?.['phone'] || '',
+      role: user.user_metadata?.['role'] || '',
+      company: user.user_metadata?.['company'] || '',
+      avatar_url: user.user_metadata?.['avatar_url'] || ''
+    };
+  } catch (error: any) {
+    console.error('Error cargando perfil:', error);
+    await this.showToast('Error al cargar perfil', 'error');
+    this.router.navigate(['/login']);
+  } finally {
+    this.loading = false;
   }
+}
 
   cargarPreferencias() {
     this.preferences.darkMode = document.documentElement.classList.contains('dark');

@@ -1,20 +1,23 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
+import { CanActivate, Router, UrlTree } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Injectable({
   providedIn: 'root'
 })
-export class AuthGuard implements CanActivate {
-  constructor(private router: Router) {}
+export class AuthGuard {
+  constructor(
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
-  canActivate(): boolean {
-    const auth = localStorage.getItem('auth');
-    
-    if (auth === 'true') {
+  async canActivate(): Promise<boolean | UrlTree> {
+    const isValid = await this.authService.checkAuthStatus();
+
+    if (isValid) {
       return true;
-    } else {
-      this.router.navigate(['/login']);
-      return false;
     }
+
+    return this.router.createUrlTree(['/login']);
   }
 }

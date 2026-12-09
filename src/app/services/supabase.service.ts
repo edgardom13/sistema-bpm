@@ -14,8 +14,7 @@ export class SupabaseService {
       environment.supabase.key,
       {
         auth: {
-          // ✅ CAMBIO CLAVE: Usar sessionStorage para aislar las pestañas
-          storage: typeof window !== 'undefined' ? window.sessionStorage : undefined,
+          // ✅ Dejamos que Supabase maneje el almacenamiento por defecto (más estable en mobile)
           autoRefreshToken: true,
           persistSession: true,
           detectSessionInUrl: true
@@ -32,7 +31,6 @@ export class SupabaseService {
     return this.supabase;
   }
 
-  // ✅ AGREGADO DE VUELTA: Para que tu código actual compile sin errores
   async getCurrentUser() {
     const { data: { user } } = await this.supabase.auth.getUser();
     return user;
