@@ -611,3 +611,195 @@ html.dark ion-content.bpm-formato-content {
     display: none !important;
   }
 }
+
+/* =========================================================================
+   MODO OSCURO PROFESIONAL TOTAL (SIDEBAR + HEADER + CONTENIDO)
+   ========================================================================= */
+
+html.dark {
+  --sidebar-bg: #0f172a;
+  --sidebar-text: #e2e8f0;
+  --sidebar-hover: rgba(255, 255, 255, 0.07);
+  --sidebar-active: rgba(59, 130, 246, 0.2);
+  --sidebar-border: rgba(148, 163, 184, 0.16);
+
+  --header-bg: #111827;
+  --header-text: #f8fafc;
+  --header-border: rgba(148, 163, 184, 0.16);
+}
+
+/* Sidebar completo oscuro */
+html.dark ion-menu,
+html.dark ion-menu ion-content,
+html.dark ion-menu .bpm-sidebar,
+html.dark ion-menu .bpm-logo-zone,
+html.dark ion-menu nav,
+html.dark ion-menu > div {
+  --background: #0f172a !important;
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+}
+
+/* Botones y enlaces dentro del sidebar en modo oscuro */
+html.dark ion-menu button,
+html.dark ion-menu a,
+html.dark ion-menu .text-\[\#0d47a1\],
+html.dark ion-menu .text-\[\#1e293b\],
+html.dark ion-menu .text-\[\#64748b\] {
+  color: #e2e8f0 !important;
+}
+
+html.dark ion-menu .text-\[\#2e7d32\] {
+  color: #4ade80 !important;
+}
+
+/* Header superior completo oscuro */
+html.dark #main-content > header,
+html.dark #main-content > header.bpm-topbar,
+html.dark #main-content > header.bpm-topbar > div {
+  background-color: #111827 !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+/* Textos del header en modo oscuro (evita blanco sobre blanco) */
+html.dark #main-content > header h1,
+html.dark #main-content > header h2,
+html.dark #main-content > header h4,
+html.dark #main-content > header p,
+html.dark #main-content > header span,
+html.dark #main-content > header button {
+  color: #f8fafc !important;
+}
+
+/* Mantener el badge verde legible en el header oscuro */
+html.dark #main-content > header .bg-\[\#e6f4ea\] {
+  background-color: rgba(74, 222, 128, 0.16) !important;
+  color: #4ade80 !important;
+}
+
+/* Corregir íconos y botones de tema / notificaciones en modo oscuro */
+html.dark #main-content > header button,
+html.dark #main-content > header button svg,
+html.dark #main-content > header button ion-icon {
+  color: #e2e8f0 !important;
+  stroke: #e2e8f0 !important;
+}
+
+/* Si el botón tiene fondo claro o redondo en el header oscuro, darle fondo oscuro y borde visible */
+html.dark #main-content > header button.rounded-full,
+html.dark #main-content > header button.rounded-xl {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark #main-content > header button.rounded-full svg,
+html.dark #main-content > header button.rounded-xl svg,
+html.dark #main-content > header button.rounded-full ion-icon,
+html.dark #main-content > header button.rounded-xl ion-icon {
+  color: #f8fafc !important;
+  stroke: #f8fafc !important;
+}
+
+/* Mantener el contador rojo de notificaciones visible arriba */
+html.dark #main-content > header .bg-red-500,
+html.dark #main-content > header .bg-rose-500,
+html.dark #main-content > header .bg-rose-600 {
+  background-color: #e11d48 !important;
+  color: #ffffff !important;
+}
+
+/* Corregir la franja inferior del usuario en el sidebar en modo oscuro */
+html.dark ion-menu .border-t > div,
+html.dark ion-menu > div > div:last-child {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+}
+
+/* =========================================================================
+   CORRECCIÓN DE HOVER Y FOCUS EN EL MENÚ LATERAL (CLARO Y OSCURO)
+   ========================================================================= */
+
+ion-menu nav a,
+ion-menu nav button,
+ion-menu .bpm-menu-item {
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Modo Claro: hover suave sin bloques blancos raros */
+html:not(.dark) ion-menu nav a:hover,
+html:not(.dark) ion-menu nav button:hover {
+  background-color: #f1f6fb !important;
+  color: #1565c0 !important;
+}
+
+/* Modo Oscuro: evitar que algún hover o focus ponga fondo blanco */
+html.dark ion-menu nav a:hover,
+html.dark ion-menu nav button:hover,
+html.dark ion-menu nav a:focus-visible,
+html.dark ion-menu nav button:focus-visible {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #f8fafc !important;
+}
+
+/* Si el ítem está activo, mantener el estilo activo limpio en oscuro */
+html.dark ion-menu nav a.router-link-active,
+html.dark ion-menu nav a.active-menu-item,
+html.dark ion-menu nav button.active-menu-item {
+  background-color: rgba(59, 130, 246, 0.2) !important;
+  color: #60a5fa !important;
+}
+
+/* Evitar que bg-white se cuele en enlaces/botones del menú en modo oscuro */
+html.dark ion-menu nav a.bg-white,
+html.dark ion-menu nav button.bg-white,
+html.dark ion-menu nav a[class*="hover:bg-white"]:hover,
+html.dark ion-menu nav button[class*="hover:bg-white"]:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #f8fafc !important;
+}
+
+/* =========================================================================
+   PIE DE USUARIO EN MENÚ LATERAL — MODO OSCURO PROFESIONAL
+   ========================================================================= */
+
+html.dark ion-menu .border-t,
+html.dark ion-menu .bpm-sidebar-footer,
+html.dark ion-menu > div > div:last-child {
+  background-color: #0b1220 !important;
+  border-color: #1e293b !important;
+  box-shadow: none !important;
+}
+
+/* Evitar marcos o fondos claros alrededor del usuario o botón de salir */
+html.dark ion-menu .border-t > div,
+html.dark ion-menu .border-t button,
+html.dark ion-menu .border-t a,
+html.dark ion-menu .bpm-sidebar-footer > div {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Nombre, rol y botón de cerrar sesión bien legibles */
+html.dark ion-menu .border-t p,
+html.dark ion-menu .border-t span,
+html.dark ion-menu .border-t button,
+html.dark ion-menu .bpm-sidebar-footer p,
+html.dark ion-menu .bpm-sidebar-footer span,
+html.dark ion-menu .bpm-sidebar-footer button {
+  color: #f8fafc !important;
+}
+
+html.dark ion-menu .border-t .text-gray-500,
+html.dark ion-menu .border-t .text-slate-400,
+html.dark ion-menu .bpm-sidebar-footer .text-gray-500,
+html.dark ion-menu .bpm-sidebar-footer .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+html.dark ion-menu .border-t button:hover,
+html.dark ion-menu .bpm-sidebar-footer button:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}

@@ -284,3 +284,65 @@
 :host-context(html.dark) .bpm-dashboard-content {
   --background: #0C121E;
 }
+
+/* Fondo general del dashboard en claro y oscuro */
+:host-context(html:not(.dark)) .bpm-dashboard-content,
+:host-context(html:not(.dark)) ion-content.bpm-dashboard-content {
+  --background: #eef5fb;
+  background: #eef5fb;
+}
+
+:host-context(html.dark) .bpm-dashboard-content,
+:host-context(html.dark) ion-content.bpm-dashboard-content {
+  --background: #090e17;
+  --color: #e2e8f0;
+  background: #090e17;
+  color: #e2e8f0;
+}
+
+/* Contenedor principal oscuro */
+:host-context(html.dark) .bpm-dashboard-root {
+  background: linear-gradient(180deg, #090e17 0%, #0d1422 55%, #111a2c 100%) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Tarjetas, paneles y cajas claras forzadas a oscuro profesional */
+:host-context(html.dark) .bpm-dashboard-root .bg-white,
+:host-context(html.dark) .bpm-dashboard-root .bg-white\/85,
+:host-context(html.dark) .bpm-dashboard-root .bg-white\/90,
+:host-context(html.dark) .bpm-dashboard-root .bg-white\/95 {
+  background-color: #141c2b !important;
+  border-color: #253147 !important;
+}
+
+/* Cajas secundarias, botones de acciones rápidas e ítems de lista */
+:host-context(html.dark) .bpm-dashboard-root .bg-\[\#f8fbfe\],
+:host-context(html.dark) .bpm-dashboard-root .bg-\[\#f4f8fc\],
+:host-context(html.dark) .bpm-dashboard-root .bg-\[\#f1f6fb\] {
+  background-color: #0f1623 !important;
+  border-color: #253147 !important;
+}
+
+/* Hover sobre tarjetas, alertas y actividad reciente */
+:host-context(html.dark) .bpm-dashboard-root .hover\:bg-\[\#f4f8fc\]:hover {
+  background-color: #1a2438 !important;
+}
+
+/* Textos oscuros pasados a claros legibles */
+:host-context(html.dark) .bpm-dashboard-root .text-\[\#0f294a\],
+:host-context(html.dark) .bpm-dashboard-root .text-\[\#1e293b\],
+:host-context(html.dark) .bpm-dashboard-root .text-\[\#334155\] {
+  color: #f1f5f9 !important;
+}
+
+:host-context(html.dark) .bpm-dashboard-root .text-\[\#475569\],
+:host-context(html.dark) .bpm-dashboard-root .text-\[\#64748b\] {
+  color: #94a3b8 !important;
+}
+
+/* Divisores internos */
+:host-context(html.dark) .bpm-dashboard-root .border-\[\#dbe6f0\],
+:host-context(html.dark) .bpm-dashboard-root .border-\[\#e6eef6\],
+:host-context(html.dark) .bpm-dashboard-root .divide-\[\#e6eef6\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #253147 !important;
+}

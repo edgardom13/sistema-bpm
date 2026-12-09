@@ -14,6 +14,19 @@
       <!-- Header -->
       <div class="bpm-header-enter mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 bg-white/85 dark:bg-[#1C2434]/85 backdrop-blur-md border border-[#dbe6f0] dark:border-[#2D313A] rounded-2xl p-4 sm:p-5 shadow-sm">
         <div class="flex items-center gap-3 min-w-0">
+          
+          <!-- 🆕 Botón Atrás / Inicio (Solo Tablet y Mobile) -->
+          <button
+            type="button"
+            routerLink="/pages/home"
+            class="lg:hidden flex items-center justify-center w-9 h-9 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-[#f4f8fc] dark:bg-[#121824] text-[#0f294a] dark:text-gray-300 hover:border-[#1565c0] hover:text-[#1565c0] dark:hover:text-white transition-all flex-shrink-0"
+            title="Volver al Inicio"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+            </svg>
+          </button>
+
           <div class="bpm-header-icon-box w-11 h-11 rounded-xl bg-gradient-to-br from-[#1565c0] to-[#2e7d32] text-white flex items-center justify-center shadow-sm flex-shrink-0">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path class="bpm-bar-1" stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2z"/>
@@ -24,7 +37,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-xl sm:text-2xl font-extrabold text-[#0f294a] dark:text-white tracking-tight truncate">
-                Dashboard <span class="text-[#1565c0] dark:text-[#60a5fa]">BPM</span><span class="text-[#2e7d32] dark:text-[#4ade80]">360</span>
+                Dashboard <span class="text-[#1565c0] dark:text-[#60a5fa]">INOVAQ</span><span class="text-[#2e7d32] dark:text-[#4ade80]">360</span>
               </h1>
               <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#2e7d32]/12 text-[#2e7d32] dark:bg-[#4ade80]/15 dark:text-[#4ade80]">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#2e7d32] dark:bg-[#4ade80] bpm-live-dot"></span>

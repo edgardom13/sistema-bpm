@@ -1,7 +1,7 @@
 <ion-content class="ion-no-padding bpm-profile-content" [fullscreen]="true">
   <div class="bpm-profile-root min-h-screen w-full relative overflow-x-hidden bg-gradient-to-b from-[#eef5fb] via-[#f6fafe] to-[#ebf3fa] dark:from-[#0C121E] dark:via-[#0E1524] dark:to-[#131C2E]">
 
-    <!-- Detalle decorativo superior derecho en escritorio -->
+    <!-- Detalle decorativo superior derecho -->
     <div class="hidden xl:block pointer-events-none select-none absolute top-0 right-0 w-[340px] h-[140px] opacity-20 dark:opacity-15 z-0">
       <svg viewBox="0 0 340 140" class="w-full h-full" preserveAspectRatio="none">
         <path d="M80,0 C165,15 225,90 340,115 L340,0 Z" fill="#1565c0"></path>
@@ -9,57 +9,37 @@
       </svg>
     </div>
 
-    <!-- ✅ HEADER A ANCHO COMPLETO -->
+    <!-- Header -->
     <div class="sticky top-0 z-30 bg-white/85 dark:bg-[#1C2434]/85 backdrop-blur-xl border-b border-[#dbe6f0] dark:border-[#2D313A] w-full">
       <div class="px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <button
-            type="button"
-            routerLink="/pages/dashboard"
-            class="flex items-center justify-center w-9 h-9 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-[#f4f8fc] dark:bg-[#121824] text-[#0f294a] dark:text-gray-300 hover:border-[#1565c0] hover:text-[#1565c0] dark:hover:text-white transition-all flex-shrink-0"
-            title="Volver al Dashboard"
-          >
+          <button type="button" routerLink="/pages/dashboard" class="flex items-center justify-center w-9 h-9 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-[#f4f8fc] dark:bg-[#121824] text-[#0f294a] dark:text-gray-300 hover:border-[#1565c0] hover:text-[#1565c0] dark:hover:text-white transition-all flex-shrink-0" title="Volver al Dashboard">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
             </svg>
           </button>
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-base sm:text-xl font-extrabold text-[#0f294a] dark:text-white tracking-tight leading-tight truncate">
-                Mi Perfil
-              </h1>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2e7d32]/12 text-[#2e7d32] dark:bg-[#4ade80]/15 dark:text-[#4ade80]">
-                BPM360
-              </span>
+              <h1 class="text-base sm:text-xl font-extrabold text-[#0f294a] dark:text-white tracking-tight leading-tight truncate">Mi Perfil</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2e7d32]/12 text-[#2e7d32] dark:bg-[#4ade80]/15 dark:text-[#4ade80]">INOVAQ 360</span>
             </div>
-            <p class="text-[11px] text-[#64748b] dark:text-gray-400 font-medium truncate">
-              Gestiona tu cuenta y preferencias
-            </p>
+            <p class="text-[11px] text-[#64748b] dark:text-gray-400 font-medium truncate">Gestiona tu cuenta y preferencias</p>
           </div>
         </div>
       </div>
 
       <!-- Tabs Navigation -->
       <div class="px-4 sm:px-6 lg:px-8 flex space-x-1 bg-[#f4f8fc]/80 dark:bg-[#0C121E]/50 border-t border-[#e6eef6] dark:border-[#2D313A] overflow-x-auto">
-        <button
-          type="button"
-          *ngFor="let tab of tabs"
-          (click)="activeTab = tab.id"
-          class="flex-1 min-w-[100px] flex items-center justify-center gap-2 px-4 py-3 text-xs font-bold transition-all whitespace-nowrap border-b-2"
-          [class.border-[#1565c0]]="activeTab === tab.id"
-          [class.text-[#1565c0]]="activeTab === tab.id"
-          [class.dark:border-[#60a5fa]]="activeTab === tab.id"
-          [class.dark:text-[#60a5fa]]="activeTab === tab.id"
-          [class.border-transparent]="activeTab !== tab.id"
-          [class.text-[#64748b]]="activeTab !== tab.id"
-          [class.dark:text-gray-400]="activeTab !== tab.id"
-          [innerHTML]="tab.icon + ' ' + tab.name"
-        >
+        <button type="button" *ngFor="let tab of tabs" (click)="activeTab = tab.id" class="flex-1 min-w-[100px] flex items-center justify-center gap-2 px-4 py-3 text-xs font-bold transition-all whitespace-nowrap border-b-2" 
+          [class.border-[#1565c0]]="activeTab === tab.id" [class.text-[#1565c0]]="activeTab === tab.id" 
+          [class.dark:border-[#60a5fa]]="activeTab === tab.id" [class.dark:text-[#60a5fa]]="activeTab === tab.id" 
+          [class.border-transparent]="activeTab !== tab.id" [class.text-[#64748b]]="activeTab !== tab.id" 
+          [class.dark:text-gray-400]="activeTab !== tab.id" [innerHTML]="tab.icon + ' ' + tab.name">
         </button>
       </div>
     </div>
 
-    <!-- ✅ CONTENIDO CENTRADO CON MAX-WIDTH -->
+    <!-- Contenido Principal -->
     <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-6">
 
       <!-- Loading -->
@@ -67,24 +47,18 @@
         <div class="w-9 h-9 border-3 border-[#1565c0] border-t-[#2e7d32] rounded-full animate-spin"></div>
       </div>
 
-      <!-- Contenido -->
       <div *ngIf="!loading" class="space-y-6">
 
-        <!-- ============================================ -->
         <!-- TAB 1: PERFIL -->
-        <!-- ============================================ -->
         <div *ngIf="activeTab === 'perfil'" class="space-y-6">
-          <!-- Tarjeta de Foto y Datos Básicos -->
           <div class="bpm-profile-card bg-white dark:bg-[#1C2434] rounded-2xl border border-[#dbe6f0] dark:border-[#2D313A] p-5 sm:p-6 shadow-sm">
             <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6">
-
               <!-- Foto de Perfil -->
               <div class="relative group flex-shrink-0">
                 <div class="w-24 h-24 rounded-2xl bg-[#f4f8fc] dark:bg-[#121824] border-2 border-dashed border-[#cbd5e1] dark:border-gray-600 flex items-center justify-center overflow-hidden">
                   <img *ngIf="profileData.avatar_url" [src]="profileData.avatar_url" class="w-full h-full object-cover" alt="Avatar">
                   <span *ngIf="!profileData.avatar_url" class="text-3xl font-extrabold text-[#1565c0] dark:text-[#60a5fa]">{{ getInitials() }}</span>
                 </div>
-
                 <!-- Overlay de acciones -->
                 <div class="absolute inset-0 bg-black/55 rounded-2xl flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                   <label class="cursor-pointer p-2 bg-white rounded-full hover:bg-gray-100 transition-colors shadow-xs" title="Cambiar foto">
@@ -94,19 +68,12 @@
                     </svg>
                     <input type="file" accept="image/png, image/jpeg" class="hidden" (change)="onProfilePictureUpload($event)" [disabled]="uploadingPhoto">
                   </label>
-                  <button
-                    type="button"
-                    *ngIf="profileData.avatar_url"
-                    (click)="removeProfilePicture()"
-                    class="p-2 bg-rose-500 rounded-full hover:bg-rose-600 transition-colors shadow-xs"
-                    title="Eliminar foto"
-                  >
+                  <button type="button" *ngIf="profileData.avatar_url" (click)="removeProfilePicture()" class="p-2 bg-rose-500 rounded-full hover:bg-rose-600 transition-colors shadow-xs" title="Eliminar foto">
                     <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
                     </svg>
                   </button>
                 </div>
-
                 <div *ngIf="uploadingPhoto" class="absolute inset-0 bg-black/55 rounded-2xl flex items-center justify-center">
                   <div class="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                 </div>
@@ -114,33 +81,18 @@
 
               <!-- Info Resumen -->
               <div class="flex-1 min-w-0 text-center sm:text-left">
-                <h2 class="text-lg sm:text-xl font-extrabold text-[#0f294a] dark:text-white truncate">
-                  {{ profileData.name || 'Sin nombre' }}
-                </h2>
-                <p class="text-xs sm:text-sm text-[#475569] dark:text-gray-400 truncate mt-0.5">
-                  {{ profileData.email }}
-                </p>
+                <h2 class="text-lg sm:text-xl font-extrabold text-[#0f294a] dark:text-white truncate">{{ profileData.name || 'Sin nombre' }}</h2>
+                <p class="text-xs sm:text-sm text-[#475569] dark:text-gray-400 truncate mt-0.5">{{ profileData.email }}</p>
                 <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-2.5">
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#1565c0]/12 dark:bg-blue-500/15 text-[#1565c0] dark:text-blue-400 border border-[#1565c0]/25 dark:border-blue-800">
-                    {{ profileData.role }}
-                  </span>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2e7d32]/12 dark:bg-emerald-500/15 text-[#2e7d32] dark:text-emerald-400">
-                    BPM360
-                  </span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#1565c0]/12 dark:bg-blue-500/15 text-[#1565c0] dark:text-blue-400 border border-[#1565c0]/25 dark:border-blue-800">{{ profileData.role }}</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2e7d32]/12 dark:bg-emerald-500/15 text-[#2e7d32] dark:text-emerald-400">BPM360</span>
                   <span class="text-[10px] text-[#64748b] dark:text-gray-400">Miembro desde {{ getMemberSince() }}</span>
                 </div>
               </div>
 
               <!-- Botón Guardar Desktop -->
-              <button
-                type="button"
-                (click)="guardarPerfil()"
-                [disabled]="saving"
-                class="bpm-primary-btn hidden sm:flex items-center gap-2 disabled:opacity-50 text-white font-bold text-xs py-2.5 px-4 rounded-xl shadow-xs transition-all hover:brightness-105 flex-shrink-0"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                </svg>
+              <button type="button" (click)="guardarPerfil()" [disabled]="saving" class="bpm-primary-btn hidden sm:flex items-center gap-2 disabled:opacity-50 text-white font-bold text-xs py-2.5 px-4 rounded-xl shadow-xs transition-all hover:brightness-105 flex-shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                 <span>{{ saving ? 'Guardando...' : 'Guardar' }}</span>
               </button>
             </div>
@@ -148,56 +100,24 @@
 
           <!-- Formulario de Información Personal -->
           <div class="bpm-profile-card bg-white dark:bg-[#1C2434] rounded-2xl border border-[#dbe6f0] dark:border-[#2D313A] p-5 sm:p-6 shadow-sm">
-            <h3 class="text-xs font-extrabold text-[#0f294a] dark:text-gray-300 uppercase tracking-wider mb-4">
-              Información Personal
-            </h3>
+            <h3 class="text-xs font-extrabold text-[#0f294a] dark:text-gray-300 uppercase tracking-wider mb-4">Información Personal</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-[10px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1.5">
-                  Nombre Completo
-                </label>
-                <input
-                  type="text"
-                  [(ngModel)]="profileData.name"
-                  class="w-full bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0f294a] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-[#0F1520] focus:border-[#1565c0] focus:ring-2 focus:ring-[#1565c0]/15 transition-all"
-                >
+                <label class="block text-[10px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1.5">Nombre Completo</label>
+                <input type="text" [(ngModel)]="profileData.name" class="w-full bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0f294a] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-[#0F1520] focus:border-[#1565c0] focus:ring-2 focus:ring-[#1565c0]/15 transition-all">
               </div>
-
               <div>
-                <label class="block text-[10px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1.5">
-                  Correo Electrónico
-                </label>
-                <input
-                  type="email"
-                  [(ngModel)]="profileData.email"
-                  disabled
-                  class="w-full bg-[#eef3f8] dark:bg-[#0F1520] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#64748b] dark:text-gray-500 cursor-not-allowed"
-                >
+                <label class="block text-[10px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1.5">Correo Electrónico</label>
+                <input type="email" [(ngModel)]="profileData.email" disabled class="w-full bg-[#eef3f8] dark:bg-[#0F1520] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#64748b] dark:text-gray-500 cursor-not-allowed">
                 <p class="text-[10px] text-[#64748b] dark:text-gray-400 mt-1">El email no se puede cambiar</p>
               </div>
-
               <div>
-                <label class="block text-[10px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1.5">
-                  Teléfono
-                </label>
-                <input
-                  type="tel"
-                  [(ngModel)]="profileData.phone"
-                  placeholder="+57 300 123 4567"
-                  class="w-full bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0f294a] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-[#0F1520] focus:border-[#1565c0] focus:ring-2 focus:ring-[#1565c0]/15 transition-all"
-                >
+                <label class="block text-[10px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1.5">Teléfono</label>
+                <input type="tel" [(ngModel)]="profileData.phone" placeholder="+57 300 123 4567" class="w-full bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0f294a] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-[#0F1520] focus:border-[#1565c0] focus:ring-2 focus:ring-[#1565c0]/15 transition-all">
               </div>
-
-              <!-- ✅ ROL DESHABILITADO -->
               <div>
-                <label class="block text-[10px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1.5">
-                  Rol
-                </label>
-                <select
-                  [(ngModel)]="profileData.role"
-                  disabled
-                  class="w-full bg-[#eef3f8] dark:bg-[#0F1520] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#64748b] dark:text-gray-500 cursor-not-allowed"
-                >
+                <label class="block text-[10px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1.5">Rol</label>
+                <select [(ngModel)]="profileData.role" disabled class="w-full bg-[#eef3f8] dark:bg-[#0F1520] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#64748b] dark:text-gray-500 cursor-not-allowed">
                   <option value="Supervisor CC">Supervisor CC</option>
                   <option value="Operador">Operador</option>
                   <option value="Administrador">Administrador</option>
@@ -205,109 +125,56 @@
                 </select>
                 <p class="text-[10px] text-[#64748b] dark:text-gray-400 mt-1">El rol no se puede cambiar desde aquí</p>
               </div>
-
-              <!-- ✅ EMPRESA DESHABILITADA -->
               <div class="sm:col-span-2">
-                <label class="block text-[10px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1.5">
-                  Empresa
-                </label>
-                <input
-                  type="text"
-                  [(ngModel)]="profileData.company"
-                  disabled
-                  class="w-full bg-[#eef3f8] dark:bg-[#0F1520] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#64748b] dark:text-gray-500 cursor-not-allowed"
-                >
+                <label class="block text-[10px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1.5">Empresa</label>
+                <input type="text" [(ngModel)]="profileData.company" disabled class="w-full bg-[#eef3f8] dark:bg-[#0F1520] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#64748b] dark:text-gray-500 cursor-not-allowed">
                 <p class="text-[10px] text-[#64748b] dark:text-gray-400 mt-1">La empresa no se puede cambiar desde aquí</p>
               </div>
             </div>
 
             <!-- Botón Guardar Móvil -->
-            <button
-              type="button"
-              (click)="guardarPerfil()"
-              [disabled]="saving"
-              class="bpm-primary-btn sm:hidden w-full mt-4 flex items-center justify-center gap-2 disabled:opacity-50 text-white font-bold text-sm py-2.5 px-4 rounded-xl shadow-xs transition-all"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-              </svg>
+            <button type="button" (click)="guardarPerfil()" [disabled]="saving" class="bpm-primary-btn sm:hidden w-full mt-4 flex items-center justify-center gap-2 disabled:opacity-50 text-white font-bold text-sm py-2.5 px-4 rounded-xl shadow-xs transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
               <span>{{ saving ? 'Guardando...' : 'Guardar Cambios' }}</span>
             </button>
           </div>
         </div>
 
-        <!-- ============================================ -->
         <!-- TAB 2: SEGURIDAD -->
-        <!-- ============================================ -->
         <div *ngIf="activeTab === 'seguridad'" class="bpm-profile-card bg-white dark:bg-[#1C2434] rounded-2xl border border-[#dbe6f0] dark:border-[#2D313A] p-5 sm:p-6 shadow-sm">
-          <h3 class="text-xs font-extrabold text-[#0f294a] dark:text-gray-300 uppercase tracking-wider mb-4">
-            Cambiar Contraseña
-          </h3>
+          <h3 class="text-xs font-extrabold text-[#0f294a] dark:text-gray-300 uppercase tracking-wider mb-4">Cambiar Contraseña</h3>
           <div class="space-y-4 max-w-md">
             <div>
-              <label class="block text-[10px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1.5">
-                Nueva Contraseña
-              </label>
-              <input
-                type="password"
-                [(ngModel)]="passwordData.newPassword"
-                placeholder="Mínimo 6 caracteres"
-                class="w-full bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0f294a] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-[#0F1520] focus:border-[#1565c0] focus:ring-2 focus:ring-[#1565c0]/15 transition-all"
-              >
+              <label class="block text-[10px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1.5">Nueva Contraseña</label>
+              <input type="password" [(ngModel)]="passwordData.newPassword" placeholder="Mínimo 6 caracteres" class="w-full bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0f294a] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-[#0F1520] focus:border-[#1565c0] focus:ring-2 focus:ring-[#1565c0]/15 transition-all">
             </div>
             <div>
-              <label class="block text-[10px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1.5">
-                Confirmar Contraseña
-              </label>
-              <input
-                type="password"
-                [(ngModel)]="passwordData.confirmPassword"
-                placeholder="Repite la contraseña"
-                class="w-full bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0f294a] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-[#0F1520] focus:border-[#1565c0] focus:ring-2 focus:ring-[#1565c0]/15 transition-all"
-              >
+              <label class="block text-[10px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider mb-1.5">Confirmar Contraseña</label>
+              <input type="password" [(ngModel)]="passwordData.confirmPassword" placeholder="Repite la contraseña" class="w-full bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0f294a] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-[#0F1520] focus:border-[#1565c0] focus:ring-2 focus:ring-[#1565c0]/15 transition-all">
             </div>
-            <button
-              type="button"
-              (click)="cambiarPassword()"
-              [disabled]="changingPassword || !passwordData.newPassword || !passwordData.confirmPassword"
-              class="bpm-primary-btn flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-xs py-2.5 px-4 rounded-xl shadow-xs transition-all"
-            >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-              </svg>
+            <button type="button" (click)="cambiarPassword()" [disabled]="changingPassword || !passwordData.newPassword || !passwordData.confirmPassword" class="bpm-primary-btn flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-xs py-2.5 px-4 rounded-xl shadow-xs transition-all">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
               <span>{{ changingPassword ? 'Actualizando...' : 'Actualizar Contraseña' }}</span>
             </button>
           </div>
         </div>
 
-        <!-- ============================================ -->
         <!-- TAB 3: PREFERENCIAS -->
-        <!-- ============================================ -->
         <div *ngIf="activeTab === 'preferencias'" class="bpm-profile-card bg-white dark:bg-[#1C2434] rounded-2xl border border-[#dbe6f0] dark:border-[#2D313A] p-5 sm:p-6 shadow-sm">
-          <h3 class="text-xs font-extrabold text-[#0f294a] dark:text-gray-300 uppercase tracking-wider mb-4">
-            Preferencias de la App
-          </h3>
+          <h3 class="text-xs font-extrabold text-[#0f294a] dark:text-gray-300 uppercase tracking-wider mb-4">Preferencias de la App</h3>
           <div class="space-y-3 max-w-md">
             <!-- Dark Mode -->
             <div class="flex items-center justify-between py-2.5 gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-9 h-9 rounded-xl bg-[#eef6ff] dark:bg-[#121824] flex items-center justify-center flex-shrink-0">
-                  <svg class="w-4 h-4 text-[#1565c0] dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-                  </svg>
+                  <svg class="w-4 h-4 text-[#1565c0] dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                 </div>
                 <div class="min-w-0">
                   <p class="text-sm font-bold text-[#0f294a] dark:text-white truncate">Modo Oscuro</p>
                   <p class="text-[11px] text-[#64748b] dark:text-gray-400 truncate">Cambiar apariencia de la app</p>
                 </div>
               </div>
-              <button
-                type="button"
-                (click)="toggleDarkMode()"
-                [class.bg-[#2e7d32]]="preferences.darkMode"
-                [class.bg-[#cbd5e1]]="!preferences.darkMode"
-                class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors flex-shrink-0"
-              >
+              <button type="button" (click)="toggleDarkMode()" [class.bg-[#2e7d32]]="preferences.darkMode" [class.bg-[#cbd5e1]]="!preferences.darkMode" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors flex-shrink-0">
                 <span [class.translate-x-5]="preferences.darkMode" [class.translate-x-1]="!preferences.darkMode" class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform shadow-xs"></span>
               </button>
             </div>
@@ -318,68 +185,40 @@
             <div class="flex items-center justify-between py-2.5 gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-9 h-9 rounded-xl bg-[#eef8f0] dark:bg-[#121824] flex items-center justify-center flex-shrink-0">
-                  <svg class="w-4 h-4 text-[#2e7d32] dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
-                  </svg>
+                  <svg class="w-4 h-4 text-[#2e7d32] dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                 </div>
                 <div class="min-w-0">
                   <p class="text-sm font-bold text-[#0f294a] dark:text-white truncate">Notificaciones Push</p>
                   <p class="text-[11px] text-[#64748b] dark:text-gray-400 truncate">Alertas en tiempo real</p>
                 </div>
               </div>
-              <button
-                type="button"
-                (click)="togglePushNotifications()"
-                [class.bg-[#2e7d32]]="preferences.pushNotifications"
-                [class.bg-[#cbd5e1]]="!preferences.pushNotifications"
-                class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors flex-shrink-0"
-              >
+              <button type="button" (click)="togglePushNotifications()" [class.bg-[#2e7d32]]="preferences.pushNotifications" [class.bg-[#cbd5e1]]="!preferences.pushNotifications" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors flex-shrink-0">
                 <span [class.translate-x-5]="preferences.pushNotifications" [class.translate-x-1]="!preferences.pushNotifications" class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform shadow-xs"></span>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- ============================================ -->
         <!-- TAB 4: CUENTA -->
-        <!-- ============================================ -->
         <div *ngIf="activeTab === 'cuenta'" class="bpm-profile-card bg-white dark:bg-[#1C2434] rounded-2xl border border-[#dbe6f0] dark:border-[#2D313A] p-5 sm:p-6 shadow-sm">
-          <h3 class="text-xs font-extrabold text-[#0f294a] dark:text-gray-300 uppercase tracking-wider mb-4">
-            Gestión de Cuenta
-          </h3>
+          <h3 class="text-xs font-extrabold text-[#0f294a] dark:text-gray-300 uppercase tracking-wider mb-4">Gestión de Cuenta</h3>
           <div class="space-y-2 max-w-md">
-            <button
-              type="button"
-              (click)="cerrarSesion()"
-              class="w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-[#f4f8fc] dark:hover:bg-[#171F2C] transition-colors group"
-            >
+            <button type="button" (click)="cerrarSesion()" class="w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-[#f4f8fc] dark:hover:bg-[#171F2C] transition-colors group">
               <div class="flex items-center gap-3">
-                <svg class="w-5 h-5 text-[#1565c0] dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                </svg>
+                <svg class="w-5 h-5 text-[#1565c0] dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                 <span class="text-sm font-bold text-[#0f294a] dark:text-white">Cerrar Sesión</span>
               </div>
-              <svg class="w-4 h-4 text-[#64748b] group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-              </svg>
+              <svg class="w-4 h-4 text-[#64748b] group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </button>
 
             <div class="border-t border-[#e6eef6] dark:border-[#2D313A]"></div>
 
-            <button
-              type="button"
-              (click)="eliminarCuenta()"
-              class="w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-900/10 transition-colors group"
-            >
+            <button type="button" (click)="eliminarCuenta()" class="w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-900/10 transition-colors group">
               <div class="flex items-center gap-3">
-                <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                </svg>
+                <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 <span class="text-sm font-bold text-rose-500">Eliminar Cuenta</span>
               </div>
-              <svg class="w-4 h-4 text-[#64748b] group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-              </svg>
+              <svg class="w-4 h-4 text-[#64748b] group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </button>
           </div>
         </div>

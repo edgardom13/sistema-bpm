@@ -25,25 +25,9 @@ export class ProfilePage implements OnInit {
     { id: 'cuenta', name: 'Cuenta', icon: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>' }
   ];
 
-  profileData = {
-    name: '',
-    email: '',
-    phone: '',
-    role: '',
-    company: '',
-    avatar_url: ''
-  };
-
-  passwordData = {
-    newPassword: '',
-    confirmPassword: ''
-  };
-
-  preferences = {
-    darkMode: false,
-    emailNotifications: true,
-    pushNotifications: true
-  };
+  profileData = { name: '', email: '', phone: '', role: '', company: '', avatar_url: '' };
+  passwordData = { newPassword: '', confirmPassword: '' };
+  preferences = { darkMode: false, pushNotifications: true };
 
   constructor(
     private router: Router,
@@ -62,15 +46,10 @@ export class ProfilePage implements OnInit {
   async cargarPerfil() {
     try {
       this.loading = true;
-      console.log('🔍 Cargando perfil de usuario...');
-      
       const user = await this.supabaseService.getCurrentUser();
-      console.log('👤 Usuario obtenido:', user);
       
       if (user) {
         this.user = user;
-        console.log('✅ User ID:', this.user.id);
-        
         this.profileData = {
           name: user.user_metadata?.['name'] || user.email?.split('@')[0] || '',
           email: user.email || '',
@@ -79,15 +58,12 @@ export class ProfilePage implements OnInit {
           company: user.user_metadata?.['company'] || 'Pan del Sur',
           avatar_url: user.user_metadata?.['avatar_url'] || ''
         };
-        
-        console.log('📸 Avatar URL:', this.profileData.avatar_url);
       } else {
-        console.error(' No se pudo obtener el usuario');
         await this.showToast('Error: No hay usuario autenticado', 'error');
       }
-    } catch (error) {
-      console.error('❌ Error cargando perfil:', error);
-      await this.showToast('Error al cargar perfil: ' + (error as any).message, 'error');
+    } catch (error: any) {
+      console.error('Error cargando perfil:', error);
+      await this.showToast('Error al cargar perfil: ' + error.message, 'error');
     } finally {
       this.loading = false;
     }
@@ -95,103 +71,48 @@ export class ProfilePage implements OnInit {
 
   cargarPreferencias() {
     this.preferences.darkMode = document.documentElement.classList.contains('dark');
-    this.preferences.emailNotifications = localStorage.getItem('emailNotifications') !== 'false';
     this.preferences.pushNotifications = localStorage.getItem('pushNotifications') !== 'false';
   }
 
   async onProfilePictureUpload(event: any) {
-  const file = event.target.files[0];
-  
-  console.log('📁 Archivo seleccionado:', file);
-  console.log('📏 Tamaño del archivo:', file.size, 'bytes (~', (file.size / 1024 / 1024).toFixed(2), 'MB)');
-  console.log('👤 User ID actual:', this.user?.id);
-  
-  if (!file) {
-    console.warn('⚠️ No se seleccionó ningún archivo');
-    return;
-  }
-  
-  if (!this.user?.id) {
-    console.error('❌ No hay user.id disponible');
-    await this.showToast('Error: Usuario no cargado. Recarga la página.', 'error');
-    return;
-  }
+    const file = event.target.files[0];
+    if (!file || !this.user?.id) return;
 
-  // Aumentar límite a 5MB
-  if (file.size > 5 * 1024 * 1024) {
-    console.warn('⚠️ Archivo demasiado grande:', file.size);
-    await this.showToast('La imagen es demasiado grande. Máximo 5MB.', 'error');
-    return;
-  }
-  
-  if (!file.type.startsWith('image/')) {
-    console.warn('⚠️ Tipo de archivo inválido:', file.type);
-    await this.showToast('Por favor, selecciona un archivo de imagen válido.', 'error');
-    return;
-  }
-
-  const loading = await this.loadingCtrl.create({
-    message: 'Subiendo foto...',
-    duration: 15000
-  });
-  await loading.present();
-
-  try {
-    this.uploadingPhoto = true;
-    const fileExt = file.name.split('.').pop();
-    const fileName = `avatar-${Date.now()}.${fileExt}`;
-    const filePath = `${this.user.id}/${fileName}`;
-
-    console.log('📤 Subiendo a profiles/', filePath);
-    console.log(' Supabase service:', this.supabaseService);
-    console.log('️ Storage:', this.supabaseService.storage);
-
-    // Verificar que el storage existe
-    if (!this.supabaseService.storage) {
-      throw new Error('El servicio de Storage no está disponible. Revisa SupabaseService.');
+    if (file.size > 5 * 1024 * 1024) {
+      return this.showToast('La imagen es demasiado grande. Máximo 5MB.', 'error');
+    }
+    if (!file.type.startsWith('image/')) {
+      return this.showToast('Por favor, selecciona un archivo de imagen válido.', 'error');
     }
 
-    const { data: uploadData, error: uploadError } = await this.supabaseService.storage
-      .from('profiles')
-      .upload(filePath, file, { 
-        upsert: true,
-        cacheControl: '3600'
-      });
+    const loading = await this.loadingCtrl.create({ message: 'Subiendo foto...', duration: 15000 });
+    await loading.present();
 
-    if (uploadError) {
-      console.error('❌ Error de subida:', uploadError);
-      throw uploadError;
+    try {
+      this.uploadingPhoto = true;
+      const fileExt = file.name.split('.').pop();
+      const filePath = `${this.user.id}/avatar-${Date.now()}.${fileExt}`;
+
+      const { error: uploadError } = await this.supabaseService.storage
+        .from('profiles')
+        .upload(filePath, file, { upsert: true, cacheControl: '3600' });
+
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = this.supabaseService.storage.from('profiles').getPublicUrl(filePath);
+      this.profileData.avatar_url = urlData.publicUrl + '?t=' + Date.now();
+      
+      await this.guardarPerfil(true);
+      await this.showToast('Foto de perfil actualizada', 'success');
+    } catch (error: any) {
+      console.error('Error subiendo foto:', error);
+      await this.showToast('Error al subir la foto: ' + error.message, 'error');
+    } finally {
+      this.uploadingPhoto = false;
+      await loading.dismiss();
+      event.target.value = '';
     }
-
-    console.log('✅ Archivo subido exitosamente:', uploadData);
-
-    const { data: urlData } = this.supabaseService.storage
-      .from('profiles')
-      .getPublicUrl(filePath);
-
-    console.log('🔗 URL pública:', urlData.publicUrl);
-
-    this.profileData.avatar_url = urlData.publicUrl + '?t=' + Date.now();
-    
-    // Forzar detección de cambios
-    setTimeout(() => {
-      this.guardarPerfil(true).then(() => {
-        console.log('✅ Perfil guardado con nueva foto');
-      });
-    }, 100);
-    
-    await this.showToast('Foto de perfil actualizada correctamente', 'success');
-
-  } catch (error: any) {
-    console.error('💥 Error completo:', error);
-    console.error('Stack trace:', error.stack);
-    await this.showToast('Error al subir la foto: ' + (error.message || 'Error desconocido'), 'error');
-  } finally {
-    this.uploadingPhoto = false;
-    await loading.dismiss();
-    event.target.value = '';
   }
-}
 
   async removeProfilePicture() {
     const confirm = await this.alertCtrl.create({
@@ -206,20 +127,13 @@ export class ProfilePage implements OnInit {
               if (this.profileData.avatar_url && this.user?.id) {
                 const urlParts = this.profileData.avatar_url.split('/storage/v1/object/public/profiles/');
                 if (urlParts.length > 1) {
-                  const filePath = urlParts[1].split('?')[0]; // Remover cache buster
-                  console.log('🗑️ Eliminando:', filePath);
-                  
-                  const { error } = await this.supabaseService.storage
-                    .from('profiles')
-                    .remove([filePath]);
-                    
-                  if (error) throw error;
+                  const filePath = urlParts[1].split('?')[0];
+                  await this.supabaseService.storage.from('profiles').remove([filePath]);
                 }
               }
-              
               this.profileData.avatar_url = '';
               await this.guardarPerfil(true);
-              await this.showToast('Foto de perfil eliminada', 'success');
+              await this.showToast('Foto eliminada', 'success');
             } catch (error: any) {
               console.error('Error eliminando foto:', error);
               await this.showToast('Error al eliminar: ' + error.message, 'error');
@@ -231,10 +145,9 @@ export class ProfilePage implements OnInit {
     await confirm.present();
   }
 
-    async guardarPerfil(silent = false) {
+  async guardarPerfil(silent = false) {
     try {
       this.saving = true;
-      
       const { error } = await this.supabaseService.getSupabase().auth.updateUser({
         data: {
           name: this.profileData.name,
@@ -246,23 +159,12 @@ export class ProfilePage implements OnInit {
       });
 
       if (error) throw error;
-
-      // ❌ ELIMINA ESTAS 3 LÍNEAS:
-      // const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
-      // Object.assign(storedUser, this.profileData);
-      // localStorage.setItem('user', JSON.stringify(storedUser));
-
-      if (!silent) {
-        await this.showToast('Perfil actualizado correctamente', 'success');
-      }
+      if (!silent) await this.showToast('Perfil actualizado', 'success');
       
-      await this.cargarPerfil(); // Esto ya refresca los datos correctamente desde Supabase
-      
+      await this.cargarPerfil();
     } catch (error: any) {
       console.error('Error guardando perfil:', error);
-      if (!silent) {
-        await this.showToast('Error al guardar: ' + error.message, 'error');
-      }
+      if (!silent) await this.showToast('Error al guardar: ' + error.message, 'error');
     } finally {
       this.saving = false;
     }
@@ -284,7 +186,7 @@ export class ProfilePage implements OnInit {
 
       if (error) throw error;
 
-      await this.showToast('Contraseña actualizada correctamente', 'success');
+      await this.showToast('Contraseña actualizada', 'success');
       this.passwordData = { newPassword: '', confirmPassword: '' };
     } catch (error: any) {
       await this.showToast('Error: ' + error.message, 'error');
@@ -295,17 +197,8 @@ export class ProfilePage implements OnInit {
 
   toggleDarkMode() {
     this.preferences.darkMode = !this.preferences.darkMode;
-    if (this.preferences.darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    document.documentElement.classList.toggle('dark', this.preferences.darkMode);
     localStorage.setItem('darkMode', this.preferences.darkMode.toString());
-  }
-
-  toggleEmailNotifications() {
-    this.preferences.emailNotifications = !this.preferences.emailNotifications;
-    localStorage.setItem('emailNotifications', this.preferences.emailNotifications.toString());
   }
 
   togglePushNotifications() {
@@ -319,11 +212,7 @@ export class ProfilePage implements OnInit {
       message: '¿Estás seguro que deseas cerrar sesión?',
       buttons: [
         { text: 'Cancelar', role: 'cancel' },
-        {
-          text: 'Cerrar Sesión',
-          role: 'destructive',
-          handler: () => this.authService.logout()
-        }
+        { text: 'Cerrar Sesión', role: 'destructive', handler: () => this.authService.logout() }
       ]
     });
     await alert.present();
@@ -335,11 +224,7 @@ export class ProfilePage implements OnInit {
       message: 'Esta acción es irreversible. ¿Estás seguro?',
       buttons: [
         { text: 'Cancelar', role: 'cancel' },
-        {
-          text: 'Eliminar',
-          role: 'destructive',
-          handler: async () => await this.showToast('Función no disponible aún', 'error')
-        }
+        { text: 'Eliminar', role: 'destructive', handler: () => this.showToast('Función no disponible aún', 'error') }
       ]
     });
     await alert.present();
