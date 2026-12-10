@@ -28,21 +28,20 @@ export class LoginPage implements OnInit {
   ) {}
 
   async ngOnInit() {
-  // ✅ Limpiar cualquier rastro de sesión anterior
-  localStorage.removeItem('auth');
-  localStorage.removeItem('user');
-  
-  this.loginForm = this.fb.group({
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(6)]]
-  });
+    localStorage.removeItem('auth');
+    localStorage.removeItem('user');
+    
+    this.loginForm = this.fb.group({
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]]
+    });
 
-  const savedEmail = localStorage.getItem('rememberedEmail');
-  if (savedEmail) {
-    this.loginForm.patchValue({ email: savedEmail });
-    this.rememberMe = true;
+    const savedEmail = localStorage.getItem('rememberedEmail');
+    if (savedEmail) {
+      this.loginForm.patchValue({ email: savedEmail });
+      this.rememberMe = true;
+    }
   }
-}
 
   get f() {
     return this.loginForm.controls;
@@ -80,17 +79,11 @@ export class LoginPage implements OnInit {
         localStorage.removeItem('rememberedEmail');
       }
 
-      await this.showToast('Bienvenido', 'success');
-
-      // ✅ Esperar a que el estado de autenticación se actualice
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
-      console.log('🧭 Navegando a /pages/home...');
-      
-      // ✅ Usar navigateByUrl con replaceUrl
       await this.router.navigateByUrl('/pages/home', { replaceUrl: true });
+      this.showToast('Bienvenido', 'success');
       
-      console.log('✅ Navegación completada');
+      // Muestra el mensaje de bienvenida ya estando dentro
+      this.showToast('Bienvenido', 'success');
 
     } catch (error: any) {
       console.error('❌ Error en login:', error);

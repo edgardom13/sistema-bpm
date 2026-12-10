@@ -15,6 +15,7 @@ import { ConfigService } from './services/config.service';
 })
 export class AppComponent implements OnInit, OnDestroy {
   isLoggedIn = false;
+  mostrarLayoutDashboard = false;
   userName = 'Usuario';
   userEmail = '';
   userRole = 'Supervisor CC';
@@ -33,6 +34,8 @@ export class AppComponent implements OnInit, OnDestroy {
   private alertsSubscription?: Subscription;
   private realtimeChannel: any = null;
   private authSubscription?: Subscription;
+  private routerSubscription?: Subscription;
+  private supabaseAuthListener: any = null;
 
   constructor(
     private menuCtrl: MenuController,
@@ -49,17 +52,27 @@ export class AppComponent implements OnInit, OnDestroy {
       setTimeout(() => this.forceSidebarUpdate(), 50);
     });
 
-    // ✅ Escuchar cambios de autenticación en tiempo real
-    this.authSubscription = this.authService.getAuthState().subscribe(isAuth => {
-      console.log('🔔 AppState: isLoggedIn =', isAuth);
-      this.isLoggedIn = isAuth;
+    this.routerSubscription = this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe(() => {
+        this.evaluarLayoutDashboard();
+      });
 
+    this.authSubscription = this.authService.getAuthState().subscribe(isAuth => {
+      this.isLoggedIn = isAuth;
+      this.evaluarLayoutDashboard();
       if (isAuth) {
         this.cargarInfoUsuario();
       } else {
         this.limpiarDatosUsuario();
       }
     });
+  }
+
+  private evaluarLayoutDashboard() {
+    const urlActual = (this.router.url || window.location.pathname || '').split('?')[0];
+    const rutasPublicas = ['/', '/login', '/register', '/forgot-password'];
+    this.mostrarLayoutDashboard = this.isLoggedIn && !rutasPublicas.includes(urlActual);
   }
 
   @HostListener('document:click', ['$event'])
@@ -77,8 +90,24 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   async ngOnInit() {
-    // ✅ Ya no llamamos a verificarAutenticacion() aquí
-    // El AuthGuard se encarga de proteger las rutas
+    const { data: { session } } = await this.supabaseService.getSupabase().auth.getSession();
+    this.isLoggedIn = !!session;
+    this.evaluarLayoutDashboard();
+
+    if (this.isLoggedIn) {
+      await this.cargarInfoUsuario();
+    }
+
+    const { data: listener } = this.supabaseService.getSupabase().auth.onAuthStateChange(async (_event, currentSession) => {
+      this.isLoggedIn = !!currentSession;
+      this.evaluarLayoutDashboard();
+      if (this.isLoggedIn) {
+        await this.cargarInfoUsuario();
+      } else {
+        this.limpiarDatosUsuario();
+      }
+    });
+    this.supabaseAuthListener = listener;
 
     this.notificationService.startPolling();
     this.suscribirseAlertasTiempoReal();
@@ -117,6 +146,12 @@ export class AppComponent implements OnInit, OnDestroy {
     if (this.authSubscription) {
       this.authSubscription.unsubscribe();
     }
+    if (this.routerSubscription) {
+      this.routerSubscription.unsubscribe();
+    }
+    if (this.supabaseAuthListener?.subscription) {
+      this.supabaseAuthListener.subscription.unsubscribe();
+    }
     this.notificationService.unsubscribeFromAlerts();
   }
 
@@ -136,10 +171,14 @@ export class AppComponent implements OnInit, OnDestroy {
 
   async cargarInfoUsuario() {
     try {
-      const user = this.authService.getCurrentUser();
+      let user = this.authService.getCurrentUser();
 
       if (!user) {
-        console.log('⚠️ No hay usuario para cargar info');
+        const { data } = await this.supabaseService.getSupabase().auth.getUser();
+        user = data?.user || null;
+      }
+
+      if (!user) {
         return;
       }
 
@@ -165,10 +204,7 @@ export class AppComponent implements OnInit, OnDestroy {
       const hoy = this.obtenerFechaColombia();
       const plantId = '00000000-0000-0000-0000-000000000001';
 
-      console.log('🔍 Verificando formularios faltantes para (Colombia):', hoy);
       await this.notificationService.checkMissingDailyForms(plantId, hoy);
-
-      console.log('🔄 Recargando alertas...');
       await this.cargarAlertas();
     } catch (error) {
       console.error('Error cargando info usuario:', error);
@@ -177,10 +213,8 @@ export class AppComponent implements OnInit, OnDestroy {
 
   async cargarAlertas() {
     try {
-      console.log('📋 Cargando alertas...');
       this.alerts = await this.notificationService.getAlerts(50);
       this.unreadCount = this.alerts.filter(a => !a.acknowledged).length;
-      console.log(`✅ Total alertas: ${this.alerts.length}, No leídas: ${this.unreadCount}`);
     } catch (error) {
       console.error('❌ Error cargando alertas:', error);
       this.alerts = [];
@@ -189,17 +223,16 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   private suscribirseAlertasTiempoReal() {
-    console.log('🔔 Suscribiéndose a alertas en tiempo real...');
+    if (this.alertsSubscription) {
+      this.alertsSubscription.unsubscribe();
+    }
 
     this.alertsSubscription = this.notificationService.alerts$.subscribe(alerts => {
-      console.log('📩 Nuevas alertas:', alerts.length);
       this.alerts = alerts;
       this.unreadCount = alerts.filter(a => !a.acknowledged).length;
-      console.log('🔴 Alertas no leídas:', this.unreadCount);
     });
 
     this.realtimeChannel = this.notificationService.subscribeToAlerts();
-    console.log('✅ Canal de realtime creado');
   }
 
   async alertaClic(alert: Alert) {
@@ -249,8 +282,6 @@ export class AppComponent implements OnInit, OnDestroy {
     this.currentDate = this.currentDate.charAt(0).toUpperCase() + this.currentDate.slice(1);
   }
 
-  // ✅ ELIMINADO: verificarAutenticacion() - Ya no es necesario, el AuthGuard se encarga
-
   private limpiarDatosUsuario() {
     this.currentUser = null;
     this.userName = 'Usuario';
@@ -262,20 +293,16 @@ export class AppComponent implements OnInit, OnDestroy {
     this.unreadCount = 0;
     this.showAlerts = false;
     this.isSidebarCollapsed = false;
+    this.evaluarLayoutDashboard();
   }
 
   async logout() {
     try {
-      console.log('🚪 Iniciando logout...');
-
-      // 1. Limpiar suscripciones primero
       this.limpiarSuscripciones();
-
-      // 2. Cerrar sesión en Supabase
       await this.authService.logout();
 
-      // 3. Limpiar TODOS los datos del usuario
       this.isLoggedIn = false;
+      this.mostrarLayoutDashboard = false;
       this.currentUser = null;
       this.userName = '';
       this.userEmail = '';
@@ -289,11 +316,11 @@ export class AppComponent implements OnInit, OnDestroy {
       this.showFormatosControl = false;
       this.isSidebarCollapsed = false;
 
-      console.log('✅ Sesión cerrada correctamente');
+      await this.router.navigateByUrl('/login', { replaceUrl: true });
     } catch (error) {
       console.error('Error al cerrar sesión:', error);
-      // Forzar limpieza aunque falle
       this.isLoggedIn = false;
+      this.mostrarLayoutDashboard = false;
       this.userName = '';
       this.userRole = '';
       this.userInitials = '';

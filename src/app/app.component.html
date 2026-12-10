@@ -3,8 +3,7 @@
   <!-- ============================================ -->
   <!-- DASHBOARD - Se muestra cuando está logueado -->
   <!-- ============================================ -->
-  <ng-container *ngIf="isLoggedIn">
-    <!-- ✅ when="lg" = solo se muestra en pantallas grandes (escritorio) -->
+  <ng-container *ngIf="mostrarLayoutDashboard">
     <ion-split-pane contentId="main-content" when="lg" [class.sidebar-collapsed]="isSidebarCollapsed">
 
       <!-- Sidebar (solo visible en escritorio) -->
@@ -405,7 +404,6 @@
                 style="border-color: rgba(21,101,192,0.12)">
           <div class="flex flex-grow items-center justify-between px-3 sm:px-5 py-2.5 md:px-6">
             <div class="flex items-center gap-3 min-w-0">
-              <!-- ✅ Botón hamburguesa visible en TODOS los tamaños de pantalla -->
               <button
                 type="button"
                 (click)="toggleSidebar()"
@@ -418,7 +416,6 @@
                 </svg>
               </button>
 
-              <!-- Insignia de sistema en header -->
               <div class="bpm-header-badge hidden sm:flex items-center justify-center w-9 h-9 rounded-lg bg-[#eef5fc] dark:bg-[#172236] text-[#1565c0] dark:text-[#60a5fa] border border-[#d6e6f5] dark:border-[#2D313A] flex-shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
@@ -651,7 +648,7 @@
   <!-- ============================================ -->
   <!-- LOGIN - Se muestra cuando NO está logueado -->
   <!-- ============================================ -->
-  <ng-container *ngIf="!isLoggedIn">
+  <ng-container *ngIf="!mostrarLayoutDashboard">
     <ion-router-outlet></ion-router-outlet>
   </ng-container>
 
