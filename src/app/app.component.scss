@@ -610,7 +610,12 @@ ion-split-pane.split-pane-visible.menu-closed ion-menu.bpm-sidebar-menu {
   pointer-events: none;
 }
 
-/* En móvil, comportamiento overlay normal */
+/* Botón hamburguesa: oculto en tablet y móvil, visible solo en escritorio */
+.bpm-desktop-toggle {
+  display: none !important;
+}
+
+/* En móvil y tablet, comportamiento overlay normal */
 @media (max-width: 991px) {
   ion-split-pane {
     --side-width: 280px;
@@ -652,6 +657,10 @@ ion-menu-button {
 }
 
 @media (min-width: 992px) {
+  .bpm-desktop-toggle {
+    display: flex !important;
+  }
+
   ion-split-pane.sidebar-collapsed {
     --side-width: 0px !important;
     --side-min-width: 0px !important;
