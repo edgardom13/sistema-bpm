@@ -22,9 +22,10 @@ export class AppComponent implements OnInit, OnDestroy {
   userAvatarUrl = '';
   currentDate = '';
   showFormatosControl = false;
-  
+  isSidebarCollapsed = false;
+
   brandLogo = '';
-  
+
   alerts: Alert[] = [];
   unreadCount = 0;
   showAlerts = false;
@@ -47,12 +48,12 @@ export class AppComponent implements OnInit, OnDestroy {
       this.brandLogo = config.brandLogo || '';
       setTimeout(() => this.forceSidebarUpdate(), 50);
     });
-    
+
     // ✅ Escuchar cambios de autenticación en tiempo real
     this.authSubscription = this.authService.getAuthState().subscribe(isAuth => {
       console.log('🔔 AppState: isLoggedIn =', isAuth);
       this.isLoggedIn = isAuth;
-      
+
       if (isAuth) {
         this.cargarInfoUsuario();
       } else {
@@ -78,13 +79,25 @@ export class AppComponent implements OnInit, OnDestroy {
   async ngOnInit() {
     // ✅ Ya no llamamos a verificarAutenticacion() aquí
     // El AuthGuard se encarga de proteger las rutas
-    
+
     this.notificationService.startPolling();
     this.suscribirseAlertasTiempoReal();
   }
 
   toggleFormatosControl() {
     this.showFormatosControl = !this.showFormatosControl;
+  }
+
+  async toggleSidebar() {
+    if (window.innerWidth >= 992) {
+      this.isSidebarCollapsed = !this.isSidebarCollapsed;
+      setTimeout(() => {
+        window.dispatchEvent(new Event('resize'));
+      }, 300);
+      return;
+    }
+
+    await this.menuCtrl.toggle();
   }
 
   ngOnDestroy() {
@@ -124,7 +137,7 @@ export class AppComponent implements OnInit, OnDestroy {
   async cargarInfoUsuario() {
     try {
       const user = this.authService.getCurrentUser();
-      
+
       if (!user) {
         console.log('⚠️ No hay usuario para cargar info');
         return;
@@ -135,7 +148,7 @@ export class AppComponent implements OnInit, OnDestroy {
       this.userEmail = user.email || '';
       this.userRole = user.user_metadata?.['role'] || 'Supervisor CC';
       this.userAvatarUrl = user.user_metadata?.['avatar_url'] || '';
-      
+
       const nameParts = this.userName.split(' ');
       if (nameParts.length >= 2) {
         this.userInitials = (nameParts[0][0] + nameParts[1][0]).toUpperCase();
@@ -151,10 +164,10 @@ export class AppComponent implements OnInit, OnDestroy {
 
       const hoy = this.obtenerFechaColombia();
       const plantId = '00000000-0000-0000-0000-000000000001';
-      
+
       console.log('🔍 Verificando formularios faltantes para (Colombia):', hoy);
       await this.notificationService.checkMissingDailyForms(plantId, hoy);
-      
+
       console.log('🔄 Recargando alertas...');
       await this.cargarAlertas();
     } catch (error) {
@@ -177,14 +190,14 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private suscribirseAlertasTiempoReal() {
     console.log('🔔 Suscribiéndose a alertas en tiempo real...');
-    
+
     this.alertsSubscription = this.notificationService.alerts$.subscribe(alerts => {
       console.log('📩 Nuevas alertas:', alerts.length);
       this.alerts = alerts;
       this.unreadCount = alerts.filter(a => !a.acknowledged).length;
       console.log('🔴 Alertas no leídas:', this.unreadCount);
     });
-    
+
     this.realtimeChannel = this.notificationService.subscribeToAlerts();
     console.log('✅ Canal de realtime creado');
   }
@@ -210,7 +223,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private redirigirSegunFormato(alert: Alert) {
     const routeSlug = this.notificationService.getFormatRoute(alert.format_type);
-    
+
     if (routeSlug) {
       this.router.navigate([`/pages/${routeSlug}`], { queryParams: { date: this.getCurrentDateForUrl() } });
     } else {
@@ -248,42 +261,44 @@ export class AppComponent implements OnInit, OnDestroy {
     this.alerts = [];
     this.unreadCount = 0;
     this.showAlerts = false;
+    this.isSidebarCollapsed = false;
   }
 
   async logout() {
-  try {
-    console.log('🚪 Iniciando logout...');
-    
-    // 1. Limpiar suscripciones primero
-    this.limpiarSuscripciones();
-    
-    // 2. Cerrar sesión en Supabase
-    await this.authService.logout();
-    
-    // 3. Limpiar TODOS los datos del usuario
-    this.isLoggedIn = false;
-    this.currentUser = null;
-    this.userName = '';
-    this.userEmail = '';
-    this.userRole = '';
-    this.userInitials = '';
-    this.userAvatarUrl = '';
-    this.brandLogo = '';
-    this.alerts = [];
-    this.unreadCount = 0;
-    this.showAlerts = false;
-    this.showFormatosControl = false;
-    
-    console.log('✅ Sesión cerrada correctamente');
-  } catch (error) {
-    console.error('Error al cerrar sesión:', error);
-    // Forzar limpieza aunque falle
-    this.isLoggedIn = false;
-    this.userName = '';
-    this.userRole = '';
-    this.userInitials = '';
+    try {
+      console.log('🚪 Iniciando logout...');
+
+      // 1. Limpiar suscripciones primero
+      this.limpiarSuscripciones();
+
+      // 2. Cerrar sesión en Supabase
+      await this.authService.logout();
+
+      // 3. Limpiar TODOS los datos del usuario
+      this.isLoggedIn = false;
+      this.currentUser = null;
+      this.userName = '';
+      this.userEmail = '';
+      this.userRole = '';
+      this.userInitials = '';
+      this.userAvatarUrl = '';
+      this.brandLogo = '';
+      this.alerts = [];
+      this.unreadCount = 0;
+      this.showAlerts = false;
+      this.showFormatosControl = false;
+      this.isSidebarCollapsed = false;
+
+      console.log('✅ Sesión cerrada correctamente');
+    } catch (error) {
+      console.error('Error al cerrar sesión:', error);
+      // Forzar limpieza aunque falle
+      this.isLoggedIn = false;
+      this.userName = '';
+      this.userRole = '';
+      this.userInitials = '';
+    }
   }
-}
 
   getTimeAgo(dateString: string): string {
     const date = new Date(dateString);

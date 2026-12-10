@@ -463,10 +463,6 @@ ion-item.selected {
 
 ion-app {
   height: 100%;
-
-  ion-content {
-    --background: var(--ion-background-color, #f9fafb);
-  }
 }
 
 /* Soporte para safe areas (notch, home indicator) */
@@ -477,14 +473,6 @@ ion-app {
 
   ion-footer {
     padding-bottom: env(safe-area-inset-bottom);
-  }
-}
-
-ion-app {
-  height: 100%;
-
-  ion-content {
-    --background: transparent;
   }
 }
 
@@ -552,4 +540,141 @@ ion-menu ion-content {
 :host-context(html.dark) .bpm-dashboard-root .border-\[\#e6eef6\],
 :host-context(html.dark) .bpm-dashboard-root .divide-\[\#e6eef6\] > :not([hidden]) ~ :not([hidden]) {
   border-color: #253147 !important;
+}
+
+/* ============================================
+   POPOVER DE ALERTAS EN MODO OSCURO
+   ============================================ */
+:host-context(html.dark) #alerts-container .bpm-popover-enter {
+  background-color: #141c2b !important;
+  color: #e2e8f0 !important;
+  border-color: #253147 !important;
+}
+
+:host-context(html.dark) #alerts-container .bpm-popover-enter p,
+:host-context(html.dark) #alerts-container .bpm-popover-enter h4 {
+  color: #f1f5f9 !important;
+}
+
+:host-context(html.dark) #alerts-container .bpm-popover-enter .bg-rose-50\/50 {
+  background-color: rgba(244, 63, 94, 0.12) !important;
+}
+
+:host-context(html.dark) #alerts-container .bpm-popover-enter .hover\:bg-gray-50:hover {
+  background-color: #1c273b !important;
+}
+
+/* ============================================
+   SIDEBAR COLLAPSIBLE EN ESCRITORIO
+   ============================================ */
+ion-split-pane {
+  --side-width: 280px;
+  --side-max-width: 280px;
+  --side-min-width: 280px;
+}
+
+ion-menu.bpm-sidebar-menu {
+  --width: 280px;
+  --max-width: 280px;
+  --min-width: 280px;
+  transition: width 0.28s ease, min-width 0.28s ease, max-width 0.28s ease, transform 0.28s ease;
+}
+
+/* En escritorio (split-pane activo): sin margin-left forzado para que flex expanda al 100% */
+ion-split-pane.split-pane-visible .bpm-main-shell {
+  margin-left: 0 !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  transition: width 0.28s ease, flex-basis 0.28s ease;
+}
+
+/* Cuando el menú está cerrado en escritorio, colapsa el ancho lateral a 0 */
+ion-split-pane.split-pane-visible:has(ion-menu.bpm-sidebar-menu.menu-closed),
+ion-split-pane.split-pane-visible.menu-closed {
+  --side-width: 0px;
+  --side-max-width: 0px;
+  --side-min-width: 0px;
+}
+
+ion-split-pane.split-pane-visible ion-menu.bpm-sidebar-menu.menu-closed,
+ion-split-pane.split-pane-visible.menu-closed ion-menu.bpm-sidebar-menu {
+  --width: 0px;
+  --max-width: 0px;
+  --min-width: 0px;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  overflow: hidden !important;
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+/* En móvil, comportamiento overlay normal */
+@media (max-width: 991px) {
+  ion-split-pane {
+    --side-width: 280px;
+    --side-max-width: 85vw;
+    --side-min-width: 0px;
+  }
+
+  ion-menu.bpm-sidebar-menu {
+    --width: 280px;
+    --max-width: 85vw;
+    --min-width: 0px;
+    width: auto !important;
+    overflow: visible !important;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  ion-split-pane.split-pane-visible .bpm-main-shell {
+    margin-left: 0 !important;
+  }
+}
+
+/* Botón hamburguesa siempre visible */
+ion-menu-button {
+  display: block !important;
+}
+
+/* Asegurar que el contenido se ajuste correctamente */
+.bpm-main-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.bpm-content-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 992px) {
+  ion-split-pane.sidebar-collapsed {
+    --side-width: 0px !important;
+    --side-min-width: 0px !important;
+    --side-max-width: 0px !important;
+  }
+
+  ion-split-pane.sidebar-collapsed ion-menu.bpm-sidebar-menu {
+    --width: 0px !important;
+    --min-width: 0px !important;
+    --max-width: 0px !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    flex: 0 0 0px !important;
+    overflow: hidden !important;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  ion-split-pane.sidebar-collapsed .bpm-main-shell {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 100% !important;
+  }
 }

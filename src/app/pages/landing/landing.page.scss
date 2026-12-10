@@ -1,0 +1,168 @@
+// ============================================
+// LANDING PAGE STYLES - INOVAQ360
+// ============================================
+
+.landing-page {
+  --ion-background-color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Smooth scroll
+html {
+  scroll-behavior: smooth;
+}
+
+// ============================================
+// NAVBAR
+// ============================================
+.fixed {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+// ============================================
+// HERO SECTION
+// ============================================
+section {
+  position: relative;
+}
+
+// ============================================
+// FEATURE CARDS
+// ============================================
+.feature-card-blue {
+  border-left: 4px solid #1565c0;
+}
+
+.feature-card-green {
+  border-left: 4px solid #2e7d32;
+}
+
+.feature-card-orange {
+  border-left: 4px solid #f59e0b;
+}
+
+// Icon backgrounds
+.icon-bg-blue {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+}
+
+.icon-bg-green {
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+}
+
+.icon-bg-orange {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+}
+
+// ============================================
+// PROCESS STEPS
+// ============================================
+.step-icon-blue {
+  background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+}
+
+.step-icon-green {
+  background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+}
+
+.step-icon-indigo {
+  background: linear-gradient(135deg, #4338ca 0%, #312e81 100%);
+}
+
+.step-icon-amber {
+  background: linear-gradient(135deg, #d97706 0%, #92400e 100%);
+}
+
+// ============================================
+// ANIMATIONS
+// ============================================
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(46, 125, 50, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(46, 125, 50, 0.6); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+// ============================================
+// RESPONSIVE
+// ============================================
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem !important;
+  }
+  
+  h2 {
+    font-size: 1.75rem !important;
+  }
+}
+
+// ============================================
+// BUTTONS
+// ============================================
+button {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+// ============================================
+// GRADIENTS
+// ============================================
+.gradient-text {
+  background: linear-gradient(135deg, #1565c0 0%, #2e7d32 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg-primary {
+  background: linear-gradient(135deg, #1565c0 0%, #2e7d32 100%);
+}
+
+.gradient-bg-dark {
+  background: linear-gradient(135deg, #0a2540 0%, #0f294a 50%, #1a3a6a 100%);
+}
+
+// ============================================
+// SHADOWS
+// ============================================
+.shadow-soft {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-medium {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.shadow-strong {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+// ============================================
+// HOVER EFFECTS
+// ============================================
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  }
+}

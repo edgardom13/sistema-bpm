@@ -1,19 +1,16 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
-import { AuthGuard } from './guards/auth-guard'; // ✅ NUEVO
-import { LoginGuard } from './guards/login.guard'; // ✅ NUEVO
-import { RootGuard } from './guards/root.guard';   // ✅ NUEVO
+import { AuthGuard } from './guards/auth-guard';
+import { LoginGuard } from './guards/login.guard';
 
 const routes: Routes = [
-  // ✅ Ruta raíz: decide dinámicamente a dónde ir según sesión
+  // ✅ Landing Page como ruta raíz (URL: localhost:4200)
   {
     path: '',
-    pathMatch: 'full',
-    canActivate: [RootGuard],
-    children: [] // children vacío, el guard hace la redirección
+    loadChildren: () => import('./pages/landing/landing.module').then(m => m.LandingPageModule)
   },
-  
-  // ✅ Rutas públicas con LoginGuard (evita que autenticados vean login)
+
+  // ✅ Rutas públicas con LoginGuard
   {
     path: 'login',
     loadChildren: () => import('./pages/login/login.module').then(m => m.LoginPageModule),
@@ -29,8 +26,8 @@ const routes: Routes = [
     loadChildren: () => import('./pages/forgot-password/forgot-password.module').then(m => m.ForgotPasswordPageModule),
     canActivate: [LoginGuard]
   },
-  
-  // ✅ Rutas protegidas
+
+  // ✅ Rutas protegidas con AuthGuard
   {
     path: 'pages/home',
     loadChildren: () => import('./pages/home/home.module').then(m => m.HomePageModule),
@@ -106,8 +103,8 @@ const routes: Routes = [
     loadChildren: () => import('./pages/settings/settings.module').then(m => m.SettingsPageModule),
     canActivate: [AuthGuard]
   },
-  
-  // ✅ Ruta comodín
+
+  // ✅ Ruta comodín: redirige a la raíz (landing)
   {
     path: '**',
     redirectTo: ''
