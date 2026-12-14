@@ -52,6 +52,7 @@
     "@angular/cli": "^20.0.0",
     "@angular/compiler-cli": "^20.0.0",
     "@angular/language-service": "^20.0.0",
+    "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "8.4.0",
     "@ionic/angular-toolkit": "^12.0.0",
     "@types/exceljs": "^0.5.3",
