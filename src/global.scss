@@ -30,14 +30,14 @@
   --color-accent-green-light: rgba(46, 125, 50, 0.12);
 
   /* Sidebar - Modo Claro */
-  --sidebar-bg: #FFFFFF;
+  --sidebar-bg: #ffffff;
   --sidebar-text: #1e293b;
   --sidebar-hover: #f1f6fb;
   --sidebar-active: rgba(21, 101, 192, 0.12);
   --sidebar-border: rgba(21, 101, 192, 0.12);
 
   /* Header - Modo Claro */
-  --header-bg: #FFFFFF;
+  --header-bg: #ffffff;
   --header-text: #0f294a;
   --header-border: rgba(21, 101, 192, 0.12);
 
@@ -55,28 +55,27 @@
 
   /* Ionic */
   --ion-font-family: var(--font-family-base);
-
   --ion-safe-area-top: env(safe-area-inset-top);
   --ion-safe-area-bottom: env(safe-area-inset-bottom);
   --ion-safe-area-left: env(safe-area-inset-left);
   --ion-safe-area-right: env(safe-area-inset-right);
 }
 
-/* Variables de Sidebar y Header en Modo Oscuro */
+/* Variables unificadas en Modo Oscuro */
 html.dark {
-  --sidebar-bg: #111827;
+  --sidebar-bg: #0f172a;
   --sidebar-text: #e2e8f0;
-  --sidebar-hover: rgba(255, 255, 255, 0.06);
-  --sidebar-active: rgba(96, 165, 250, 0.16);
-  --sidebar-border: rgba(148, 163, 184, 0.14);
+  --sidebar-hover: rgba(255, 255, 255, 0.07);
+  --sidebar-active: rgba(59, 130, 246, 0.2);
+  --sidebar-border: rgba(148, 163, 184, 0.16);
 
-  --header-bg: #171F2C;
+  --header-bg: #111827;
   --header-text: #f8fafc;
-  --header-border: rgba(148, 163, 184, 0.14);
+  --header-border: rgba(148, 163, 184, 0.16);
 }
 
 /* =========================================================================
-   RESET Y BASE (DENTRO DE @layer base PARA NO PISAR UTILIDADES)
+   RESET Y BASE
    ========================================================================= */
 
 @layer base {
@@ -87,7 +86,8 @@ html.dark {
     text-rendering: optimizeLegibility;
   }
 
-  html, body {
+  html,
+  body {
     font-family: var(--font-family-base);
     font-size: var(--font-size-base);
   }
@@ -112,122 +112,34 @@ html.dark {
 .shadow-primary { --tw-shadow-color: var(--color-primary); }
 
 /* =========================================================================
-   APLICAR CONFIGURACIÓN AL SIDEBAR
-   ========================================================================= */
-
-ion-menu ion-content {
-  --background: var(--sidebar-bg);
-  --color: var(--sidebar-text);
-}
-
-ion-menu .bpm-sidebar,
-ion-menu .flex.flex-col.h-full {
-  background-color: var(--sidebar-bg) !important;
-  color: var(--sidebar-text) !important;
-}
-
-ion-menu nav a {
-  color: var(--sidebar-text);
-}
-
-ion-menu nav a:hover {
-  background-color: var(--sidebar-hover);
-  color: var(--color-primary);
-}
-
-ion-menu nav a.router-link-active {
-  background-color: var(--sidebar-active);
-  color: var(--color-primary);
-}
-
-/* Asegurar visibilidad del título BPM360 en el sidebar en ambos temas */
-html:not(.dark) ion-menu .bpm-sidebar h1 {
-  color: #0d47a1;
-}
-
-html.dark ion-menu .bpm-sidebar h1 {
-  color: #ffffff !important;
-}
-
-/* Logo del sidebar */
-ion-menu .bg-\[\#3C50E0\] {
-  background-color: var(--color-primary) !important;
-}
-
-/* Avatar del usuario en el sidebar */
-ion-menu .bg-\[\#3C50E0\].flex.items-center.justify-center {
-  background-color: var(--color-primary) !important;
-}
-
-ion-menu button:hover .bg-\[\#3C50E0\] {
-  border-color: var(--color-primary) !important;
-}
-
-/* =========================================================================
-   APLICAR CONFIGURACIÓN AL HEADER
-   ========================================================================= */
-
-#main-content > header,
-#main-content > header.bpm-topbar {
-  background-color: var(--header-bg) !important;
-  color: var(--header-text) !important;
-  border-color: var(--header-border) !important;
-}
-
-html.dark #main-content > header h2,
-html.dark #main-content > header h4 {
-  color: #ffffff !important;
-}
-
-#main-content > header .text-gray-800 {
-  color: var(--header-text) !important;
-}
-
-#main-content > header .text-gray-500 {
-  color: var(--header-text) !important;
-  opacity: 0.7;
-}
-
-/* =========================================================================
-   TAMAÑOS DE ICONOS
-   ========================================================================= */
-
-.icon-sm {
-  width: 16px;
-  height: 16px;
-}
-
-.icon-md {
-  width: var(--icon-size);
-  height: var(--icon-size);
-}
-
-.icon-lg {
-  width: 24px;
-  height: 24px;
-}
-
-/* =========================================================================
-   ACCESIBILIDAD
-   ========================================================================= */
-
-.reduce-animations * {
-  transition-duration: 0.01ms !important;
-  animation-duration: 0.01ms !important;
-}
-
-.high-contrast {
-  --color-primary: #0d47a1;
-  --color-primary-hover: #002171;
-}
-
-/* =========================================================================
-   ESTRUCTURA IONIC
+   ESTRUCTURA IONIC Y SEGURIDAD EN MÓVIL (ANDROID)
    ========================================================================= */
 
 ion-app {
   height: 100vh;
   height: 100dvh;
+  box-sizing: border-box;
+}
+
+.bpm-topbar {
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  border-color: var(--header-border);
+}
+
+.bpm-shell-footer {
+  padding-bottom: max(env(safe-area-inset-bottom), 6px);
+}
+
+@media (max-width: 991px) {
+  ion-app {
+    padding-top: max(env(safe-area-inset-top), 24px);
+    padding-bottom: max(env(safe-area-inset-bottom), 8px);
+  }
+
+  .bpm-topbar {
+    padding-top: 2px;
+  }
 }
 
 ion-split-pane {
@@ -281,7 +193,83 @@ ion-menu {
 }
 
 /* =========================================================================
-   MODO CLARO
+   SIDEBAR Y MENÚ LATERAL
+   ========================================================================= */
+
+ion-menu ion-content {
+  --background: var(--sidebar-bg);
+  --color: var(--sidebar-text);
+}
+
+ion-menu .bpm-sidebar,
+ion-menu .flex.flex-col.h-full {
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-text);
+}
+
+ion-menu nav a,
+ion-menu nav button,
+ion-menu .bpm-menu-item {
+  color: var(--sidebar-text);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+html:not(.dark) ion-menu nav a:hover,
+html:not(.dark) ion-menu nav button:hover {
+  background-color: #f1f6fb;
+  color: #1565c0;
+}
+
+html.dark ion-menu nav a:hover,
+html.dark ion-menu nav button:hover,
+html.dark ion-menu nav a:focus-visible,
+html.dark ion-menu nav button:focus-visible {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+
+.active-menu-item,
+ion-menu nav a.router-link-active {
+  background-color: var(--sidebar-active) !important;
+  color: var(--color-primary) !important;
+  font-weight: 700 !important;
+  box-shadow: inset 3px 0 0 #2e7d32;
+}
+
+html.dark .active-menu-item,
+html.dark ion-menu nav a.router-link-active {
+  color: #60a5fa !important;
+  box-shadow: inset 3px 0 0 #4ade80;
+}
+
+html:not(.dark) ion-menu .bpm-sidebar h1 {
+  color: #0d47a1;
+}
+
+html.dark ion-menu .bpm-sidebar h1 {
+  color: #ffffff;
+}
+
+/* =========================================================================
+   TAMAÑOS DE ICONOS Y ACCESIBILIDAD
+   ========================================================================= */
+
+.icon-sm { width: 16px; height: 16px; }
+.icon-md { width: var(--icon-size); height: var(--icon-size); }
+.icon-lg { width: 24px; height: 24px; }
+
+.reduce-animations * {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+.high-contrast {
+  --color-primary: #0d47a1;
+  --color-primary-hover: #002171;
+}
+
+/* =========================================================================
+   MODO CLARO Y MODO OSCURO EN CONTENIDO
    ========================================================================= */
 
 html:not(.dark) {
@@ -294,14 +282,15 @@ html:not(.dark) {
   }
 
   .bg-white {
-    background-color: #FFFFFF;
+    background-color: #ffffff;
   }
 
   .text-gray-800 {
     color: #0f294a;
   }
 
-  .text-gray-600, .text-gray-700 {
+  .text-gray-600,
+  .text-gray-700 {
     color: #334155;
   }
 
@@ -314,10 +303,6 @@ html:not(.dark) {
   }
 }
 
-/* =========================================================================
-   MODO OSCURO
-   ========================================================================= */
-
 html.dark {
   .ion-page > ion-content {
     --background: transparent;
@@ -326,42 +311,57 @@ html.dark {
 
   ion-content.bg-gray-50,
   ion-content {
-    --background: #0C121E;
+    --background: #0c121e;
   }
 
   .bg-white {
-    background-color: #1C2434;
+    background-color: #1c2434;
   }
 
   .text-gray-800 {
-    color: #FFFFFF;
+    color: #ffffff;
   }
 
   .text-gray-600,
   .text-gray-700 {
-    color: #CBD5E1;
+    color: #cbd5e1;
   }
 
   .text-gray-500 {
-    color: #94A3B8;
+    color: #94a3b8;
   }
 
   .border-gray-200 {
-    border-color: #2D313A;
+    border-color: #2d313a;
   }
 
   input,
   .bg-gray-50 {
-    background-color: #171F2C;
-    color: #FFFFFF;
+    background-color: #171f2c;
+    color: #ffffff;
 
     &::placeholder {
-      color: #64748B;
+      color: #64748b;
     }
   }
 
   .hover\:bg-gray-50:hover {
-    background-color: #171F2C;
+    background-color: #171f2c;
+  }
+
+  #main-content > header,
+  #main-content > header.bpm-topbar,
+  #main-content > header.bpm-topbar > div {
+    background-color: #111827;
+    color: #f8fafc;
+    border-color: rgba(148, 163, 184, 0.18);
+  }
+
+  #main-content > header button.rounded-full,
+  #main-content > header button.rounded-xl {
+    background-color: #1e293b;
+    border-color: #334155;
+    color: #f8fafc;
   }
 }
 
@@ -390,7 +390,7 @@ html.dark {
 }
 
 /* =========================================================================
-   RESPONSIVE
+   RESPONSIVE Y SPLIT PANE
    ========================================================================= */
 
 @media (min-width: 768px) {
@@ -410,174 +410,6 @@ html.dark {
   }
 }
 
-/* =========================================================================
-   MENÚ ACTIVO (routerLinkActive)
-   ========================================================================= */
-
-.active-menu-item {
-  background-color: var(--sidebar-active) !important;
-  color: var(--color-primary) !important;
-  font-weight: 700 !important;
-  box-shadow: inset 3px 0 0 #2e7d32;
-}
-
-html.dark .active-menu-item {
-  color: #60a5fa !important;
-  box-shadow: inset 3px 0 0 #4ade80;
-}
-
-.active-menu-item:hover {
-  background-color: var(--sidebar-active) !important;
-}
-
-/* =========================================================================
-   TOASTS GLOBALES - ADAPTADOS AL TEMA (CLARO/OSCURO)
-   ========================================================================= */
-
-ion-toast {
-  --background: #FFFFFF;
-  --color: #1F2937;
-  --border-radius: var(--border-radius);
-  --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-  --border-left: 4px solid var(--color-primary);
-
-  .toast-message {
-    color: #1F2937;
-    font-size: var(--font-size-small);
-    font-weight: 500;
-  }
-
-  .toast-button {
-    color: var(--color-primary);
-    font-weight: 600;
-    text-transform: none;
-  }
-}
-
-html.dark ion-toast {
-  --background: #1C2434;
-  --color: #FFFFFF;
-  --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-
-  .toast-message {
-    color: #FFFFFF;
-  }
-
-  .toast-button {
-    color: var(--color-primary);
-  }
-}
-
-ion-toast.success {
-  --background: #2e7d32;
-  --color: #FFFFFF;
-  --border-left: 4px solid #1b5e20;
-
-  .toast-message,
-  .toast-button {
-    color: #FFFFFF;
-  }
-}
-
-html.dark ion-toast.success {
-  --background: #2e7d32;
-  --color: #FFFFFF;
-}
-
-ion-toast.error,
-ion-toast.danger {
-  --background: #EF4444;
-  --color: #FFFFFF;
-  --border-left: 4px solid #DC2626;
-
-  .toast-message,
-  .toast-button {
-    color: #FFFFFF;
-  }
-}
-
-html.dark ion-toast.error,
-html.dark ion-toast.danger {
-  --background: #EF4444;
-  --color: #FFFFFF;
-}
-
-ion-toast.warning {
-  --background: #F59E0B;
-  --color: #FFFFFF;
-  --border-left: 4px solid #D97706;
-
-  .toast-message,
-  .toast-button {
-    color: #FFFFFF;
-  }
-}
-
-html.dark ion-toast.warning {
-  --background: #F59E0B;
-  --color: #FFFFFF;
-}
-
-ion-toast.info {
-  --background: #1565c0;
-  --color: #FFFFFF;
-  --border-left: 4px solid #0d47a1;
-
-  .toast-message,
-  .toast-button {
-    color: #FFFFFF;
-  }
-}
-
-html.dark ion-toast.info {
-  --background: #1565c0;
-  --color: #FFFFFF;
-}
-
-ion-toast {
-  animation: toastSlideIn 0.3s ease-out;
-
-  @keyframes toastSlideIn {
-    from {
-      opacity: 0;
-      transform: translateY(-20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-}
-
-ion-toast.toast-top {
-  top: calc(var(--ion-safe-area-top) + 10px);
-}
-
-ion-toast::part(container) {
-  border-left: var(--border-left);
-  border-radius: var(--border-radius);
-}
-
-/* Fondos de ion-content por vista según tema claro u oscuro */
-html:not(.dark) ion-content.bpm-home-content,
-html:not(.dark) ion-content.bpm-dashboard-content,
-html:not(.dark) ion-content.bpm-empleados-content,
-html:not(.dark) ion-content.bpm-settings-content,
-html:not(.dark) ion-content.bpm-profile-content,
-html:not(.dark) ion-content.bpm-formato-content {
-  --background: transparent;
-}
-
-html.dark ion-content.bpm-home-content,
-html.dark ion-content.bpm-dashboard-content,
-html.dark ion-content.bpm-empleados-content,
-html.dark ion-content.bpm-settings-content,
-html.dark ion-content.bpm-profile-content,
-html.dark ion-content.bpm-formato-content {
-  --background: transparent;
-}
-
-/* Móvil (menos de 1024px): sin sidebar ni botón hamburguesa */
 @media (max-width: 1023.98px) {
   ion-split-pane {
     --side-width: 0px;
@@ -592,7 +424,6 @@ html.dark ion-content.bpm-formato-content {
   }
 }
 
-/* Escritorio (1024px en adelante): sidebar visible completo */
 @media (min-width: 1024px) {
   ion-split-pane {
     --side-width: 280px;
@@ -601,213 +432,93 @@ html.dark ion-content.bpm-formato-content {
   }
 
   ion-menu {
-    display: block !important;
+    display: block;
     --width: 280px;
     --max-width: 280px;
   }
 
   ion-menu-button,
   .bpm-mobile-menu-btn {
-    display: none !important;
+    display: none;
   }
 }
 
 /* =========================================================================
-   MODO OSCURO PROFESIONAL TOTAL (SIDEBAR + HEADER + CONTENIDO)
+   TOASTS GLOBALES
    ========================================================================= */
 
-html.dark {
-  --sidebar-bg: #0f172a;
-  --sidebar-text: #e2e8f0;
-  --sidebar-hover: rgba(255, 255, 255, 0.07);
-  --sidebar-active: rgba(59, 130, 246, 0.2);
-  --sidebar-border: rgba(148, 163, 184, 0.16);
+ion-toast {
+  --background: #ffffff;
+  --color: #1f2937;
+  --border-radius: var(--border-radius);
+  --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  --border-left: 4px solid var(--color-primary);
+  animation: toastSlideIn 0.3s ease-out;
 
-  --header-bg: #111827;
-  --header-text: #f8fafc;
-  --header-border: rgba(148, 163, 184, 0.16);
+  .toast-message {
+    color: #1f2937;
+    font-size: var(--font-size-small);
+    font-weight: 500;
+  }
+
+  .toast-button {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-transform: none;
+  }
 }
 
-/* Sidebar completo oscuro */
-html.dark ion-menu,
-html.dark ion-menu ion-content,
-html.dark ion-menu .bpm-sidebar,
-html.dark ion-menu .bpm-logo-zone,
-html.dark ion-menu nav,
-html.dark ion-menu > div {
-  --background: #0f172a !important;
-  background-color: #0f172a !important;
-  color: #e2e8f0 !important;
+html.dark ion-toast {
+  --background: #1c2434;
+  --color: #ffffff;
+  --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+
+  .toast-message {
+    color: #ffffff;
+  }
 }
 
-/* Botones y enlaces dentro del sidebar en modo oscuro */
-html.dark ion-menu button,
-html.dark ion-menu a,
-html.dark ion-menu .text-\[\#0d47a1\],
-html.dark ion-menu .text-\[\#1e293b\],
-html.dark ion-menu .text-\[\#64748b\] {
-  color: #e2e8f0 !important;
+ion-toast.success {
+  --background: #2e7d32;
+  --color: #ffffff;
+  --border-left: 4px solid #1b5e20;
 }
 
-html.dark ion-menu .text-\[\#2e7d32\] {
-  color: #4ade80 !important;
+ion-toast.error,
+ion-toast.danger {
+  --background: #ef4444;
+  --color: #ffffff;
+  --border-left: 4px solid #dc2626;
 }
 
-/* Header superior completo oscuro */
-html.dark #main-content > header,
-html.dark #main-content > header.bpm-topbar,
-html.dark #main-content > header.bpm-topbar > div {
-  background-color: #111827 !important;
-  color: #f8fafc !important;
-  border-color: rgba(148, 163, 184, 0.18) !important;
+ion-toast.warning {
+  --background: #f59e0b;
+  --color: #ffffff;
+  --border-left: 4px solid #d97706;
 }
 
-/* Textos del header en modo oscuro (evita blanco sobre blanco) */
-html.dark #main-content > header h1,
-html.dark #main-content > header h2,
-html.dark #main-content > header h4,
-html.dark #main-content > header p,
-html.dark #main-content > header span,
-html.dark #main-content > header button {
-  color: #f8fafc !important;
+ion-toast.info {
+  --background: #1565c0;
+  --color: #ffffff;
+  --border-left: 4px solid #0d47a1;
 }
 
-/* Mantener el badge verde legible en el header oscuro */
-html.dark #main-content > header .bg-\[\#e6f4ea\] {
-  background-color: rgba(74, 222, 128, 0.16) !important;
-  color: #4ade80 !important;
+ion-toast.toast-top {
+  top: calc(var(--ion-safe-area-top) + 10px);
 }
 
-/* Corregir íconos y botones de tema / notificaciones en modo oscuro */
-html.dark #main-content > header button,
-html.dark #main-content > header button svg,
-html.dark #main-content > header button ion-icon {
-  color: #e2e8f0 !important;
-  stroke: #e2e8f0 !important;
+ion-toast::part(container) {
+  border-left: var(--border-left);
+  border-radius: var(--border-radius);
 }
 
-/* Si el botón tiene fondo claro o redondo en el header oscuro, darle fondo oscuro y borde visible */
-html.dark #main-content > header button.rounded-full,
-html.dark #main-content > header button.rounded-xl {
-  background-color: #1e293b !important;
-  border-color: #334155 !important;
-  color: #f8fafc !important;
-}
-
-html.dark #main-content > header button.rounded-full svg,
-html.dark #main-content > header button.rounded-xl svg,
-html.dark #main-content > header button.rounded-full ion-icon,
-html.dark #main-content > header button.rounded-xl ion-icon {
-  color: #f8fafc !important;
-  stroke: #f8fafc !important;
-}
-
-/* Mantener el contador rojo de notificaciones visible arriba */
-html.dark #main-content > header .bg-red-500,
-html.dark #main-content > header .bg-rose-500,
-html.dark #main-content > header .bg-rose-600 {
-  background-color: #e11d48 !important;
-  color: #ffffff !important;
-}
-
-/* Corregir la franja inferior del usuario en el sidebar en modo oscuro */
-html.dark ion-menu .border-t > div,
-html.dark ion-menu > div > div:last-child {
-  background-color: #0f172a !important;
-  color: #e2e8f0 !important;
-}
-
-/* =========================================================================
-   CORRECCIÓN DE HOVER Y FOCUS EN EL MENÚ LATERAL (CLARO Y OSCURO)
-   ========================================================================= */
-
-ion-menu nav a,
-ion-menu nav button,
-ion-menu .bpm-menu-item {
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-/* Modo Claro: hover suave sin bloques blancos raros */
-html:not(.dark) ion-menu nav a:hover,
-html:not(.dark) ion-menu nav button:hover {
-  background-color: #f1f6fb !important;
-  color: #1565c0 !important;
-}
-
-/* Modo Oscuro: evitar que algún hover o focus ponga fondo blanco */
-html.dark ion-menu nav a:hover,
-html.dark ion-menu nav button:hover,
-html.dark ion-menu nav a:focus-visible,
-html.dark ion-menu nav button:focus-visible {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  color: #f8fafc !important;
-}
-
-/* Si el ítem está activo, mantener el estilo activo limpio en oscuro */
-html.dark ion-menu nav a.router-link-active,
-html.dark ion-menu nav a.active-menu-item,
-html.dark ion-menu nav button.active-menu-item {
-  background-color: rgba(59, 130, 246, 0.2) !important;
-  color: #60a5fa !important;
-}
-
-/* Evitar que bg-white se cuele en enlaces/botones del menú en modo oscuro */
-html.dark ion-menu nav a.bg-white,
-html.dark ion-menu nav button.bg-white,
-html.dark ion-menu nav a[class*="hover:bg-white"]:hover,
-html.dark ion-menu nav button[class*="hover:bg-white"]:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  color: #f8fafc !important;
-}
-
-/* =========================================================================
-   PIE DE USUARIO EN MENÚ LATERAL — MODO OSCURO PROFESIONAL
-   ========================================================================= */
-
-html.dark ion-menu .border-t,
-html.dark ion-menu .bpm-sidebar-footer,
-html.dark ion-menu > div > div:last-child {
-  background-color: #0b1220 !important;
-  border-color: #1e293b !important;
-  box-shadow: none !important;
-}
-
-/* Evitar marcos o fondos claros alrededor del usuario o botón de salir */
-html.dark ion-menu .border-t > div,
-html.dark ion-menu .border-t button,
-html.dark ion-menu .border-t a,
-html.dark ion-menu .bpm-sidebar-footer > div {
-  background-color: transparent !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-}
-
-/* Nombre, rol y botón de cerrar sesión bien legibles */
-html.dark ion-menu .border-t p,
-html.dark ion-menu .border-t span,
-html.dark ion-menu .border-t button,
-html.dark ion-menu .bpm-sidebar-footer p,
-html.dark ion-menu .bpm-sidebar-footer span,
-html.dark ion-menu .bpm-sidebar-footer button {
-  color: #f8fafc !important;
-}
-
-html.dark ion-menu .border-t .text-gray-500,
-html.dark ion-menu .border-t .text-slate-400,
-html.dark ion-menu .bpm-sidebar-footer .text-gray-500,
-html.dark ion-menu .bpm-sidebar-footer .text-slate-400 {
-  color: #94a3b8 !important;
-}
-
-html.dark ion-menu .border-t button:hover,
-html.dark ion-menu .bpm-sidebar-footer button:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-.bpm-topbar {
-  padding-top: max(env(safe-area-inset-top), 12px);
-}
-
-.bpm-shell-footer {
-  padding-bottom: max(env(safe-area-inset-bottom), 6px);
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

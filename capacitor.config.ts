@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.pandelsur.bpm',
-  appName: 'Sistema BPM',
+  appId: 'com.inovaq360.bpm',
+  appName: 'INOVAQ360',
   webDir: 'www',
   server: {
     androidScheme: 'https'
