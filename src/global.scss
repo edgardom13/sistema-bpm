@@ -803,3 +803,11 @@ html.dark ion-menu .border-t button:hover,
 html.dark ion-menu .bpm-sidebar-footer button:hover {
   background-color: rgba(255, 255, 255, 0.08) !important;
 }
+
+.bpm-topbar {
+  padding-top: max(env(safe-area-inset-top), 12px);
+}
+
+.bpm-shell-footer {
+  padding-bottom: max(env(safe-area-inset-bottom), 6px);
+}

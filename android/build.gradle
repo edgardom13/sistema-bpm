@@ -7,7 +7,7 @@ buildscript {
     }
     dependencies {
         // ✅ CORREGIDO: Versión estable y válida del Android Gradle Plugin
-        classpath 'com.android.tools.build:gradle:8.3.0'
+        classpath 'com.android.tools.build:gradle:8.9.1'
         
         // ✅ CORRECTO: Dependencia de Google Services para Firebase
         classpath 'com.google.gms:google-services:4.4.2'

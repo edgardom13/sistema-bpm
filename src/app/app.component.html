@@ -398,16 +398,16 @@
 
       <!-- Main Content -->
       <div class="ion-page bpm-main-shell" id="main-content" [class.menu-expanded]="isSidebarCollapsed">
-        <header class="bpm-topbar sticky top-0 z-50 flex w-full border-b shadow-2xs flex-shrink-0"
+        <header class="bpm-topbar sticky top-0 z-50 flex w-full border-b shadow-2xs flex-shrink-0 pt-[max(env(safe-area-inset-top),10px)]"
                 [style.background-color]="'var(--header-bg)'"
                 [style.color]="'var(--header-text)'"
                 style="border-color: rgba(21,101,192,0.12)">
-          <div class="flex flex-grow items-center justify-between px-3 sm:px-5 py-2.5 md:px-6">
-            <div class="flex items-center gap-3 min-w-0">
+          <div class="flex flex-grow items-center justify-between px-2.5 sm:px-5 py-2 md:px-6 gap-2">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
               <button
                 type="button"
                 (click)="toggleSidebar()"
-                class="bpm-desktop-toggle flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                class="bpm-desktop-toggle flex-shrink-0 flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 [style.color]="'var(--header-text)'"
                 title="Abrir o cerrar menú"
                 aria-label="Abrir o cerrar menú">
@@ -423,8 +423,8 @@
               </div>
 
               <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <h2 class="text-sm sm:text-base font-extrabold tracking-tight truncate text-[#0f294a] dark:text-white">
+                <div class="flex items-center gap-2">
+                  <h2 class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap text-[#0f294a] dark:text-white">
                     INOVAQ 360
                   </h2>
                   <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#e6f4ea] text-[#2e7d32] dark:bg-[#4ade80]/15 dark:text-[#4ade80]">
@@ -432,15 +432,15 @@
                     Máximo control, alimentos seguros.
                   </span>
                 </div>
-                <p class="text-[11px] text-[#64748b] dark:text-gray-400 truncate">{{ currentDate }}</p>
+                <p class="text-[10px] sm:text-[11px] text-[#64748b] dark:text-gray-400 truncate">{{ currentDate }}</p>
               </div>
             </div>
 
-            <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+            <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
               <!-- Toggle Dark Mode -->
               <button type="button"
                       (click)="toggleDarkMode()"
-                      class="bpm-top-action flex h-9 w-9 items-center justify-center rounded-full border transition-all"
+                      class="bpm-top-action flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border transition-all"
                       [style.background-color]="'var(--header-bg)'"
                       [style.color]="'var(--header-text)'"
                       style="border-color: rgba(21,101,192,0.16)"
@@ -465,7 +465,7 @@
                 <button
                   type="button"
                   (click)="showAlerts = !showAlerts"
-                  class="bpm-top-action bpm-bell-trigger relative flex h-9 w-9 items-center justify-center rounded-full border transition-all"
+                  class="bpm-top-action bpm-bell-trigger relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border transition-all"
                   [style.background-color]="'var(--header-bg)'"
                   [style.color]="'var(--header-text)'"
                   style="border-color: rgba(21,101,192,0.16)"
@@ -580,7 +580,7 @@
               <button
                 type="button"
                 routerLink="/pages/profile"
-                class="flex items-center gap-2.5 pl-2 sm:pl-3 border-l rounded-full pr-2.5 py-1 transition-all cursor-pointer group"
+                class="flex items-center gap-2 pl-1.5 sm:pl-3 border-l rounded-full pr-1.5 sm:pr-2.5 py-1 transition-all cursor-pointer group"
                 style="border-color: rgba(21,101,192,0.14)"
                 (mouseenter)="onHoverBg($event, 'var(--sidebar-hover)')"
                 (mouseleave)="onLeaveBg($event)"
@@ -625,7 +625,7 @@
         </div>
 
         <!-- Barra inferior -->
-        <footer class="bpm-shell-footer relative z-20 flex-shrink-0 w-full bg-[#092952] text-white px-4 py-1.5">
+        <footer class="bpm-shell-footer relative z-20 flex-shrink-0 w-full bg-[#092952] text-white px-4 py-1.5 pb-[max(env(safe-area-inset-bottom),6px)]">
           <div class="flex flex-wrap items-center justify-center md:justify-between gap-2 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase font-medium">
             <div class="flex items-center gap-2">
               <span class="font-bold text-white">INOVAQ<span class="text-[#66bb6a] ml-1">360</span></span>
