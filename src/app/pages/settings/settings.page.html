@@ -185,7 +185,60 @@
               </button>
             </div>
           </div>
+          <!-- Tamaño de Letra -->
+          <div class="space-y-2.5 md:col-span-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-[11px] font-bold text-[#475569] dark:text-gray-400 uppercase tracking-wider">
+                Tamaño de Letra
+              </label>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#1565c0]/12 text-[#1565c0] dark:bg-blue-500/20 dark:text-blue-400">
+                {{ fontScale }}%
+              </span>
+            </div>
 
+            <div class="bg-[#f4f8fc] dark:bg-[#121824] border border-[#dbe6f0] dark:border-[#2D313A] rounded-xl p-4 space-y-3">
+              <div class="flex items-center gap-3">
+                <button
+                  type="button"
+                  (click)="decreaseFontScale()"
+                  [disabled]="fontScale <= 90"
+                  class="w-10 h-10 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-white dark:bg-[#1C2434] text-[#0f294a] dark:text-white font-extrabold text-sm flex items-center justify-center hover:border-[#1565c0] disabled:opacity-40 transition-all flex-shrink-0"
+                  title="Reducir letra">
+                  A-
+                </button>
+
+                <input
+                  type="range"
+                  min="90"
+                  max="135"
+                  step="5"
+                  [value]="fontScale"
+                  (input)="onFontScaleChange(+$any($event.target).value)"
+                  class="w-full accent-[#1565c0] cursor-pointer"
+                  aria-label="Tamaño de letra"
+                >
+
+                <button
+                  type="button"
+                  (click)="increaseFontScale()"
+                  [disabled]="fontScale >= 135"
+                  class="w-10 h-10 rounded-xl border border-[#dbe6f0] dark:border-[#2D313A] bg-white dark:bg-[#1C2434] text-[#0f294a] dark:text-white font-extrabold text-base flex items-center justify-center hover:border-[#1565c0] disabled:opacity-40 transition-all flex-shrink-0"
+                  title="Aumentar letra">
+                  A+
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-[#64748b] dark:text-gray-400">
+                <span>Normal (100%)</span>
+                <span>Grande (115%)</span>
+                <span>Muy grande (130%)</span>
+              </div>
+
+              <p class="text-sm text-[#0f294a] dark:text-gray-200 pt-2 border-t border-[#dbe6f0] dark:border-[#2D313A]">
+                Vista previa: Control de calidad e inocuidad alimentaria en planta.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 

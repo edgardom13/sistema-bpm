@@ -522,3 +522,7 @@ ion-toast::part(container) {
     transform: translateY(0);
   }
 }
+
+:root {
+  --font-scale: 1;
+}

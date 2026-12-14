@@ -172,4 +172,37 @@ export class SettingsPage implements OnInit {
       console.error('Error cargando planta desde BD:', err);
     }
   }
+
+  fontScale = 100;
+  private readonly fontScaleStorageKey = 'inovaq360_font_scale';
+
+  loadFontScale() {
+    const saved = Number(localStorage.getItem(this.fontScaleStorageKey));
+    if (!Number.isNaN(saved) && saved >= 90 && saved <= 135) {
+      this.fontScale = saved;
+    } else {
+      this.fontScale = 100;
+    }
+    this.applyFontScale(this.fontScale);
+  }
+
+  onFontScaleChange(value: number) {
+    const clamped = Math.min(135, Math.max(90, Number(value) || 100));
+    this.fontScale = clamped;
+    localStorage.setItem(this.fontScaleStorageKey, String(this.fontScale));
+    this.applyFontScale(this.fontScale);
+  }
+
+  increaseFontScale() {
+    this.onFontScaleChange(this.fontScale + 5);
+  }
+
+  decreaseFontScale() {
+    this.onFontScaleChange(this.fontScale - 5);
+  }
+
+  private applyFontScale(scale: number) {
+    document.documentElement.style.setProperty('--font-scale', String(scale / 100));
+    document.documentElement.style.fontSize = `${(16 * scale) / 100}px`;
+  }
 } // 👈 Cierre de la clase

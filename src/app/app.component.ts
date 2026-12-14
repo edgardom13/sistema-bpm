@@ -111,6 +111,12 @@ export class AppComponent implements OnInit, OnDestroy {
 
     this.notificationService.startPolling();
     this.suscribirseAlertasTiempoReal();
+
+    const savedScale = Number(localStorage.getItem('inovaq360_font_scale'));
+    if (!Number.isNaN(savedScale) && savedScale >= 90 && savedScale <= 135) {
+      document.documentElement.style.setProperty('--font-scale', String(savedScale / 100));
+      document.documentElement.style.fontSize = `${(16 * savedScale) / 100}px`;
+    }
   }
 
   toggleFormatosControl() {
@@ -418,4 +424,6 @@ export class AppComponent implements OnInit, OnDestroy {
       void el.offsetWidth;
     });
   }
+
+  
 }
