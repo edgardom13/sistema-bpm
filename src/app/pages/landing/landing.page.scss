@@ -4,9 +4,79 @@
 
 .landing-page {
   --ion-background-color: #ffffff;
+  --background: #ffffff;
+  color-scheme: light;
+  background-color: #ffffff;
+  color: #0f294a;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+// Forzar siempre tema claro dentro de la landing sin importar html.dark
+:host-context(html.dark) .landing-page,
+html.dark .landing-page {
+  --ion-background-color: #ffffff !important;
+  --background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #0f294a !important;
+
+  ion-content,
+  section,
+  header,
+  footer,
+  div,
+  article,
+  aside,
+  nav {
+    --background: transparent !important;
+    color: inherit;
+  }
+
+  ion-content {
+    --background: #ffffff !important;
+    background-color: #ffffff !important;
+  }
+
+  .bg-white,
+  [class*="bg-white"] {
+    background-color: #ffffff !important;
+  }
+
+  .bg-gray-50,
+  [class*="bg-gray-50"],
+  .bg-slate-50,
+  [class*="bg-slate-50"] {
+    background-color: #f8fafc !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #0f294a !important;
+  }
+
+  p, span, label, li, a {
+    color: #334155 !important;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #1565c0 0%, #2e7d32 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+  }
+
+  .gradient-bg-primary {
+    background: linear-gradient(135deg, #1565c0 0%, #2e7d32 100%) !important;
+  }
+
+  .gradient-bg-dark,
+  .gradient-bg-dark * {
+    color: #ffffff !important;
+  }
+
+  .gradient-bg-dark {
+    background: linear-gradient(135deg, #0a2540 0%, #0f294a 50%, #1a3a6a 100%) !important;
+  }
 }
 
 // Smooth scroll
@@ -104,7 +174,7 @@ section {
   h1 {
     font-size: 2rem !important;
   }
-  
+
   h2 {
     font-size: 1.75rem !important;
   }
@@ -116,7 +186,7 @@ section {
 button {
   cursor: pointer;
   transition: all 0.3s ease;
-  
+
   &:active {
     transform: scale(0.98);
   }
@@ -160,7 +230,7 @@ button {
 // ============================================
 .hover-lift {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  
+
   &:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
