@@ -526,3 +526,22 @@ ion-toast::part(container) {
 :root {
   --font-scale: 1;
 }
+
+@layer base {
+  * {
+    font-family: var(--font-family-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    font-family: var(--font-family-base);
+    /* No fijes px estáticos aquí para que mande el script del <head> */
+  }
+
+  body {
+    font-family: var(--font-family-base);
+    font-size: 0.875rem; /* Equivale a 14px cuando html es 16px, pero ahora escala con la configuración */
+  }
+}

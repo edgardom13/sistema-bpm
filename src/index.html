@@ -42,6 +42,17 @@
   <!-- add to homescreen for ios -->
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <script>
+    (function () {
+      try {
+        var savedScale = Number(localStorage.getItem('inovaq360_font_scale'));
+        if (!isNaN(savedScale) && savedScale >= 90 && savedScale <= 135) {
+          document.documentElement.style.setProperty('--font-scale', String(savedScale / 100));
+          document.documentElement.style.fontSize = ((16 * savedScale) / 100) + 'px';
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>
