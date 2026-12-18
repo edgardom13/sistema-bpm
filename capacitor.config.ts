@@ -2,14 +2,16 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.inovaq360.bpm',
-  appName: 'INOVAQ360',
+  appName: 'inovaq360',
   webDir: 'www',
   server: {
     androidScheme: 'https'
   },
   plugins: {
     StatusBar: {
-      backgroundColor: '#0C121E'
+      overlaysWebView: false,
+      backgroundColor: '#0C121E',
+      style: 'DARK'
     },
     SplashScreen: {
       launchShowDuration: 2000,
@@ -21,7 +23,7 @@ const config: CapacitorConfig = {
     LocalNotifications: {
       smallIcon: 'ic_stat_icon_config_sample',
       iconColor: '#FF8000',
-      sound: 'beep.wav' // Opcional: sonido personalizado
+      sound: 'beep.wav'
     }
   }
 };
